@@ -281,7 +281,41 @@ def sizing(t: str, px: pd.DataFrame, lr: pd.DataFrame, jump: pd.DataFrame, test_
             "uses": uses[:3], "date": live.index[-1].date().isoformat()}
 
 
-def payload(data: dict[str, pd.Series], specs=None, test_from: str = TEST_FROM) -> dict | None:
+def fear_vs_call(race: dict | None, test_from: str = TEST_FROM, h: int = WEEK) -> dict | None:
+    """The fear clock beside TimesFM's own VIX calls, on the race's replayed origins after ``test_from``.
+
+    At each origin TimesFM's forecast ``h`` steps on gives its call (higher or lower than the VIX at the
+    origin); the clock's call is which side of its fitted normal the VIX is on, from a fit on the three
+    years before (the last ``h`` days left out, as in ``fear_walk``). Returned: how often each was right,
+    and how often TimesFM was right when the clock agreed with it and when it did not.
+    """
+    if not race or "timesfm-2.5" not in race.get("m", {}):
+        return None
+    d, a, tf = race["dates"], race["actual"], race["m"]["timesfm-2.5"]
+    rows, li = [], -1
+    for o in race.get("origins", []):
+        while li + 1 < len(d) and d[li + 1] <= o:
+            li += 1
+        k = li + h
+        if li < 0 or d[li] < test_from or k >= len(d) or tf[k] is None or a[k] is None or not a[li] or a[k] == a[li]:
+            continue
+        hist = np.log(np.array([v for v in a[max(0, li - HALF_WIN): li + 1 - h] if v], float))
+        if len(hist) < 250:
+            continue
+        _, mu = ou_fit(hist)
+        rows.append((1 if mu > math.log(a[li]) else -1, 1 if tf[k] > a[li] else -1, 1 if a[k] > a[li] else -1))
+    if len(rows) < 20:
+        return None
+    r = np.array(rows)
+    agree = r[:, 0] == r[:, 1]
+    rate = lambda m, col: round(float((r[m, col] == r[m, 2]).mean()), 3) if m.any() else None
+    every = np.ones(len(r), bool)
+    return {"n": int(len(r)), "h": h, "tfm": rate(every, 1), "clock": rate(every, 0),
+            "agree": int(agree.sum()), "agree_hit": rate(agree, 1), "split": int((~agree).sum()),
+            "split_tfm": rate(~agree, 1), "split_clock": rate(~agree, 0)}
+
+
+def payload(data: dict[str, pd.Series], specs=None, test_from: str = TEST_FROM, race: dict | None = None) -> dict | None:
     px, lr, jump = frame(data, specs)
     if px.empty or len(px) < MIN_DAYS + 120:
         return None
@@ -289,7 +323,10 @@ def payload(data: dict[str, pd.Series], specs=None, test_from: str = TEST_FROM) 
     names = {s.id: NAMES.get(s.id, (s.description, ""))[0] for s in (specs or catalog.CATALOG)}
     sized = [r for r in (sizing(t, px, lr, jump, test_from) for t in px.columns) if r]
     sized.sort(key=lambda r: -(r["move"] or 0))
-    return {"scan": scan(px, lr, jump, test_from), "fear": fear_clock(px, test_from), "sizing": sized,
+    fear = fear_clock(px, test_from)
+    if fear is not None:
+        fear["vs"] = fear_vs_call(race, test_from)  # beside TimesFM's own VIX calls, when the race has them
+    return {"scan": scan(px, lr, jump, test_from), "fear": fear, "sizing": sized,
             "names": {k: names.get(k, k) for k in set(px.columns) | set(jump.columns)}, "test_from": test_from,
             "through": px.index[-1].date().isoformat()}
 
@@ -317,6 +354,11 @@ def describe(p: dict | None) -> str:
                      f"expects {f['week']} in a week and {f['month']} in a month.")
         for r in f["record"]:
             lines.append(f"  {r['h']:>2} days ahead: right {r['hit']:.1%} of {r['n']} days (95% {r['lo']:.1%}-{r['hi']:.1%}); strongest quarter {r['strong']:.1%}")
+        v = f.get("vs")
+        if v:
+            q = lambda x: "-" if x is None else f"{x:.0%}"
+            lines.append(f"  Beside TimesFM's weekly VIX calls ({v['n']} replayed origins): TimesFM right {q(v['tfm'])}, the clock {q(v['clock'])}; "
+                         f"when they agreed ({v['agree']}) right {q(v['agree_hit'])}; when they split ({v['split']}) TimesFM {q(v['split_tfm'])}, the clock {q(v['split_clock'])}.")
     if p["sizing"]:
         g = np.mean([r["gain"] for r in p["sizing"]])
         better = sum(r["gain"] > 0 for r in p["sizing"])

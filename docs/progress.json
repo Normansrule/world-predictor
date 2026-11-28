@@ -294,6 +294,16 @@
           "title": "120 series: Intel, Coca-Cola, cocoa, the Australian dollar, wildfire and summit news, lab-grown meat, Ozempic, Singapore weather and rain",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "The fear clock on Today: market fear beside TimesFM's weekly VIX call, with how often each was right when they agreed and when they split",
+          "done": true,
+          "evidence": "src/psychohistory/fastlane.py"
+        },
+        {
+          "title": "130 series: Disney, Pfizer, coffee, the Canadian dollar, flood and strike news, heat pumps, space tourism, Mexico City weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },
@@ -431,6 +441,11 @@
           "title": "Call It first in the menu (key G), a Today banner for it, and Scores moved under More on a phone",
           "done": true,
           "evidence": "site/app/index.html"
+        },
+        {
+          "title": "Call It topics, a no-timer mode, two new badges and where you beat the machines, area by area",
+          "done": true,
+          "evidence": "site/app/js/play.js"
         }
       ]
     },

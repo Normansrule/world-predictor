@@ -1803,3 +1803,30 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
   .rail .more-sheet a.phone-only { display: block; }
   .rail a.play-link::after { display: none; }
 }
+
+/* ---------- Call It: topics, timer switch, your edge by area (round 32) ---------- */
+.pl-sound { display: flex; gap: 6px; }
+.pl-sound button[data-act="relaxed"] { text-decoration: none; opacity: 1; }
+.pl-topics::before { content: "Topic"; align-self: center; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-right: 2px; }
+.pl-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; position: relative; }
+.pl-topics button { font: 500 13px var(--sans, inherit); color: var(--ink-2); padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--panel-2); transition: all .18s var(--ease); }
+.pl-topics button:hover { color: var(--ink); border-color: var(--c); }
+.pl-topics button[aria-checked="true"] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent); }
+.pl-edge { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.pl-edge th, .pl-edge td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line-soft); }
+.pl-edge th:first-child { text-align: left; }
+.pl-edge thead th { font: 500 11px var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.pl-edge td.up b { color: var(--up); } .pl-edge td.down b { color: var(--down); }
+
+/* ---------- Today: market fear, from the fear clock (round 32) ---------- */
+.mood { display: flex; gap: 16px; align-items: center; margin: -8px 0 28px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line-soft);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--mc) 14%, var(--panel)) 0%, var(--panel) 60%); --mc: var(--up); }
+.mood.rising { --mc: var(--down); }
+.mood p { margin: 0; } .mood-h { font-size: 15px; } .mood-s { font-size: 13px; color: var(--ink-2); margin-top: 2px !important; }
+.mood .w { color: var(--up); font-weight: 600; } .mood .l { color: var(--down); font-weight: 600; } .mood a { color: var(--tfm); white-space: nowrap; }
+.mood-g { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1;
+  border: 2px solid var(--mc); box-shadow: 0 0 18px color-mix(in srgb, var(--mc) 35%, transparent); }
+.mood-g b { font: 700 15px var(--mono); } .mood-g small { font: 500 9px var(--mono); color: var(--ink-2); letter-spacing: .08em; margin-top: 3px; }
+.tr-fc { font-size: 12px; color: var(--ink-3); } .tr-fc.yes { color: var(--up); }
+@media (max-width: 860px) { .mood { align-items: flex-start; padding: 12px 14px; gap: 12px; } }

@@ -17,6 +17,7 @@
     ["first", "First call", "Finish a run"], ["streak5", "On fire", "Five right in a row"], ["beatboth", "Machine breaker", "Beat TimesFM and Seldon in one run"],
     ["perfect", "Clean sheet", "Every call right in a run"], ["bullseye", "Bullseye", "Land within a tenth of a typical move"], ["allin", "Nerves of steel", "Win an All-in call"],
     ["daily3", "Habit", "Play the daily five three days running"], ["live", "On the record", "Make a call on the real future"], ["settled", "Called it", "Get a live call right"],
+    ["topic", "Specialist", "Beat TimesFM in a run on one topic"], ["allround", "All-rounder", "Call at least five in every area"],
   ];
   const LIMIT = { dir: 15, eye: 22 };
   const t = (d) => Date.parse(d + "T00:00:00Z");
@@ -26,7 +27,7 @@
   const pctTxt = (v) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + "%";
 
   // ---------- this browser's record ----------
-  function blank() { return { xp: 0, runs: 0, best: 0, bestDaily: 0, you: [0, 0], tfm: [0, 0], seldon: [0, 0], badges: {}, daily: {}, seen: [], live: [], streakBest: 0, history: [] }; }
+  function blank() { return { xp: 0, runs: 0, best: 0, bestDaily: 0, you: [0, 0], tfm: [0, 0], seldon: [0, 0], badges: {}, daily: {}, seen: [], live: [], streakBest: 0, history: [], topic: "mix", relaxed: false, areas: {} }; }
   function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(STORE)) || {}); } catch (e) { return blank(); } }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (e) {} }
   let P = load();
@@ -133,8 +134,9 @@
   const hash = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 
   // Draw n rounds: spread over the areas, never the same series twice, no window seen in the last 300.
-  async function deal(D, n, rand, eyes, avoidSeen) {
-    const { ids, meta } = pool(D);
+  async function deal(D, n, rand, eyes, avoidSeen, area) {
+    const all = pool(D), meta = all.meta;
+    const ids = area && area !== "mix" && all.ids.some((id) => meta[id].domain === area) ? all.ids.filter((id) => meta[id].domain === area) : all.ids;
     const byArea = {};
     ids.forEach((id) => (byArea[meta[id].domain] = byArea[meta[id].domain] || []).push(id));
     const areas = Object.keys(byArea).sort();
@@ -213,9 +215,10 @@
     const isDaily = mode === "daily";
     const n = isDaily ? 5 : 10, eyes = isDaily ? [4] : [4, 9];
     const seed = isDaily ? hash("call-it-" + today()) : (Math.random() * 2 ** 32) >>> 0;
-    Object.assign(G, { screen: "load", mode, n, rounds: [], i: 0, score: 0, streak: 0, best: 0, conf: 1, log: [], tally: { you: 0, tfm: 0, seldon: 0, radiant: 0, dirs: 0 } });
+    const topic = isDaily ? "mix" : P.topic || "mix";
+    Object.assign(G, { screen: "load", mode, n, topic, relaxed: !!P.relaxed, rounds: [], i: 0, score: 0, streak: 0, best: 0, conf: 1, log: [], tally: { you: 0, tfm: 0, seldon: 0, radiant: 0, dirs: 0 } });
     paint();
-    deal(Dref, n, rng(seed), eyes, !isDaily).then((R) => {
+    deal(Dref, n, rng(seed), eyes, !isDaily, topic).then((R) => {
       if (!R.length) { G.screen = "empty"; paint(); return; }
       G.rounds = R; G.n = R.length; G.screen = "round"; begin();
     });
@@ -229,6 +232,7 @@
   let timer = null, tickAt = 0;
   function clock() {
     cancelAnimationFrame(timer);
+    if (G.relaxed) return;  // no clock: take as long as you like (and no speed bonus)
     const total = G.left, t0 = performance.now();
     const ring = root.querySelector(".pl-ring i"), lab = root.querySelector(".pl-ring b");
     const step = (now) => {
@@ -266,11 +270,11 @@
     if (v.right) { G.streak++; G.best = Math.max(G.best, G.streak); if (R.kind === "dir") G.tally.you++; } else G.streak = 0;
     const combo = G.streak >= 8 ? 3 : G.streak >= 5 ? 2 : G.streak >= 3 ? 1.5 : 1;
     let pts;
-    if (R.kind === "dir") pts = v.right ? Math.round((100 * conf + Math.round(50 * (G.left / LIMIT.dir))) * combo) : -50 * (conf - 1) * 2;
+    if (R.kind === "dir") pts = v.right ? Math.round((100 * conf + (G.relaxed ? 0 : Math.round(50 * (G.left / LIMIT.dir)))) * combo) : -50 * (conf - 1) * 2;
     else pts = timeout ? 0 : Math.round((300 * v.close + 150 * v.beat.filter((b) => b[1]).length) * (v.right ? combo : 1));
     v.pts = pts; v.combo = combo;
     G.score = Math.max(0, G.score + pts);
-    G.log.push({ kind: R.kind, right: v.right, close: v.close, conf, timeout });
+    G.log.push({ kind: R.kind, right: v.right, close: v.close, conf, timeout, domain: R.domain, tfm: !!v.models["timesfm-2.5"], seldon: !!v.models.seldon });
     if (v.right && conf === 3 && R.kind === "dir") award("allin");
     if (G.streak >= 5) award("streak5");
     if (v.close >= 0.95) award("bullseye");
@@ -303,6 +307,14 @@
     const T = G.tally, beatT = T.you > T.tfm, beatS = T.you > T.seldon;
     P.runs++; P.you[0] += T.you; P.you[1] += T.dirs; P.tfm[0] += T.tfm; P.tfm[1] += T.dirs; P.seldon[0] += T.seldon; P.seldon[1] += T.dirs;
     P.streakBest = Math.max(P.streakBest, G.best);
+    P.areas = P.areas || {};
+    for (const l of G.log) {  // where you beat the machines: up-or-down calls by area
+      if (l.kind !== "dir" || !l.domain) continue;
+      const a = (P.areas[l.domain] = P.areas[l.domain] || [0, 0, 0, 0]);
+      a[0] += l.right ? 1 : 0; a[1]++; a[2] += l.tfm ? 1 : 0; a[3] += l.seldon ? 1 : 0;
+    }
+    if (G.topic && G.topic !== "mix" && beatT) award("topic");
+    if (Object.keys(AREA).every((k) => P.areas[k] && P.areas[k][1] >= 5)) award("allround");
     const before = level(P.xp);
     const gain = 20 + Math.round(G.score / 10) + (beatT ? 25 : 0) + (beatS ? 25 : 0);
     P.xp += gain;
@@ -373,7 +385,7 @@
     return `<div class="pl-hud"><button class="pl-x" data-act="quit" aria-label="Leave this run">✕</button><div class="pl-dots" aria-label="Round ${G.i + 1} of ${G.rounds.length}">${dots}</div>
       <div class="pl-stat"><small>Score</small><b data-score>${G.score.toLocaleString()}</b></div>
       <div class="pl-stat pl-combo ${combo > 1 ? "hot" : ""}"><small>Streak</small><b>${G.streak}${combo > 1 ? ` <em>×${combo}</em>` : ""}</b></div>
-      <div class="pl-ring" style="--k:1" aria-hidden="${G.phase !== "call"}"><i></i><b>${G.phase === "call" ? Math.ceil(G.left) : "✓"}</b></div></div>`;
+      <div class="pl-ring" style="--k:1" aria-hidden="${G.phase !== "call"}"><i></i><b>${G.phase !== "call" ? "✓" : G.relaxed ? "∞" : Math.ceil(G.left)}</b></div></div>`;
   }
   function roundView() {
     const R = G.rounds[G.i], v = G.verdict, rev = G.phase === "reveal";
@@ -414,21 +426,32 @@
         <p class="pl-lede">A real chart, the ending hidden. Call it higher or lower, then watch what really happened, and what TimesFM and Seldon said at that same moment. Can you beat the machines?</p>
         <div class="pl-cta"><button class="pl-go big" data-act="quick">Play a quick run <small>10 rounds · about 3 minutes</small></button>
         <button class="pl-ghost" data-act="daily" ${dailyDone ? "aria-describedby=pl-dd" : ""}>${dailyDone ? `Today's five: ${dailyDone.score} pts · play again for fun` : "Today's daily five"}<small id="pl-dd">${dailyDone ? "the first try counts" : "the same five for everyone today"}</small></button></div>
-        <div class="pl-sound"><button data-act="sound" aria-pressed="${Sound.on}">${Sound.on ? "Sound on" : "Sound off"}</button></div></section>
+        <div class="pl-topics" role="radiogroup" aria-label="Topic for a quick run">${[["mix", "Mixed"], ...Object.entries(AREA)].map(([k, n]) => `<button role="radio" aria-checked="${(P.topic || "mix") === k}" data-topic="${k}" style="--c:var(--${k === "mix" ? "you" : k})">${esc(n)}</button>`).join("")}</div>
+        <div class="pl-sound"><button data-act="sound" aria-pressed="${Sound.on}">${Sound.on ? "Sound on" : "Sound off"}</button><button data-act="relaxed" aria-pressed="${!P.relaxed}" title="Turn the countdown off to take your time; fast answers then earn no bonus">${P.relaxed ? "No timer" : "Timer on"}</button></div></section>
       <div class="pl-grid">
         <section class="card pl-card"><header class="ph"><h2>Your record</h2><span class="pm">kept in this browser</span></header>
           <div class="pl-level"><div class="pl-lv"><b>${L.n + 1}</b><small>level</small></div><div><p><b>${esc(L.name)}</b>${L.n + 1 < LEVELS.length ? ` · next: ${esc(LEVELS[L.n + 1])}` : ""}</p><i class="pl-xp"><s style="width:${(L.into / L.need) * 100}%"></s></i><small>${L.into} of ${L.need} XP · best run ${P.best.toLocaleString()} · best streak ${P.streakBest}</small></div></div>
-          <h3 class="pl-h3">Up or down, right so far</h3>${life}
+          <h3 class="pl-h3">Up or down, right so far</h3>${life}${edge()}
           <h3 class="pl-h3">Your last runs</h3>${runs()}
           <p class="pl-note">Same windows, same blind spot: the models forecast each one from only the data before it.</p></section>
         <section class="card pl-card"><header class="ph"><h2>Call the real future</h2><span class="pm">${pending ? `${pending} waiting` : "settles as data arrives"}</span></header>${liveView()}</section>
         <section class="card pl-card pl-wide"><header class="ph"><h2>Badges</h2><span class="pm">${Object.keys(P.badges).length} of ${BADGES.length}</span></header><div class="pl-badges">${badges}</div></section>
         <section class="card pl-card pl-wide"><header class="ph"><h2>How to play</h2></header><ol class="pl-how">
           <li><b>Read the chart.</b> Ninety real days of a market, a news topic, a technology or the weather. The dates stay hidden until the end, so hindsight can't help.</li>
-          <li><b>Make your call.</b> Higher or lower when the hidden stretch ends. Lean risks nothing; Sure and All in pay double and triple but cost you if wrong. Fast answers earn a bonus, and streaks multiply.</li>
+          <li><b>Make your call.</b> Higher or lower when the hidden stretch ends. Lean risks nothing; Sure and All in pay double and triple but cost you if wrong. Fast answers earn a bonus, and streaks multiply. Pick a topic to play just that area, or switch the timer off to take your time (then there is no speed bonus).</li>
           <li><b>Bullseye rounds</b> ask for a number: drag the dot to where you think it ends. Beat TimesFM's and Seldon's error for extra points.</li>
           <li><b>Watch it play out</b> beside the models. Keys: <kbd>←</kbd> lower, <kbd>→</kbd> higher, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> how sure, <kbd>Enter</kbd> next.</li></ol></section>
       </div></div>`;
+  }
+  // Where you beat the machines: your up-or-down record by area against TimesFM and Seldon on the same rounds.
+  function edge() {
+    const rows = Object.entries(AREA).map(([k, n]) => [k, n, (P.areas || {})[k]]).filter((r) => r[2] && r[2][1]);
+    if (!rows.length) return "";
+    const pc = (a, b) => Math.round((a / b) * 100);
+    return `<h3 class="pl-h3">Where you beat the machines</h3>
+      <div class="table-wrap"><table class="pl-edge"><thead><tr><th>Area</th><th>Calls</th><th>You</th><th>TimesFM</th><th>Seldon</th></tr></thead><tbody>
+      ${rows.map(([k, n, a]) => { const you = pc(a[0], a[1]), tf = pc(a[2], a[1]); return `<tr><th><span class="tag" style="--c:var(--${k})">${esc(n)}</span></th><td>${a[1]}</td><td class="${you > tf ? "up" : you < tf ? "down" : ""}"><b>${you}%</b></td><td>${tf}%</td><td>${pc(a[3], a[1])}%</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="pl-note">Green where you beat TimesFM. Pick a topic to practise where you're weakest; small samples swing a lot.</p>`;
   }
   function runs() {
     const H = P.history || [];
@@ -458,7 +481,7 @@
     const L = G.after, up = G.after.n > G.before.n;
     const sq = G.log.map((l) => `<span class="pl-sq ${l.kind === "eye" ? (l.close >= 0.75 ? "eye" : l.right ? "mid" : "no") : l.timeout ? "out" : l.right ? "ok" : "no"}"></span>`).join("");
     const verdict = T.you > T.tfm && T.you > T.seldon ? "You beat both machines." : T.you > T.tfm ? "You beat TimesFM." : T.you > T.seldon ? "You beat Seldon." : T.you === T.tfm ? "Level with TimesFM." : "The machines win this one.";
-    return `<div class="pl-end card"><p class="pl-kicker">${G.mode === "daily" ? `Daily five · ${day(today())}` : "Quick run"} · ${esc(grade)}</p>
+    return `<div class="pl-end card"><p class="pl-kicker">${G.mode === "daily" ? `Daily five · ${day(today())}` : G.topic && G.topic !== "mix" ? `Quick run · ${esc(AREA[G.topic])}` : "Quick run"} · ${esc(grade)}</p>
       <h1 class="pl-final"><b data-final>0</b><small>points${G.newBest ? " · new best!" : ""}</small></h1><div class="pl-sqs">${sq}</div>
       <p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p><div class="pl-vsw">${rows}</div>
       <div class="pl-level slim"><div class="pl-lv"><b>${L.n + 1}</b><small>level</small></div><div><p><b>+${G.gain} XP</b>${up ? ` · level up: <b>${esc(L.name)}</b>` : ` · ${esc(L.name)}`}</p><i class="pl-xp"><s data-xp="${L.into / L.need}"></s></i></div></div>
@@ -521,6 +544,8 @@
     if (b.dataset.conf) { G.conf = +b.dataset.conf; Sound.click(); root.querySelectorAll("[data-conf]").forEach((x) => x.setAttribute("aria-checked", String(+x.dataset.conf === G.conf))); return; }
     if (b.dataset.dir) return call(+b.dataset.dir);
     if (b.dataset.live) return callLive(b.dataset.live, +b.dataset.ld);
+    if (b.dataset.topic) { P.topic = b.dataset.topic; save(); Sound.click(); root.querySelectorAll("[data-topic]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.topic === P.topic))); return; }
+    if (act === "relaxed") { P.relaxed = !P.relaxed; save(); Sound.click(); b.setAttribute("aria-pressed", String(!P.relaxed)); b.textContent = P.relaxed ? "No timer" : "Timer on"; return; }
     if (act === "quick" || act === "again") return startRun(act === "again" ? G.mode : "quick");
     if (act === "daily") return startRun("daily");
     if (act === "lock") { Sound.click(); return settle(false); }

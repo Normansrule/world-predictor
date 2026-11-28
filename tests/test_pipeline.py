@@ -2243,6 +2243,32 @@ def test_fastlane_finds_a_planted_lead_drops_a_fake_one_and_reads_the_fear_clock
     assert fastlane.payload({"sp500": data["sp500"].iloc[:200]}, specs) is None
 
 
+def test_fear_clock_sits_beside_timesfm_vix_calls_without_peeking():
+    from psychohistory import fastlane
+    rng = np.random.default_rng(5)
+    days = pd.bdate_range("2016-01-01", "2024-12-31")
+    lv = np.zeros(len(days)); lv[0] = np.log(18)
+    for i in range(1, len(days)):
+        lv[i] = lv[i - 1] + 0.07 * (np.log(18) - lv[i - 1]) + rng.normal(0, 0.06)
+    a = [round(float(v), 4) for v in np.exp(lv)]
+    dates = [d.date().isoformat() for d in days]
+    origins = dates[800::21]
+    seer = [None] * len(a)  # a forecaster that knows the future: always right
+    contra = [None] * len(a)  # one that always calls the wrong way
+    for o in origins:
+        li = dates.index(o)
+        for k in range(li + 1, min(li + 22, len(a))):
+            seer[k] = a[k]
+            contra[k] = 2 * a[li] - a[k]
+    race = {"dates": dates, "actual": a, "origins": origins, "m": {"timesfm-2.5": seer}}
+    v = fastlane.fear_vs_call(race, test_from="2020-01-01")
+    assert v["n"] >= 40 and v["tfm"] == 1.0 and v["agree"] + v["split"] == v["n"]
+    assert 0.5 < v["clock"] < 1.0 and v["agree_hit"] == 1.0 and v["split_tfm"] == 1.0 and v["split_clock"] == 0.0
+    w = fastlane.fear_vs_call({**race, "m": {"timesfm-2.5": contra}}, test_from="2020-01-01")
+    assert w["tfm"] == 0.0 and w["clock"] == v["clock"]  # the clock never reads the forecaster or the future
+    assert fastlane.fear_vs_call(None) is None and fastlane.fear_vs_call({**race, "m": {}}) is None
+
+
 def test_race_grows_back_ten_years_on_a_fixed_grid_and_replays_without_peeking(tmp_path):
     """The race keeps TimesFM's windows (here a cheap stand-in), adds them newest first a few at a
     time on a grid that a new day does not shift, and replays Radiant and Seldon from windows that

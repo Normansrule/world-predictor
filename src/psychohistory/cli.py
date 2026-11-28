@@ -688,7 +688,12 @@ def cmd_fastlane(args) -> None:
     """The fast lane: does anything we follow move before markets do? A lead-lag scan, the fear clock
     and next week's move sizes, all scored on years no fit had seen."""
     specs = [s for s in catalog.CATALOG if s.id in set(fastlane.markets()) | set(fastlane.attention())]
-    p = fastlane.payload(_load(specs, args.data_dir), test_from=args.test_from)
+    vix = args.out_dir / "web" / "race" / "vix.json"  # the race's replayed TimesFM calls, written by `psychohistory race` just before
+    try:
+        race_vix = json.loads(vix.read_text()) if vix.exists() else None
+    except ValueError:
+        race_vix = None
+    p = fastlane.payload(_load(specs, args.data_dir), test_from=args.test_from, race=race_vix)
     print(fastlane.describe(p))
     path = fastlane.write(p, args.out_dir / "web" / "fastlane.json")
     if path:

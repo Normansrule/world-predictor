@@ -348,7 +348,7 @@
   }
 
   // The screen, top to bottom. Every change redraws it in place and keeps the scroll position.
-  const page = (F) => tour() + hero(F) + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
+  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
   const link = () => `#today/${state.id}${state.frame !== "all" ? ":" + state.frame : ""}`;
 
   function render(host, data, arg) {
@@ -365,6 +365,7 @@
     if (!state.id || !F.items.some((x) => x.id === state.id)) state.id = F.items.some((x) => x.id === "sp500") ? "sp500" : F.items[0].id;
     host.innerHTML = page(F);
     drawHistory();
+    if (window.WPFast) window.WPFast.mood(host, D);
     host.querySelectorAll(".counter b").forEach(count);
     if (arg) requestAnimationFrame(() => { const h = document.getElementById("tf-h"); if (h) h.scrollIntoView({ block: "start" }); });
     host.onclick = (e) => {
@@ -403,7 +404,7 @@
   function repaint(host, F) {
     const y = scrollY;
     host.innerHTML = page(F);
-    drawHistory(); scrollTo(0, y);
+    drawHistory(); if (window.WPFast) window.WPFast.mood(host, D); scrollTo(0, y);
     window.history.replaceState(null, "", link());  // the address always names what is on screen
   }
   // Counters count up once, unless motion is reduced.

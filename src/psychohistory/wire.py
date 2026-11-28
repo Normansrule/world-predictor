@@ -41,6 +41,8 @@ QUERIES = {
     "visa": '"Visa Inc"', "wmt": "Walmart", "hsi": '"Hang Seng"', "soybeans": "soybeans", "wiki_6g": '"6G"', "wiki_mrna": '"mRNA"',
     "intc": "Intel chips", "ko": "Coca-Cola", "cocoa": '"cocoa prices"', "audusd": '("Australian dollar" OR "Reserve Bank of Australia")',
     "wiki_cultured_meat": '"lab-grown meat"', "wiki_semaglutide": '(Ozempic OR Wegovy OR semaglutide)',
+    "dis": "Disney", "pfe": "Pfizer", "coffee": '"coffee prices"', "usdcad": '("Canadian dollar" OR "Bank of Canada")',
+    "wiki_heat_pump": '"heat pumps"', "wiki_space_tourism": '"space tourism"',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets
 

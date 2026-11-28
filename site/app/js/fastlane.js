@@ -34,6 +34,7 @@
       <p class="fl-s">Fear overreacts and then fades: half the gap to normal closes in about <b>${f.half_life ?? "–"} trading days</b>. Expected in a week: <b>${f.week}</b>; in a month: <b>${f.month}</b>, so fear should ${f.falls ? "fall" : "rise"}.</p>
       <table class="fl-t"><thead><tr><th>Ahead</th><th>Right</th><th>95% range</th><th>Surest quarter</th></tr></thead><tbody>
       ${f.record.map((r) => `<tr><td>${r.h === 1 ? "1 day" : r.h === 5 ? "1 week" : "1 month"}</td><td><b>${pct(r.hit, 1)}</b></td><td>${pct(r.lo)}–${pct(r.hi)}</td><td>${pct(r.strong)}</td></tr>`).join("")}</tbody></table>
+      ${f.vs ? `<p class="fl-s">Beside TimesFM's own weekly VIX calls (${f.vs.n} replayed weeks): TimesFM right <b>${pct(f.vs.tfm)}</b>, the clock <b>${pct(f.vs.clock)}</b>. When they agreed (${f.vs.agree}), right ${pct(f.vs.agree_hit)}; when they split (${f.vs.split}), TimesFM ${pct(f.vs.split_tfm)} and the clock ${pct(f.vs.split_clock)}. Few weeks, so read it as a hint.</p>` : ""}
       <p class="fl-n">${f.record[0] ? f.record[0].n.toLocaleString() : ""} days since ${year(p.test_from)}, each scored from a fit on the three years before it. The range is a block bootstrap, so it stays honest about runs of similar days.</p></div>`;
   }
 
@@ -75,5 +76,43 @@
     });
   }
 
-  window.WPFast = { hydrate, html };
+  // The fear clock on Today, beside the weekly VIX call: where fear is, where it tends to go, and whether
+  // TimesFM's call agrees. The clock's own record is the held-out weekly hit rate, not a promise.
+  function moodHtml(p, D) {
+    const f = p && p.fear;
+    if (!f || !f.record) return "";
+    const wk = f.record.find((r) => r.h === 5) || f.record[0];
+    const call = ((D && D.tally && D.tally.now) || []).find((c) => c.id === "vix");
+    const gap = f.now - f.normal, level = Math.abs(gap) < 1 ? "close to" : gap > 0 ? (gap > 6 ? "well above" : "above") : (gap < -4 ? "well below" : "below");
+    const agree = call ? call.up === !f.falls : null;
+    return `<section class="mood ${f.falls ? "easing" : "rising"}" aria-label="Market fear">
+      <div class="mood-g" aria-hidden="true"><b>${f.now}</b><small>VIX</small></div>
+      <div><p class="mood-h"><b>Market fear</b> is ${level} its normal of about ${f.normal} (VIX on ${esc(f.date)}). The fear clock expects about <b>${f.week}</b> in a week, so fear should <b>${f.falls ? "ease" : "rise"}</b>.</p>
+      <p class="mood-s">The clock was right on ${pct(wk.hit)} of weeks it had never seen since ${year(p.test_from)}.${call ? ` TimesFM's call this week: ${call.up ? "higher" : "lower"}, ${agree ? '<span class="w">the clock agrees</span>' : '<span class="l">the clock disagrees</span>'}.` : ""}${vsLine(f.vs, call ? agree : null)} <a href="#markets">The fast lane</a></p></div></section>`;
+  }
+  // The replayed record of the two side by side: how often TimesFM's weekly VIX call came true when the
+  // clock agreed with it, and when it did not. Few weeks, so it says how few.
+  function vsLine(v, agree) {
+    if (!v || v.agree_hit == null) return "";
+    const split = v.split && v.split_tfm != null ? ` When they split (${v.split} weeks), TimesFM was right ${pct(v.split_tfm)} and the clock ${pct(v.split_clock)}.` : "";
+    const lead = agree === true ? " That helps: " : agree === false ? " Worth knowing: " : " ";
+    return `${lead}on ${v.n} replayed weeks, when the two agreed (${v.agree}) TimesFM was right ${pct(v.agree_hit)}.${split}`;
+  }
+  function mood(root, D) {
+    const box = root && root.querySelector("[data-mood]");
+    if (!box) return;
+    load().then((p) => {
+      const h = moodHtml(p, D);
+      if (!h || !box.isConnected) return;
+      box.innerHTML = h; box.hidden = false;
+      const card = root.querySelector('.tr-card[href="#series/vix"] .tr-foot');
+      if (card && p.fear && D.tally) {
+        const c = D.tally.now.find((x) => x.id === "vix");
+        if (c && !card.querySelector(".tr-fc")) card.insertAdjacentHTML("beforeend", `<span class="tr-fc ${c.up === !p.fear.falls ? "yes" : ""}" title="The fear clock, right on about 6 weeks in 10 it never saw">fear clock ${c.up === !p.fear.falls ? "agrees" : "disagrees"}</span>`);
+      }
+      if (window.WPMotion) window.WPMotion.enter([box], { y: 8 });
+    });
+  }
+
+  window.WPFast = { hydrate, html, mood, moodHtml };
 })();

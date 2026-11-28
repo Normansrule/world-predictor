@@ -115,7 +115,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 120 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November), every one fetched from free open data, forecast by the same
+  the weather and the planet: 130 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -1115,8 +1115,12 @@ beat.
   you can share as a row of squares.
 - **Call the real future**: higher or lower for about a week ahead on a few live series. TimesFM's
   sealed call is shown once you have made yours, and both are settled when the data arrives.
-- **Your record**: levels from *Coin flipper* to *Seldon's heir*, nine badges, your last runs, and your
-  lifetime hit rate next to TimesFM's and Seldon's on the same rounds. All of it stays in your browser.
+- **Topics and no-timer play**: a quick run can stick to one area (markets, world news, politics,
+  technology, or weather and Earth), and the countdown can be switched off for anyone who wants to take
+  their time; without the clock there is no speed bonus.
+- **Your record**: levels from *Coin flipper* to *Seldon's heir*, eleven badges, your last runs, your
+  lifetime hit rate next to TimesFM's and Seldon's on the same rounds, and **where you beat the
+  machines**: your up-or-down record by area beside theirs. All of it stays in your browser.
 
 Sound is made on the spot with the Web Audio API (no files), and can be switched off. Keys: <kbd>←</kbd>
 lower, <kbd>→</kbd> higher, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> how sure, <kbd>Enter</kbd> next; on a
@@ -1157,6 +1161,15 @@ one day ahead, 59.6% one week ahead and 63.0% one month ahead** since 2021, and 
 95% range (a block bootstrap, Künsch, 1989, so runs of calm or panicky days are not counted as
 independent) stays above a coin toss. In the quarter of days furthest from normal it was right 57%,
 63% and 73% of the time.
+
+**The fear clock on Today.** Today now opens with a *Market fear* strip: where the VIX is against its
+normal, where the clock expects it in a week, and whether the clock agrees with TimesFM's own weekly VIX
+call (the VIX card in *What it says now* says so too). Both were replayed side by side on the race's
+70 weekly origins since 2021, each from only the data before it: TimesFM was right 59% of weeks and the
+clock 61%. When the two agreed (54 weeks) TimesFM was right 63%; when they split (16 weeks) TimesFM was
+right 44% and the clock 56%. Sixteen weeks is a hint, not proof, and the strip says how few they are.
+
+<img src="docs/assets/app-today-fear.png" alt="The Market fear strip on Today: the VIX at 19.46 in a green ring, above its normal of about 17.03; the fear clock expects about 18.63 in a week, so fear should ease; TimesFM's call this week is lower and the clock agrees; on 70 replayed weeks TimesFM was right 63% when the two agreed" width="100%">
 
 **Risk first.** Before the direction, the size. Each market gets a range meant to hold 8 weeks in 10
 for its next week, from its own recent swings; fear and attention spikes join only where they made
@@ -2152,7 +2165,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**87 of 89 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**90 of 92 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2192,7 +2205,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 27/27</summary>
+<details><summary><b>🚀 New technologies</b> · 29/29</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2221,10 +2234,12 @@ World Predictor is Apache-2.0).
 - [x] 110 series: Visa, Walmart, Hang Seng, soybeans, cyber and UN news, 6G, mRNA, Cape Town weather and rain
 - [x] Call It: a game on real data against TimesFM, Seldon and Radiant, with a daily five and live calls
 - [x] 120 series: Intel, Coca-Cola, cocoa, the Australian dollar, wildfire and summit news, lab-grown meat, Ozempic, Singapore weather and rain
+- [x] The fear clock on Today: market fear beside TimesFM's weekly VIX call, with how often each was right when they agreed and when they split
+- [x] 130 series: Disney, Pfizer, coffee, the Canadian dollar, flood and strike news, heat pumps, space tourism, Mexico City weather and rain
 
 </details>
 
-<details><summary><b>🌐 Web app (GitHub Pages)</b> · 26/26</summary>
+<details><summary><b>🌐 Web app (GitHub Pages)</b> · 27/27</summary>
 
 - [x] World terminal: command line, world board, movers, just-opened forecasts, focus and scoreboard
 - [x] Your book: sealed calls settled for good, running skill against TimesFM, export and import
@@ -2252,6 +2267,7 @@ World Predictor is Apache-2.0).
 - [x] Five-button navigation and the Dusk palette
 - [x] A livelier look: a slowly drifting colour backdrop, gradient areas and a glowing hover dot on every chart, motion by anime.js, and a Calm switch
 - [x] Call It first in the menu (key G), a Today banner for it, and Scores moved under More on a phone
+- [x] Call It topics, a no-timer mode, two new badges and where you beat the machines, area by area
 
 </details>
 
