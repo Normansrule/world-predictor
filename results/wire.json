@@ -1,6 +1,198 @@
 {
- "fetched": "2026-11-28T20:13Z",
+ "fetched": "2026-11-29T01:05Z",
  "topics": {
+  "news_wildfire": {
+   "query": "(wildfire OR drought)",
+   "articles": [
+    {
+     "title": "Roosters out to regain NRL pride with World Club win",
+     "url": "https://www.juneesoutherncross.com.au/story/9399939/roosters-out-to-regain-nrl-pride-with-world-club-win/",
+     "domain": "juneesoutherncross.com.au",
+     "country": "Australia",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "Roosters out to regain NRL pride with World Club win",
+     "url": "https://www.easternriverinachronicle.com.au/story/9399939/roosters-out-to-regain-nrl-pride-with-world-club-win/",
+     "domain": "easternriverinachronicle.com.au",
+     "country": "Australia",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "Pacific Storms Bring Heavy Rain to the West Coast Starting Sunday",
+     "url": "https://www.weathernationtv.com/news/pacific-storms-bring-heavy-rain-to-the-west-coast-starting-sunday",
+     "domain": "weathernationtv.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "F1 news : Liam Lawson sees missed opportunity after Qatar qualifying recovery",
+     "url": "https://speedcafe.com/f1-news-2026-qatar-grand-prix-qualifying-liam-lawson-reaction-racing-bulls-comments-what-happened-arvid-lindblad/",
+     "domain": "speedcafe.com",
+     "country": "Australia",
+     "seen": "2026-11-28T22:15Z"
+    },
+    {
+     "title": "Dak Prescott has become Lions Matthew Stafford and the Cowboys can only blame themselves",
+     "url": "https://fansided.com/nfl/dak-prescott-has-become-lions-matthew-stafford-and-the-cowboys-can-only-blame-themselves",
+     "domain": "fansided.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:15Z"
+    },
+    {
+     "title": "Conflict Expert : Civil War in Europe UNAVOIDABLE and Coming  Sooner Than You Think",
+     "url": "https://thenewamerican.com/world-news/europe/conflict-expert-civil-war-in-europe-unavoidable-and-coming-sooner-than-you-think/",
+     "domain": "thenewamerican.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:15Z"
+    }
+   ],
+   "fetched": "2026-11-29T00:54Z"
+  },
+  "politics_summits": {
+   "query": "(\"G7 summit\" OR \"G20 summit\")",
+   "articles": [
+    {
+     "title": "Watch : Zelensky Calls Putin  A Killer ... Wants Crimea Bridge  Demolished Completely  As Russia Warns Nuclear War  Inching Closer",
+     "url": "http://www.zerohedge.com/geopolitical/watch-zelensky-wants-putins-crimean-bridge-demolished-completely-russia-warns-nuclear",
+     "domain": "zerohedge.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "PM Modi Canada visit puts bilateral ties , trade talks in focus",
+     "url": "https://ianslive.in/pm-modis-canada-visit-puts-bilateral-ties-trade-talks-in-focus--20261128214202",
+     "domain": "ianslive.in",
+     "country": "India",
+     "seen": "2026-11-28T18:30Z"
+    },
+    {
+     "title": "PM Modi Canada visit puts bilateral ties , trade talks in focus",
+     "url": "https://www.prokerala.com/news/articles/a1842364.html",
+     "domain": "prokerala.com",
+     "country": "India",
+     "seen": "2026-11-28T17:30Z"
+    },
+    {
+     "title": "President Ramaphosa holds Mlambo - Ngcuka up as standard for public office",
+     "url": "https://www.sanews.gov.za/south-africa/president-ramaphosa-holds-mlambo-ngcuka-standard-public-office",
+     "domain": "sanews.gov.za",
+     "country": "South Africa",
+     "seen": "2026-11-28T12:45Z"
+    },
+    {
+     "title": "OBITUARY | Dr Phumzile Mlambo - Ngcuka , from anti - apartheid educator to global women rights pioneer",
+     "url": "https://theherald.co.za/news/2026-11-28-obituary-dr-phumzile-mlambo-ngcuka-from-anti-apartheid-educator-to-global-women-s-rights-pioneer/",
+     "domain": "theherald.co.za",
+     "country": "South Africa",
+     "seen": "2026-11-28T10:45Z"
+    },
+    {
+     "title": "OBITUARY | Dr Phumzile Mlambo - Ngcuka , from anti - apartheid educator to global women rights pioneer",
+     "url": "https://dailydispatch.co.za/news/2026-11-28-obituary-dr-phumzile-mlambo-ngcuka-from-anti-apartheid-educator-to-global-women-s-rights-pioneer/",
+     "domain": "dailydispatch.co.za",
+     "country": "",
+     "seen": "2026-11-28T10:45Z"
+    }
+   ],
+   "fetched": "2026-11-29T00:59Z"
+  },
+  "politics_strikes": {
+   "query": "(\"general strike\" OR \"labor strike\" OR walkout)",
+   "articles": [
+    {
+     "title": "Mudavadi : Stop interfering with IEBC , prepare for 2027 elections",
+     "url": "https://www.standardmedia.co.ke/politics/article/2001563278/mudavadi-stop-interfering-with-iebc-prepare-for-2027-elections",
+     "domain": "standardmedia.co.ke",
+     "country": "Kenya",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "1 Thrushwood Ln Great Barrington , MA 01236 / iBerkshires . com - The Berkshires online guide to events , news and Berkshire County community information .",
+     "url": "https://www.iberkshires.com/realestate/new/listing/73971/1-Thrushwood-Ln-Great-Barrington.html",
+     "domain": "iberkshires.com",
+     "country": "United States",
+     "seen": "2026-11-28T16:45Z"
+    },
+    {
+     "title": "Luxury homes for sale in the Racine County area Updated Nov . 28 , 2026",
+     "url": "https://journaltimes.com/life-entertainment/local/home-gardening/collection_776e76f4-553f-518c-adf2-a9216bab7330.html",
+     "domain": "journaltimes.com",
+     "country": "United States",
+     "seen": "2026-11-28T15:30Z"
+    },
+    {
+     "title": "Luxury homes for sale in the La Crosse area Updated Nov . 28 , 2026",
+     "url": "https://lacrossetribune.com/life-entertainment/local/home-gardening/collection_94e6b285-39ac-5a22-bed6-36fd67ffb4cd.html",
+     "domain": "lacrossetribune.com",
+     "country": "United States",
+     "seen": "2026-11-28T15:15Z"
+    },
+    {
+     "title": "Surrendering before BJP : Pinarayi Vijayan accuses Congress - led UDF government of being in secret alliance with BJP",
+     "url": "http://www.indiagazette.com/news/279470964/surrendering-before-bjp-pinarayi-vijayan-accuses-congress-led-udf-government-of-being-in-secret-alliance-with-bjp",
+     "domain": "indiagazette.com",
+     "country": "India",
+     "seen": "2026-11-28T14:45Z"
+    },
+    {
+     "title": "Luxury homes for sale in the Glens Falls area Updated Nov . 28 , 2026",
+     "url": "https://poststar.com/life-entertainment/local/home-gardening/collection_451ee60a-3a00-524c-ad88-8f889da6196d.html",
+     "domain": "poststar.com",
+     "country": "United States",
+     "seen": "2026-11-28T14:30Z"
+    }
+   ],
+   "fetched": "2026-11-29T00:59Z"
+  },
+  "politics_nato": {
+   "query": "NATO",
+   "articles": [
+    {
+     "title": "WATCH : TWTW – How Close Is Direct War With Russia ? – Consortium News",
+     "url": "https://consortiumnews.com/2026/11/28/watch-twtw-how-close-is-direct-war-with-russia/",
+     "domain": "consortiumnews.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "Is Palantir Stock a Buy After Poland Signed a Deal to Use Its AI Software Across Its Military ?",
+     "url": "https://www.fool.com/investing/2026/11/28/is-palantir-stock-a-buy-after-poland-signed-a-deal-to-use-its-ai-software-across-its-military/",
+     "domain": "fool.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "How an elderly woman eviction and subsequent death prompted a snap election in Spain",
+     "url": "https://www.abc.net.au/news/2026-11-29/spain-election-pedro-sanchez-nunez-feijoo-abascal/107438538",
+     "domain": "abc.net.au",
+     "country": "Australia",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "newsroomamerica . com",
+     "url": "https://newsroomamerica.com/?before=125363",
+     "domain": "newsroomamerica.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "Watch : Zelensky Calls Putin  A Killer ... Wants Crimea Bridge  Demolished Completely  As Russia Warns Nuclear War  Inching Closer",
+     "url": "http://www.zerohedge.com/geopolitical/watch-zelensky-wants-putins-crimean-bridge-demolished-completely-russia-warns-nuclear",
+     "domain": "zerohedge.com",
+     "country": "United States",
+     "seen": "2026-11-28T22:30Z"
+    },
+    {
+     "title": "This ridiculed crackpot 1950s scaremongering backfired and is now a GOP nightmare",
+     "url": "https://www.rawstory.com/raw-investigates/gop-billionaires/",
+     "domain": "rawstory.com",
+     "country": "United States",
+     "seen": "2026-11-28T21:15Z"
+    }
+   ],
+   "fetched": "2026-11-29T01:02Z"
+  },
   "news_ai": {
    "query": "\"artificial intelligence\"",
    "articles": [
@@ -47,7 +239,8 @@
      "seen": "2026-11-28T19:30Z"
     }
    ],
-   "fetched": "2026-11-28T20:03Z"
+   "fetched": "2026-11-28T20:03Z",
+   "stale": true
   },
   "news_housing": {
    "query": "(\"housing market\" OR \"house prices\")",
@@ -95,7 +288,8 @@
      "seen": "2026-11-28T17:15Z"
     }
    ],
-   "fetched": "2026-11-28T20:04Z"
+   "fetched": "2026-11-28T20:04Z",
+   "stale": true
   },
   "news_cyber": {
    "query": "(cyberattack OR ransomware)",
@@ -143,7 +337,8 @@
      "seen": "2026-11-28T19:15Z"
     }
    ],
-   "fetched": "2026-11-28T20:04Z"
+   "fetched": "2026-11-28T20:04Z",
+   "stale": true
   },
   "news_energy": {
    "query": "(\"energy prices\" OR \"energy crisis\")",
@@ -191,7 +386,8 @@
      "seen": "2026-11-28T19:00Z"
     }
    ],
-   "fetched": "2026-11-28T20:10Z"
+   "fetched": "2026-11-28T20:10Z",
+   "stale": true
   },
   "news_jobs": {
    "query": "(layoffs OR unemployment)",
@@ -239,7 +435,8 @@
      "seen": "2026-11-28T19:45Z"
     }
    ],
-   "fetched": "2026-11-28T20:12Z"
+   "fetched": "2026-11-28T20:12Z",
+   "stale": true
   },
   "politics_un": {
    "query": "(\"United Nations\" OR \"Security Council\")",
@@ -287,7 +484,8 @@
      "seen": "2026-11-28T19:45Z"
     }
    ],
-   "fetched": "2026-11-28T20:13Z"
+   "fetched": "2026-11-28T20:13Z",
+   "stale": true
   },
   "silver": {
    "query": "\"silver price\"",
@@ -2195,16 +2393,16 @@
   }
  },
  "failed": {
-  "news_wildfire": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28wildfire+OR+drought%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=",
-  "politics_summits": "skipped: the wire's time budget ran out",
-  "politics_nato": "skipped: the wire's time budget ran out",
-  "politics_immigration": "skipped: the wire's time budget ran out",
+  "news_floods": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28flood+OR+flooding%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d",
+  "politics_immigration": "Busy: GDELT still busy after 495s of back-off this run (budget 600s)",
   "wiki_drones": "skipped: the wire's time budget ran out",
   "wiki_vr": "skipped: the wire's time budget ran out",
   "wiki_6g": "skipped: the wire's time budget ran out",
   "wiki_mrna": "skipped: the wire's time budget ran out",
   "wiki_cultured_meat": "skipped: the wire's time budget ran out",
   "wiki_semaglutide": "skipped: the wire's time budget ran out",
+  "wiki_heat_pump": "skipped: the wire's time budget ran out",
+  "wiki_space_tourism": "skipped: the wire's time budget ran out",
   "wiki_neuralink": "skipped: the wire's time budget ran out",
   "meta": "skipped: the wire's time budget ran out",
   "jpm": "skipped: the wire's time budget ran out",
@@ -2213,6 +2411,8 @@
   "visa": "skipped: the wire's time budget ran out",
   "wmt": "skipped: the wire's time budget ran out",
   "intc": "skipped: the wire's time budget ran out",
+  "dis": "skipped: the wire's time budget ran out",
+  "pfe": "skipped: the wire's time budget ran out",
   "ko": "skipped: the wire's time budget ran out",
   "hsi": "skipped: the wire's time budget ran out",
   "brk": "skipped: the wire's time budget ran out",
@@ -2228,9 +2428,11 @@
   "usdjpy": "skipped: the wire's time budget ran out",
   "gbpusd": "skipped: the wire's time budget ran out",
   "audusd": "skipped: the wire's time budget ran out",
+  "usdcad": "skipped: the wire's time budget ran out",
   "platinum": "skipped: the wire's time budget ran out",
   "soybeans": "skipped: the wire's time budget ran out",
   "cocoa": "skipped: the wire's time budget ran out",
+  "coffee": "skipped: the wire's time budget ran out",
   "xrp": "skipped: the wire's time budget ran out",
   "solana": "skipped: the wire's time budget ran out",
   "news_election": "skipped: the wire's time budget ran out",
@@ -2276,6 +2478,12 @@
   "tlt": "skipped: the wire's time budget ran out",
   "vix": "skipped: the wire's time budget ran out",
   "oil_wti": "skipped: the wire's time budget ran out",
-  "copper": "skipped: the wire's time budget ran out"
+  "copper": "skipped: the wire's time budget ran out",
+  "news_ai": "skipped: the wire's time budget ran out",
+  "news_housing": "skipped: the wire's time budget ran out",
+  "news_cyber": "skipped: the wire's time budget ran out",
+  "news_energy": "skipped: the wire's time budget ran out",
+  "news_jobs": "skipped: the wire's time budget ran out",
+  "politics_un": "skipped: the wire's time budget ran out"
  }
 }
