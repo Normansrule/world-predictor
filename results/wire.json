@@ -1,6 +1,280 @@
 {
- "fetched": "2026-11-30T07:02Z",
+ "fetched": "2026-11-30T18:50Z",
  "topics": {
+  "news_floods": {
+   "query": "(flood OR flooding)",
+   "articles": [
+    {
+     "title": "Military explosives found on North Carolina beach after Thanksgiving coastal storm",
+     "url": "https://nypost.com/2026/11/30/us-news/military-explosives-found-on-north-carolina-beach-after-thanksgiving-coastal-storm/",
+     "domain": "nypost.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Heavy rain set to disrupt rail services across parts of united kingdom",
+     "url": "https://www.leighjournal.co.uk/news/national/26772960.heavy-rain-set-disrupt-rail-services-across-parts-uk/",
+     "domain": "leighjournal.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "New York landlords face a $113K sewer repair bill that is  enough to bankrupt u after a pipe collapsed beneath a public street",
+     "url": "https://www.aol.com/articles/york-landlords-face-113k-sewer-110000000.html",
+     "domain": "aol.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "What to Do in Port Louis in December 2026 : Hariharan , Afro House",
+     "url": "https://www.riotimesonline.com/what-to-do-in-port-louis-in-december-2026/",
+     "domain": "riotimesonline.com",
+     "country": "Brazil",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Yellow warning for heavy rain across parts of Cumbria",
+     "url": "https://www.timesandstar.co.uk/news/26772994.yellow-warning-heavy-rain-across-parts-cumbria/",
+     "domain": "timesandstar.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "SM  leap of faith",
+     "url": "https://www.rappler.com/business/sm-henry-sy-leap-of-faith-philippines/",
+     "domain": "rappler.com",
+     "country": "Philippines",
+     "seen": "2026-11-30T11:30Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:40Z"
+  },
+  "politics_corruption": {
+   "query": "(corruption OR bribery)",
+   "articles": [
+    {
+     "title": "Spain : Sánchez leaves office after 8 years ; Right party returns to power",
+     "url": "https://english.wafa.ps/Pages/Details/177413",
+     "domain": "english.wafa.ps",
+     "country": "Israel",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Artwork recovered in Malaysia 1MDB scandal go on display",
+     "url": "https://www.wsbradio.com/entertainment/picasso-mir-artworks/6HT65FVHEI5DDJJ7FANY2RWJ34/",
+     "domain": "wsbradio.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "ánchez lost , huh ?: World leaders react to Spain election results",
+     "url": "https://www.thejournal.ie/spain-election-results-7242785-Nov2026/",
+     "domain": "thejournal.ie",
+     "country": "Ireland",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "🎧 The Plan to Replace the Electoral College",
+     "url": "https://www.theepochtimes.com/article/-the-plan-to-replace-the-electoral-college-6130833",
+     "domain": "theepochtimes.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Police use of GTA VI imagery a  clumsy  effort at propaganda – Brandon Sun",
+     "url": "https://www.brandonsun.com/opinion/2026/11/30/police-use-of-gta-vi-imagery-a-clumsy-effort-at-propaganda",
+     "domain": "brandonsun.com",
+     "country": "Canada",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "RJD , JMM reaffirm opposition to Delimitation Bill despite skipping INDIA bloc meeting",
+     "url": "http://www.bignewsnetwork.com/news/279474299/rjd-jmm-reaffirm-opposition-to-delimitation-bill-despite-skipping-india-bloc-meeting",
+     "domain": "bignewsnetwork.com",
+     "country": "United States",
+     "seen": "2026-11-30T06:45Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:41Z"
+  },
+  "politics_immigration": {
+   "query": "(immigration OR migrants)",
+   "articles": [
+    {
+     "title": "Spain : Sánchez leaves office after 8 years ; Right party returns to power",
+     "url": "https://english.wafa.ps/Pages/Details/177413",
+     "domain": "english.wafa.ps",
+     "country": "Israel",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Spain Socialist prime minister toppled by conservative and far - right parties",
+     "url": "https://www.leighjournal.co.uk/news/national/26773007.spains-socialist-prime-minister-toppled-conservative-far-right-parties/",
+     "domain": "leighjournal.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Sitton : Dissecting Texas blue wave : Values or leadership ?",
+     "url": "https://tylerpaper.com/2026/11/30/sitton-dissecting-texass-blue-wave-values-or-leadership/",
+     "domain": "tylerpaper.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Canada has ended a program that transformed refugee lives , and made Canadians better",
+     "url": "https://www.theglobeandmail.com/opinion/article-canada-ended-program-transformed-refugees-lives/",
+     "domain": "theglobeandmail.com",
+     "country": "Canada",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Spain election win for right cheered by Trump and allies in Europe",
+     "url": "https://www.nbcnews.com/world/spain/spain-election-win-right-trump-europe-pp-vox-sanchez-rcna611928",
+     "domain": "nbcnews.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "GOP faces  civil war  over MAGA movement future after midterm wipeout",
+     "url": "https://www.hawaiitribune-herald.com/2026/11/30/nation-world-news/gop-faces-civil-war-over-maga-movements-future-after-midterm-wipeout/",
+     "domain": "hawaiitribune-herald.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:41Z"
+  },
+  "wiki_drones": {
+   "query": "drones",
+   "articles": [
+    {
+     "title": "Russian firm deploys brain - implanted pigeons as remote - controlled biodrones with cameras pigeons offer hours - long aerial photography services without drone permits",
+     "url": "https://www.tomshardware.com/tech-industry/drones/russian-firm-deploys-brain-implanted-pigeons-as-remote-controlled-biodrones-with-cameras-pigeons-offer-hours-long-aerial-photography-services-without-drone-permits",
+     "domain": "tomshardware.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "Civilians reportedly killed in wave of covert UAE - US strikes in Somalia",
+     "url": "https://www.theguardian.com/global-development/2026/nov/30/somalia-ghost-drone-secret-airstrikes-civilians-killed-us-uae-islamic-state",
+     "domain": "theguardian.com",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T05:30Z"
+    },
+    {
+     "title": "Drones widely used on northeast China black soil farmlands",
+     "url": "https://www.globaltimes.cn/page/202611/1375302.shtml",
+     "domain": "globaltimes.cn",
+     "country": "China",
+     "seen": "2026-11-30T05:15Z"
+    },
+    {
+     "title": "It possible ...: Trump responds to reports of Iran using Starlink in strikes",
+     "url": "http://www.heraldglobe.com/news/279473956/it-possible-trump-responds-to-reports-of-iran-using-starlink-in-strikes",
+     "domain": "heraldglobe.com",
+     "country": "United States",
+     "seen": "2026-11-30T05:15Z"
+    },
+    {
+     "title": "Starlink in Iran war ? Musk denies report of satellite network being used against US forces",
+     "url": "https://timesofindia.indiatimes.com/world/us/starlink-in-iran-war-musk-denies-report-of-satellite-network-being-used-against-us-forces/articleshow/136281258.cms",
+     "domain": "timesofindia.indiatimes.com",
+     "country": "India",
+     "seen": "2026-11-30T05:15Z"
+    },
+    {
+     "title": "Cambodia , China begin eighth Golden Dragon military exercises with nearly 3 , 000 troops",
+     "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/30/cambodia-china-begin-eighth-golden-dragon-military-exercises-with-nearly-3000-troops",
+     "domain": "thestar.com.my",
+     "country": "Malaysia",
+     "seen": "2026-11-30T04:45Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:44Z"
+  },
+  "wiki_vr": {
+   "query": "\"virtual reality\"",
+   "articles": [
+    {
+     "title": "Hampshire pupils explore STEAM careers at hands - on event",
+     "url": "https://www.basingstokegazette.co.uk/news/26770226.hampshire-pupils-explore-steam-careers-hands-on-event/",
+     "domain": "basingstokegazette.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "7 Most Relaxing Isekai Anime With Wildly Overpowered Main Heroes",
+     "url": "https://screenrant.com/most-relaxing-isekai-anime-overpowered-hero/",
+     "domain": "screenrant.com",
+     "country": "United States",
+     "seen": "2026-11-30T05:15Z"
+    },
+    {
+     "title": "UH receives $3M to strengthen Hawaii rural nursing workforce",
+     "url": "https://www.hawaiinewsnow.com/2026/11/30/uh-receives-3m-strengthen-hawaiis-rural-nursing-workforce/",
+     "domain": "hawaiinewsnow.com",
+     "country": "United States",
+     "seen": "2026-11-30T04:45Z"
+    },
+    {
+     "title": "UH gets $3M federal grant to boost rural nursing workforce | Honolulu Star - Advertiser",
+     "url": "https://www.staradvertiser.com/2026/11/29/breaking-news/uh-gets-3m-federal-grant-to-boost-rural-nursing-workforce/",
+     "domain": "staradvertiser.com",
+     "country": "United States",
+     "seen": "2026-11-30T04:45Z"
+    },
+    {
+     "title": "Overgeared  voice actor explains appeal of flawed protagonist Grid",
+     "url": "https://www.philstar.com/entertainment/2026/11/30/2573492/overgeared-voice-actor-explains-appeal-flawed-protagonist-grid",
+     "domain": "philstar.com",
+     "country": "Philippines",
+     "seen": "2026-11-30T04:30Z"
+    },
+    {
+     "title": "Cyber Monday brings even better Best Buy deals on top tech gifts",
+     "url": "https://nypost.com/2026/11/29/shopping/best-buy-cyber-monday-deals-sales-2026/",
+     "domain": "nypost.com",
+     "country": "United States",
+     "seen": "2026-11-29T19:30Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:45Z"
+  },
+  "wiki_cultured_meat": {
+   "query": "\"lab-grown meat\"",
+   "articles": [
+    {
+     "title": "From Farm To Factory : Lab - Made , The Other White Meat ?",
+     "url": "https://www.klif.com/2026/11/29/from-farm-to-factory-lab-made-the-other-white-meat/",
+     "domain": "klif.com",
+     "country": "United States",
+     "seen": "2026-11-29T21:30Z"
+    },
+    {
+     "title": "From Farm To Factory : Lab - Made , The Other White Meat ?",
+     "url": "https://www.wbap.com/2026/11/29/from-farm-to-factory-lab-made-the-other-white-meat/",
+     "domain": "wbap.com",
+     "country": "United States",
+     "seen": "2026-11-29T18:45Z"
+    },
+    {
+     "title": "UCP members vote on resolutions at AGM",
+     "url": "https://calgaryherald.com/news/ucp-agm-members-vote-trans-bathroom-law-ending-land-acknowledgements/",
+     "domain": "calgaryherald.com",
+     "country": "Canada",
+     "seen": "2026-11-29T02:30Z"
+    },
+    {
+     "title": "Chatham Historic Dockyard to welcome Disgusting Food Museum in 2027",
+     "url": "https://www.newsshopper.co.uk/news/26763249.chatham-historic-dockyard-welcome-disgusting-food-museum-2027/",
+     "domain": "newsshopper.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-27T05:30Z"
+    }
+   ],
+   "fetched": "2026-11-30T18:50Z"
+  },
   "news_heatwave": {
    "query": "(heatwave OR \"heat wave\")",
    "articles": [
@@ -47,7 +321,8 @@
      "seen": "2026-11-30T00:30Z"
     }
    ],
-   "fetched": "2026-11-30T06:57Z"
+   "fetched": "2026-11-30T06:57Z",
+   "stale": true
   },
   "news_wildfire": {
    "query": "(wildfire OR drought)",
@@ -2445,14 +2720,8 @@
   }
  },
  "failed": {
-  "news_floods": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28flood+OR+flooding%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d",
-  "politics_corruption": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28corruption+OR+bribery%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespa",
-  "politics_immigration": "skipped: the wire's time budget ran out",
-  "wiki_drones": "skipped: the wire's time budget ran out",
-  "wiki_vr": "skipped: the wire's time budget ran out",
-  "wiki_6g": "skipped: the wire's time budget ran out",
-  "wiki_mrna": "skipped: the wire's time budget ran out",
-  "wiki_cultured_meat": "skipped: the wire's time budget ran out",
+  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
+  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
   "wiki_semaglutide": "skipped: the wire's time budget ran out",
   "wiki_heat_pump": "skipped: the wire's time budget ran out",
   "wiki_space_tourism": "skipped: the wire's time budget ran out",
@@ -2547,6 +2816,7 @@
   "news_wildfire": "skipped: the wire's time budget ran out",
   "politics_summits": "skipped: the wire's time budget ran out",
   "politics_strikes": "skipped: the wire's time budget ran out",
-  "politics_nato": "skipped: the wire's time budget ran out"
+  "politics_nato": "skipped: the wire's time budget ran out",
+  "news_heatwave": "skipped: the wire's time budget ran out"
  }
 }
