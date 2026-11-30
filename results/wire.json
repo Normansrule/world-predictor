@@ -1,6 +1,150 @@
 {
- "fetched": "2026-11-30T18:50Z",
+ "fetched": "2026-11-30T22:54Z",
  "topics": {
+  "news_earthquake": {
+   "query": "(earthquake OR tsunami)",
+   "articles": [
+    {
+     "title": "4 . 8 earthquake strikes near Silver Springs",
+     "url": "https://mynews4.com/news/local/48-earthquake-strikes-near-silver-springs",
+     "domain": "mynews4.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Los Angeles grapples with the physical and emotional toll of earthquakes",
+     "url": "https://www.wfdd.org/environment/2026-11-30/los-angeles-grapples-with-the-physical-and-emotional-toll-of-earthquakes",
+     "domain": "wfdd.org",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Powerful Alaska earthquake prompts brief tsunami warning",
+     "url": "https://www.the-star.co.ke/news/world/2026-11-30-powerful-alaska-earthquake-prompts-brief-tsunami-warning",
+     "domain": "the-star.co.ke",
+     "country": "Kenya",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Rock Most Expensive Albums : When Making Music Cost Millions",
+     "url": "https://wmgk.com/2026/11/30/rocks-most-expensive-albums/",
+     "domain": "wmgk.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Dune : Part Three  World Premiere Postponed Due To Severe Weather",
+     "url": "https://deadline.com/2026/11/dune-part-three-world-premiere-postponed-weather-1237235610/",
+     "domain": "deadline.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Belize says there is no tsunami danger from earthquake in Mexico",
+     "url": "https://jamaica-gleaner.com/article/world-news/20261130/belize-says-there-no-tsunami-danger-earthquake-mexico",
+     "domain": "jamaica-gleaner.com",
+     "country": "Jamaica",
+     "seen": "2026-11-30T21:45Z"
+    }
+   ],
+   "fetched": "2026-11-30T22:43Z"
+  },
+  "politics_debt": {
+   "query": "(\"debt ceiling\" OR \"government shutdown\" OR \"budget deficit\")",
+   "articles": [
+    {
+     "title": "Lawmakers face government shutdown and leadership questions",
+     "url": "https://www.wfdd.org/politics-government/2026-11-30/lawmakers-face-government-shutdown-and-leadership-questions",
+     "domain": "wfdd.org",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Congress seeks to avoid shutdown as lawmakers return from recess",
+     "url": "https://www.breitbart.com/news/congress-seeks-to-avoid-shutdown-as-lawmakers-return-from-recess/",
+     "domain": "breitbart.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Congress returns to work just days before a potential government shutdown",
+     "url": "https://fox4beaumont.com/news/nation-world/congress-returns-to-work-just-days-before-a-potential-government-shutdown-pentagon-trump-chuck-schumer-mike-johnson-chris-van-hollen",
+     "domain": "fox4beaumont.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:30Z"
+    },
+    {
+     "title": "Congress returns Monday : Shutdown deadline , leadership race and Nvidia hearings",
+     "url": "https://www.fox32chicago.com/news/congress-returns-monday-shutdown-deadline-leadership-race-nvidia-hearings",
+     "domain": "fox32chicago.com",
+     "country": "United States",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "Congress returns from Thanksgiving recess with little time to prevent government shutdown",
+     "url": "https://www.kcra.com/article/congress-thanksgiving-recess-little-time-government-shutdown/74556373",
+     "domain": "kcra.com",
+     "country": "United States",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "Mamdani Cried  Fiscal Crisis , Then Gave His Staff Nearly $1 Million In Raises",
+     "url": "https://www.zerohedge.com/political/mamdani-cried-fiscal-crisis-then-gave-his-staff-nearly-1-million-raises",
+     "domain": "zerohedge.com",
+     "country": "United States",
+     "seen": "2026-11-30T04:15Z"
+    }
+   ],
+   "fetched": "2026-11-30T22:48Z"
+  },
+  "politics_nuclear": {
+   "query": "(\"nuclear weapons\" OR \"nuclear talks\" OR \"nuclear deal\")",
+   "articles": [
+    {
+     "title": "Hans Morgenthau and the Power and Perils of Realism | Council on Foreign Relations",
+     "url": "https://www.cfr.org/articles/hans-morgenthau-and-the-power-and-perils-of-realism",
+     "domain": "cfr.org",
+     "country": "United States",
+     "seen": "2026-11-30T21:30Z"
+    },
+    {
+     "title": "China Xi to host North Korea Kim Jong Un in state visit",
+     "url": "https://www.wsbradio.com/news/world/north-korea-says/IR3DVBU6FM6PJJKGDINB46EPBM/",
+     "domain": "wsbradio.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    },
+    {
+     "title": "US strategy treats islands as  expendable : think tank | Local News",
+     "url": "https://www.mvariety.com/news/local/us-strategy-treats-islands-as-expendable-think-tank/article_4fac6e31-83c1-4ef4-8925-c07affdec85d.html",
+     "domain": "mvariety.com",
+     "country": "United States",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "NKorea Kim to visit China , amid Trump speculation",
+     "url": "https://www.centralwesterndaily.com.au/story/9400655/nkoreas-kim-to-visit-china-amid-trump-speculation/",
+     "domain": "centralwesterndaily.com.au",
+     "country": "Australia",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "North Korea Kim to Visit China , Signaling Closer Bilateral Relations - Jowhar News Leader",
+     "url": "https://jowhar.com/north-koreas-kim-to-visit-china-signaling-closer-bilateral-relations/",
+     "domain": "jowhar.com",
+     "country": "Somalia",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "Overnight News Digest November 29 , 2026",
+     "url": "https://www.dailykos.com/stories/2026/11/29/800135478/community/overnight-news-digest-november-29-2026/",
+     "domain": "dailykos.com",
+     "country": "United States",
+     "seen": "2026-11-30T05:45Z"
+    }
+   ],
+   "fetched": "2026-11-30T22:49Z"
+  },
   "news_floods": {
    "query": "(flood OR flooding)",
    "articles": [
@@ -47,7 +191,8 @@
      "seen": "2026-11-30T11:30Z"
     }
    ],
-   "fetched": "2026-11-30T18:40Z"
+   "fetched": "2026-11-30T18:40Z",
+   "stale": true
   },
   "politics_corruption": {
    "query": "(corruption OR bribery)",
@@ -95,7 +240,8 @@
      "seen": "2026-11-30T06:45Z"
     }
    ],
-   "fetched": "2026-11-30T18:41Z"
+   "fetched": "2026-11-30T18:41Z",
+   "stale": true
   },
   "politics_immigration": {
    "query": "(immigration OR migrants)",
@@ -143,7 +289,8 @@
      "seen": "2026-11-30T11:30Z"
     }
    ],
-   "fetched": "2026-11-30T18:41Z"
+   "fetched": "2026-11-30T18:41Z",
+   "stale": true
   },
   "wiki_drones": {
    "query": "drones",
@@ -191,7 +338,8 @@
      "seen": "2026-11-30T04:45Z"
     }
    ],
-   "fetched": "2026-11-30T18:44Z"
+   "fetched": "2026-11-30T18:44Z",
+   "stale": true
   },
   "wiki_vr": {
    "query": "\"virtual reality\"",
@@ -239,7 +387,8 @@
      "seen": "2026-11-29T19:30Z"
     }
    ],
-   "fetched": "2026-11-30T18:45Z"
+   "fetched": "2026-11-30T18:45Z",
+   "stale": true
   },
   "wiki_cultured_meat": {
    "query": "\"lab-grown meat\"",
@@ -273,7 +422,8 @@
      "seen": "2026-11-27T05:30Z"
     }
    ],
-   "fetched": "2026-11-30T18:50Z"
+   "fetched": "2026-11-30T18:50Z",
+   "stale": true
   },
   "news_heatwave": {
    "query": "(heatwave OR \"heat wave\")",
@@ -2720,13 +2870,18 @@
   }
  },
  "failed": {
+  "news_space": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22space+launch%22+OR+NASA+OR+%22space+station%22%29+sourcelang%3Aenglish&mode=ArtList&form",
   "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
-  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
+  "wiki_mrna": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22mRNA%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDes",
   "wiki_semaglutide": "skipped: the wire's time budget ran out",
   "wiki_heat_pump": "skipped: the wire's time budget ran out",
   "wiki_space_tourism": "skipped: the wire's time budget ran out",
   "wiki_agi": "skipped: the wire's time budget ran out",
   "wiki_carbon_capture": "skipped: the wire's time budget ran out",
+  "wiki_vertical_farming": "skipped: the wire's time budget ran out",
+  "wiki_hydrogen": "skipped: the wire's time budget ran out",
+  "wiki_perovskite": "skipped: the wire's time budget ran out",
+  "wiki_desalination": "skipped: the wire's time budget ran out",
   "wiki_neuralink": "skipped: the wire's time budget ran out",
   "meta": "skipped: the wire's time budget ran out",
   "jpm": "skipped: the wire's time budget ran out",
@@ -2739,6 +2894,10 @@
   "pfe": "skipped: the wire's time budget ran out",
   "ba": "skipped: the wire's time budget ran out",
   "crm": "skipped: the wire's time budget ran out",
+  "cost": "skipped: the wire's time budget ran out",
+  "lly": "skipped: the wire's time budget ran out",
+  "orcl": "skipped: the wire's time budget ran out",
+  "mcd": "skipped: the wire's time budget ran out",
   "ko": "skipped: the wire's time budget ran out",
   "hsi": "skipped: the wire's time budget ran out",
   "brk": "skipped: the wire's time budget ran out",
@@ -2756,11 +2915,15 @@
   "audusd": "skipped: the wire's time budget ran out",
   "usdcad": "skipped: the wire's time budget ran out",
   "usdinr": "skipped: the wire's time budget ran out",
+  "usdchf": "skipped: the wire's time budget ran out",
+  "usdmxn": "skipped: the wire's time budget ran out",
   "platinum": "skipped: the wire's time budget ran out",
   "soybeans": "skipped: the wire's time budget ran out",
   "cocoa": "skipped: the wire's time budget ran out",
   "coffee": "skipped: the wire's time budget ran out",
   "sugar": "skipped: the wire's time budget ran out",
+  "palladium": "skipped: the wire's time budget ran out",
+  "oil_brent": "skipped: the wire's time budget ran out",
   "xrp": "skipped: the wire's time budget ran out",
   "solana": "skipped: the wire's time budget ran out",
   "news_election": "skipped: the wire's time budget ran out",
@@ -2817,6 +2980,12 @@
   "politics_summits": "skipped: the wire's time budget ran out",
   "politics_strikes": "skipped: the wire's time budget ran out",
   "politics_nato": "skipped: the wire's time budget ran out",
-  "news_heatwave": "skipped: the wire's time budget ran out"
+  "news_heatwave": "skipped: the wire's time budget ran out",
+  "news_floods": "skipped: the wire's time budget ran out",
+  "politics_corruption": "skipped: the wire's time budget ran out",
+  "politics_immigration": "skipped: the wire's time budget ran out",
+  "wiki_drones": "skipped: the wire's time budget ran out",
+  "wiki_vr": "skipped: the wire's time budget ran out",
+  "wiki_cultured_meat": "skipped: the wire's time budget ran out"
  }
 }
