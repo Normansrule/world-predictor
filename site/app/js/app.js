@@ -173,7 +173,7 @@
 
     studio(arg) { window.WPStudio.render($("studio-root"), D, { start: arg, onSeal: () => rendered.delete("desk") }); },
 
-    play() { window.WPPlay.render($("play-root"), D); },
+    play(arg) { window.WPPlay.render($("play-root"), D, arg); },
     lab(arg) { window.WPLab.render($("lab-root"), D, { start: arg, onScore: () => rendered.delete("desk") }); },
 
     outlook(arg) {

@@ -115,7 +115,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 130 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain), every one fetched from free open data, forecast by the same
+  the weather and the planet: 140 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -1118,7 +1118,13 @@ beat.
 - **Topics and no-timer play**: a quick run can stick to one area (markets, world news, politics,
   technology, or weather and Earth), and the countdown can be switched off for anyone who wants to take
   their time; without the clock there is no speed bonus.
-- **Your record**: levels from *Coin flipper* to *Seldon's heir*, eleven badges, your last runs, your
+- **Challenge a friend**: after a run, *Challenge a friend* copies a link that holds the exact rounds
+  you played (series and start dates, not a random seed, so it still works after the weekly run adds
+  new windows) and your score. Whoever opens it plays the same charts with the same hidden endings and
+  sees who won.
+- **Review every round**: the end screen lists each round with what you said, what really happened,
+  each machine's call and the points, and every title opens that series' page.
+- **Your record**: levels from *Coin flipper* to *Seldon's heir*, twelve badges, your last runs, your
   lifetime hit rate next to TimesFM's and Seldon's on the same rounds, and **where you beat the
   machines**: your up-or-down record by area beside theirs. All of it stays in your browser.
 
@@ -2165,7 +2171,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**90 of 92 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**92 of 94 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2205,7 +2211,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 29/29</summary>
+<details><summary><b>🚀 New technologies</b> · 30/30</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2236,10 +2242,11 @@ World Predictor is Apache-2.0).
 - [x] 120 series: Intel, Coca-Cola, cocoa, the Australian dollar, wildfire and summit news, lab-grown meat, Ozempic, Singapore weather and rain
 - [x] The fear clock on Today: market fear beside TimesFM's weekly VIX call, with how often each was right when they agreed and when they split
 - [x] 130 series: Disney, Pfizer, coffee, the Canadian dollar, flood and strike news, heat pumps, space tourism, Mexico City weather and rain
+- [x] 140 series: Boeing, Salesforce, sugar, the Indian rupee, heatwave and corruption news, AGI, carbon capture, Lagos weather and rain
 
 </details>
 
-<details><summary><b>🌐 Web app (GitHub Pages)</b> · 27/27</summary>
+<details><summary><b>🌐 Web app (GitHub Pages)</b> · 28/28</summary>
 
 - [x] World terminal: command line, world board, movers, just-opened forecasts, focus and scoreboard
 - [x] Your book: sealed calls settled for good, running skill against TimesFM, export and import
@@ -2268,6 +2275,7 @@ World Predictor is Apache-2.0).
 - [x] A livelier look: a slowly drifting colour backdrop, gradient areas and a glowing hover dot on every chart, motion by anime.js, and a Calm switch
 - [x] Call It first in the menu (key G), a Today banner for it, and Scores moved under More on a phone
 - [x] Call It topics, a no-timer mode, two new badges and where you beat the machines, area by area
+- [x] Call It challenges: a link with your exact rounds and score for a friend to beat, and a review of every round
 
 </details>
 

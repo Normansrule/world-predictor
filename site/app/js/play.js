@@ -18,6 +18,7 @@
     ["perfect", "Clean sheet", "Every call right in a run"], ["bullseye", "Bullseye", "Land within a tenth of a typical move"], ["allin", "Nerves of steel", "Win an All-in call"],
     ["daily3", "Habit", "Play the daily five three days running"], ["live", "On the record", "Make a call on the real future"], ["settled", "Called it", "Get a live call right"],
     ["topic", "Specialist", "Beat TimesFM in a run on one topic"], ["allround", "All-rounder", "Call at least five in every area"],
+    ["rival", "Rival", "Beat a friend's score on their challenge"],
   ];
   const LIMIT = { dir: 15, eye: 22 };
   const t = (d) => Date.parse(d + "T00:00:00Z");
@@ -159,6 +160,32 @@
     return out;
   }
 
+  // A challenge deals the exact rounds a friend played, by series and start date, so it holds even after
+  // the weekly run has added new windows.
+  async function dealKeys(D, keys, eyes) {
+    const { meta } = pool(D), out = [];
+    for (const key of keys) {
+      const [id, date] = key.split("@");
+      if (!meta[id]) continue;
+      const J = await file(id);
+      if (!J) continue;
+      const w = windows(J).find((x) => J.dates[x.li] === date);
+      if (w) out.push(build(J, w, meta[id], eyes.includes(out.length) ? "eye" : "dir"));
+    }
+    return out;
+  }
+  const b64 = { enc: (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+    dec: (t) => { try { return JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return null; } } };
+  function readChallenge(arg) {
+    if (!arg || !arg.startsWith("vs.")) return null;
+    const c = b64.dec(arg.slice(3));
+    return c && Array.isArray(c.k) && c.k.length && c.k.length <= 12 && c.k.every((k) => typeof k === "string" && /^[a-z0-9_]+@\d{4}-\d{2}-\d{2}$/.test(k)) ? c : null;
+  }
+  function challengeLink() {
+    const T = G.tally, eyes = G.rounds.map((r, k) => (r.kind === "eye" ? k : -1)).filter((k) => k >= 0);
+    return `${location.href.split("#")[0]}#play/vs.${b64.enc({ k: G.rounds.map((r) => r.key), e: eyes, t: G.topic || "mix", s: G.score, y: T.you, n: T.dirs })}`;
+  }
+
   // ---------- the chart ----------
   function chart(R, o) {
     const W = Math.max(300, o.w), H = Math.round(Math.min(400, Math.max(230, W * 0.42)));
@@ -212,6 +239,16 @@
 
   function startRun(mode) {
     Sound.click();
+    if (mode === "vs" && G.vs) {
+      const c = G.vs;
+      Object.assign(G, { screen: "load", mode: "vs", n: c.k.length, topic: c.t || "mix", relaxed: !!P.relaxed, rounds: [], i: 0, score: 0, streak: 0, best: 0, conf: 1, log: [], tally: { you: 0, tfm: 0, seldon: 0, radiant: 0, dirs: 0 } });
+      paint();
+      dealKeys(Dref, c.k, c.e || []).then((R) => {
+        if (!R.length) { G.screen = "empty"; paint(); return; }
+        G.rounds = R; G.n = R.length; G.screen = "round"; begin();
+      });
+      return;
+    }
     const isDaily = mode === "daily";
     const n = isDaily ? 5 : 10, eyes = isDaily ? [4] : [4, 9];
     const seed = isDaily ? hash("call-it-" + today()) : (Math.random() * 2 ** 32) >>> 0;
@@ -274,7 +311,7 @@
     else pts = timeout ? 0 : Math.round((300 * v.close + 150 * v.beat.filter((b) => b[1]).length) * (v.right ? combo : 1));
     v.pts = pts; v.combo = combo;
     G.score = Math.max(0, G.score + pts);
-    G.log.push({ kind: R.kind, right: v.right, close: v.close, conf, timeout, domain: R.domain, tfm: !!v.models["timesfm-2.5"], seldon: !!v.models.seldon });
+    G.log.push({ kind: R.kind, right: v.right, close: v.close, conf, timeout, domain: R.domain, tfm: !!v.models["timesfm-2.5"], seldon: !!v.models.seldon, dir: G.dir, eye: R.kind === "eye" ? G.eye : null, pts });
     if (v.right && conf === 3 && R.kind === "dir") award("allin");
     if (G.streak >= 5) award("streak5");
     if (v.close >= 0.95) award("bullseye");
@@ -321,6 +358,7 @@
     award("first");
     if (beatT && beatS) award("beatboth");
     if (T.dirs && T.you === T.dirs) award("perfect");
+    if (G.mode === "vs" && G.vs && G.score > G.vs.s) award("rival");
     const newBest = G.mode === "daily" ? G.score > P.bestDaily : G.score > P.best;
     if (G.mode === "daily") {
       P.bestDaily = Math.max(P.bestDaily, G.score);
@@ -422,6 +460,8 @@
       .map(([n, a, c]) => `<div class="pl-life" style="--c:var(${c})"><span>${n}</span><i><s style="width:${a[1] ? (a[0] / a[1]) * 100 : 0}%"></s></i><b>${lt(a)}</b></div>`).join("");
     return `<div class="pl-lobby">
       <section class="pl-hero"><svg class="pl-wave" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0,110 C40,100 60,60 100,70 S160,130 200,100 S260,30 300,50 S360,120 400,90 S460,20 500,40 S570,90 600,60"/><path d="M0,120 C50,115 70,90 110,95 S170,135 210,115 S270,70 310,80 S370,130 410,105 S470,60 510,70 S570,110 600,90"/></svg>
+        ${G.vs ? `<div class="pl-vs-card" role="region" aria-label="A challenge"><p><b>You've been challenged.</b> ${G.vs.k.length} rounds${G.vs.t && G.vs.t !== "mix" ? ` of ${esc(AREA[G.vs.t] || G.vs.t)}` : ""}; your friend scored <b>${Number(G.vs.s).toLocaleString()}</b> and called ${G.vs.y} of ${G.vs.n} right. Same charts, same hidden endings.</p>
+          <div><button class="pl-go" data-act="accept">Take it on</button><button class="pl-ghost" data-act="decline">Not now</button></div></div>` : ""}
         <p class="pl-kicker">A game on real data</p><h1 class="pl-title">Call <em>It</em></h1>
         <p class="pl-lede">A real chart, the ending hidden. Call it higher or lower, then watch what really happened, and what TimesFM and Seldon said at that same moment. Can you beat the machines?</p>
         <div class="pl-cta"><button class="pl-go big" data-act="quick">Play a quick run <small>10 rounds · about 3 minutes</small></button>
@@ -480,16 +520,37 @@
     G.fresh = [];
     const L = G.after, up = G.after.n > G.before.n;
     const sq = G.log.map((l) => `<span class="pl-sq ${l.kind === "eye" ? (l.close >= 0.75 ? "eye" : l.right ? "mid" : "no") : l.timeout ? "out" : l.right ? "ok" : "no"}"></span>`).join("");
+    const vsLine = G.mode === "vs" && G.vs ? `<p class="pl-vsline ${G.score > G.vs.s ? "won" : G.score < G.vs.s ? "lost" : ""}">${G.score > G.vs.s ? "You beat your friend" : G.score < G.vs.s ? "Your friend wins this one" : "A dead heat"}: ${G.score.toLocaleString()} against ${G.vs.s.toLocaleString()} (they called ${G.vs.y} of ${G.vs.n} right, you ${T.you}).</p>` : "";
     const verdict = T.you > T.tfm && T.you > T.seldon ? "You beat both machines." : T.you > T.tfm ? "You beat TimesFM." : T.you > T.seldon ? "You beat Seldon." : T.you === T.tfm ? "Level with TimesFM." : "The machines win this one.";
-    return `<div class="pl-end card"><p class="pl-kicker">${G.mode === "daily" ? `Daily five · ${day(today())}` : G.topic && G.topic !== "mix" ? `Quick run · ${esc(AREA[G.topic])}` : "Quick run"} · ${esc(grade)}</p>
+    return `<div class="pl-end card"><p class="pl-kicker">${G.mode === "vs" ? "A friend's challenge" : G.mode === "daily" ? `Daily five · ${day(today())}` : G.topic && G.topic !== "mix" ? `Quick run · ${esc(AREA[G.topic])}` : "Quick run"} · ${esc(grade)}</p>
       <h1 class="pl-final"><b data-final>0</b><small>points${G.newBest ? " · new best!" : ""}</small></h1><div class="pl-sqs">${sq}</div>
-      <p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p><div class="pl-vsw">${rows}</div>
+      ${vsLine}<p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p><div class="pl-vsw">${rows}</div>
       <div class="pl-level slim"><div class="pl-lv"><b>${L.n + 1}</b><small>level</small></div><div><p><b>+${G.gain} XP</b>${up ? ` · level up: <b>${esc(L.name)}</b>` : ` · ${esc(L.name)}`}</p><i class="pl-xp"><s data-xp="${L.into / L.need}"></s></i></div></div>
       ${fresh ? `<div class="pl-badges">${fresh}</div>` : ""}
-      <div class="pl-cta"><button class="pl-go" data-act="again">Play again <kbd>Enter</kbd></button><button class="pl-ghost" data-act="share">Share</button><button class="pl-ghost" data-act="lobby">Back</button></div>
+      <div class="pl-cta"><button class="pl-go" data-act="again">Play again <kbd>Enter</kbd></button><button class="pl-ghost" data-act="challenge" title="A link to these exact rounds, with your score to beat">Challenge a friend</button><button class="pl-ghost" data-act="share">Share</button><button class="pl-ghost" data-act="lobby">Back</button></div>
+      ${review()}
       <p class="pl-note">Practice on the past: TimesFM, Seldon and Radiant made these calls from only the data before each window. Not financial advice.</p></div>`;
   }
 
+  // Every round of the run, so a player can see what they called, what happened and open the series.
+  function review() {
+    const rows = G.rounds.map((R, k) => {
+      const l = G.log[k]; if (!l) return "";
+      const you = l.timeout ? "no call" : R.kind === "eye" ? `you said ${num(l.eye)}` : `you said ${l.dir > 0 ? "higher" : "lower"}`;
+      const real = R.kind === "eye" ? `it was ${num(R.end)}` : `it went ${R.up > 0 ? "up" : "down"} ${R.domain === "weather" ? `${R.end > R.last ? "+" : "−"}${Math.abs(R.end - R.last).toFixed(1)} °C` : pctTxt(R.change)}`;
+      const who = MODELS.filter(([m]) => R.models[m]).map(([m, name, c]) => `<span style="--c:var(${c})" title="${name} said ${R.models[m].call > 0 ? "higher" : "lower"}">${name.slice(0, 1)}${R.kind === "dir" ? (R.models[m].call === R.up ? "✓" : "✗") : ""}</span>`).join("");
+      return `<li class="${l.right ? "ok" : "no"}"><i>${l.right ? "✓" : "✗"}</i><a href="#series/${encodeURIComponent(R.id)}"><b>${esc(R.title)}</b><small>${day(R.from)} to ${day(R.to)} · ${esc(you)}, ${esc(real)}</small></a><span class="pl-rv-m">${who}</span><em>${l.pts >= 0 ? "+" : "−"}${Math.abs(l.pts)}</em></li>`;
+    }).join("");
+    return `<details class="pl-review"><summary>Review every round</summary><ol>${rows}</ol><p class="pl-note">T, S and R are TimesFM, Seldon and Radiant. Each title opens the series with every forecast against what happened.</p></details>`;
+  }
+  function challenge() {
+    const url = challengeLink();
+    const text = `I scored ${G.score} on Call It. Same ${G.rounds.length} rounds, can you beat me?\n${url}`;
+    const done = () => window.WPToast ? window.WPToast("Challenge link copied") : null;
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ text }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => prompt("Copy the challenge", url));
+    else prompt("Copy the challenge", url);
+  }
   function paint() {
     if (!root) return;
     if (G.screen === "lobby") root.innerHTML = lobby();
@@ -546,11 +607,14 @@
     if (b.dataset.live) return callLive(b.dataset.live, +b.dataset.ld);
     if (b.dataset.topic) { P.topic = b.dataset.topic; save(); Sound.click(); root.querySelectorAll("[data-topic]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.topic === P.topic))); return; }
     if (act === "relaxed") { P.relaxed = !P.relaxed; save(); Sound.click(); b.setAttribute("aria-pressed", String(!P.relaxed)); b.textContent = P.relaxed ? "No timer" : "Timer on"; return; }
-    if (act === "quick" || act === "again") return startRun(act === "again" ? G.mode : "quick");
+    if (act === "quick" || act === "again") return startRun(act === "again" && G.mode !== "vs" ? G.mode : "quick");
     if (act === "daily") return startRun("daily");
     if (act === "lock") { Sound.click(); return settle(false); }
     if (act === "next") return next();
     if (act === "share") return share();
+    if (act === "challenge") return challenge();
+    if (act === "accept") return startRun("vs");
+    if (act === "decline") { G.vs = null; history.replaceState(null, "", "#play"); paint(); return; }
     if (act === "sound") { Sound.on = !Sound.on; if (Sound.on) Sound.click(); b.setAttribute("aria-pressed", String(Sound.on)); b.textContent = Sound.on ? "Sound on" : "Sound off"; return; }
     if (act === "quit" || act === "lobby") { cancelAnimationFrame(timer); G.screen = "lobby"; paint(); }
   }
@@ -567,7 +631,7 @@
       } else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); settle(false); }
     } else if (e.key === "Enter" || e.key === " ") {
       if (G.screen === "round" && G.phase === "reveal") { e.preventDefault(); next(); }
-      else if (G.screen === "end" && e.key === "Enter") { e.preventDefault(); startRun(G.mode); }
+      else if (G.screen === "end" && e.key === "Enter") { e.preventDefault(); startRun(G.mode === "vs" ? "quick" : G.mode); }
     }
   }
   // Swipe up or down on the chart to call it on a phone.
@@ -578,8 +642,10 @@
     else if (sy0 != null) { const dy = e.changedTouches[0].clientY - sy0; sy0 = null; if (Math.abs(dy) > 50) call(dy < 0 ? 1 : -1); }
   }
 
-  function render(host, D) {
+  function render(host, D, arg) {
     Dref = D;
+    const c = readChallenge(arg);
+    if (c && (!G.vs || b64.enc(G.vs) !== b64.enc(c)) && G.screen !== "round") { G.vs = c; G.screen = "lobby"; }
     if (root !== host) {
       root = host;
       host.addEventListener("click", onClick);
@@ -590,5 +656,5 @@
     if (G.screen === "round" && G.phase === "call") { paint(); clock(); } else paint();
   }
 
-  window.WPPlay = { render, _test: { windows, build, domainOf, level, rng, hash, pool } };
+  window.WPPlay = { render, _test: { windows, build, domainOf, level, rng, hash, pool, dealKeys, readChallenge, b64 } };
 })();

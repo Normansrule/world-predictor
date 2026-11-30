@@ -2471,3 +2471,39 @@ console.log(JSON.stringify({ n: W.length, w: W[0], last: R.last, end: R.end, up:
     assert out["full"][1] >= 199                    # after it, the answer fits
     assert out["ids"] == ["gold"] and out["title"] == "Gold"  # rain is not a game of higher or lower; plain names win
     assert out["same"] and out["levels"] == [0, 1, "Seldon's heir"]
+
+
+def test_call_it_challenge_link_deals_the_same_rounds_and_rejects_junk():
+    import json
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    root = Path(__file__).resolve().parents[1] / "site"
+    dates = [f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}" for i in range(200)]
+    actual = [100.0 + (i % 17) for i in range(200)]
+    tfm = [None] * 200
+    for o in range(0, 200, 20):
+        for i in range(o + 1, min(200, o + 21)):
+            tfm[i] = actual[o] + 1
+    J = {"id": "gold", "dates": dates, "actual": actual, "origins": [dates[i] for i in range(0, 200, 20)], "m": {"timesfm-2.5": tfm}}
+    script = """
+global.window = {}; global.matchMedia = () => ({ matches: true }); global.localStorage = { getItem: () => null, setItem() {} };
+global.document = { addEventListener() {}, documentElement: { dataset: {} } };
+const J = JSON.parse(process.argv[2]);
+global.fetch = (u) => Promise.resolve({ ok: u.endsWith('/gold.json'), json: () => Promise.resolve(J) });
+global.btoa = (s) => Buffer.from(s, 'binary').toString('base64'); global.atob = (s) => Buffer.from(s, 'base64').toString('binary');
+require(process.argv[1] + '/app/js/play.js');
+const T = window.WPPlay._test, D = { series: [{ id: 'gold', title: 'Gold', domain: 'markets' }], outlook: [], race: { gold: {} } };
+const W = T.windows(J), keys = [W[3], W[1], W[4]].map((w) => 'gold@' + J.dates[w.li]).concat(['nope@2026-01-01', 'gold@1999-01-01']);
+const link = T.b64.enc({ k: keys, e: [1], t: 'markets', s: 640, y: 2, n: 2 });
+const c = T.readChallenge('vs.' + link);
+T.dealKeys(D, c.k, c.e).then((R) => console.log(JSON.stringify({
+  got: R.map((r) => r.key), want: keys.slice(0, 3), kinds: R.map((r) => r.kind), score: c.s, topic: c.t,
+  junk: [T.readChallenge('vs.@@@'), T.readChallenge('vs.' + T.b64.enc({ k: ['<img src=x>@2026-01-01'] })), T.readChallenge('quick'), T.readChallenge(undefined)] })));
+"""
+    out = json.loads(subprocess.run(["node", "-e", script, str(root), json.dumps(J)], capture_output=True, text=True, check=True).stdout)
+    # The friend's exact rounds, in their order, with the bullseye where theirs was; unknown series and dates are skipped.
+    assert out["got"] == out["want"] and out["got"][0] > out["got"][1]
+    assert out["kinds"] == ["dir", "eye", "dir"] and out["score"] == 640 and out["topic"] == "markets"
+    assert out["junk"] == [None, None, None, None]  # bad base64, odd keys and other routes are not challenges

@@ -304,6 +304,11 @@
           "title": "130 series: Disney, Pfizer, coffee, the Canadian dollar, flood and strike news, heat pumps, space tourism, Mexico City weather and rain",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "140 series: Boeing, Salesforce, sugar, the Indian rupee, heatwave and corruption news, AGI, carbon capture, Lagos weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },
@@ -444,6 +449,11 @@
         },
         {
           "title": "Call It topics, a no-timer mode, two new badges and where you beat the machines, area by area",
+          "done": true,
+          "evidence": "site/app/js/play.js"
+        },
+        {
+          "title": "Call It challenges: a link with your exact rounds and score for a friend to beat, and a review of every round",
           "done": true,
           "evidence": "site/app/js/play.js"
         }

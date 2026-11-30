@@ -43,6 +43,8 @@ QUERIES = {
     "wiki_cultured_meat": '"lab-grown meat"', "wiki_semaglutide": '(Ozempic OR Wegovy OR semaglutide)',
     "dis": "Disney", "pfe": "Pfizer", "coffee": '"coffee prices"', "usdcad": '("Canadian dollar" OR "Bank of Canada")',
     "wiki_heat_pump": '"heat pumps"', "wiki_space_tourism": '"space tourism"',
+    "ba": "Boeing", "crm": "Salesforce", "sugar": '"sugar prices"', "usdinr": '("Indian rupee" OR "Reserve Bank of India")',
+    "wiki_agi": '"artificial general intelligence"', "wiki_carbon_capture": '"carbon capture"',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets
 
