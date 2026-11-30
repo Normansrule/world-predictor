@@ -716,6 +716,8 @@ def build_site(out: Path, data_js: Path | None = None, payload: dict | None = No
         shutil.copy2(fast_src, out / "app" / "data" / "fastlane.json")
     feeds.publish(out)  # feed.xml and api/: the forecasts for feed readers and other programs
     offline.bundle(out)  # the one-file copy, so the local app can hand it out too
+    from . import lazydata
+    lazydata.split(out)  # after the one-file copy, which keeps everything inline: big one-page parts load when their page opens
     return out
 
 

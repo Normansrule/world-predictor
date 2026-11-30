@@ -156,10 +156,41 @@ def _deciles(q10, q50, q90) -> np.ndarray:
     return np.sort(q50[:, None] + np.where(z < 0, lower, upper) * z, axis=1)
 
 
-def windows(series: dict[str, pd.Series], cache: pd.DataFrame, max_context: int = MAX_CONTEXT) -> list[dict]:
+def _cheap(job: tuple[np.ndarray, int]) -> dict:
+    """The cheap forecasters from one window's context: Seldon's laws, Radiant's core, no change."""
+    c, h = job
+    return {"laws": seldon.predict(c, h)[0], "core": radiant.core_predict(c, h)[0], "naive": radiant.naive_forecast(c, h)}
+
+
+def workers() -> int:
+    """Processes for the replay: every core the runner has (GitHub's have four), or ``RACE_WORKERS``."""
+    import os
+    env = os.environ.get("RACE_WORKERS", "")
+    return max(1, int(env)) if env.isdigit() else max(1, os.cpu_count() or 1)
+
+
+def _map(jobs: list, n: int | None = None) -> list[dict]:
+    """``_cheap`` over every job, in order. Each window is worked out on its own, so spreading them
+    over processes changes when the numbers arrive, never what they are."""
+    n = workers() if n is None else n
+    if n <= 1 or len(jobs) < 200:
+        return [_cheap(j) for j in jobs]
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    ctx = mp.get_context("fork") if "fork" in mp.get_all_start_methods() else None
+    try:
+        with ProcessPoolExecutor(max_workers=n, mp_context=ctx) as pool:
+            return list(pool.map(_cheap, jobs, chunksize=max(1, len(jobs) // (n * 8))))
+    except (OSError, RuntimeError) as e:  # no processes allowed here: do it in this one
+        log.warning("race: replay in one process (%s)", e)
+        return [_cheap(j) for j in jobs]
+
+
+def windows(series: dict[str, pd.Series], cache: pd.DataFrame, max_context: int = MAX_CONTEXT,
+            n_workers: int | None = None) -> list[dict]:
     """Every kept window with its context and the cheap forecasters' forecasts from it."""
     specs = {s.id: s for s in catalog.CATALOG}
-    out = []
+    out, jobs = [], []
     for (sid, origin), g in cache.groupby(["series_id", "origin"]):
         if sid not in series or sid not in specs:
             continue
@@ -175,10 +206,12 @@ def windows(series: dict[str, pd.Series], cache: pd.DataFrame, max_context: int 
             continue
         c = s.to_numpy(float)[max(0, p + 1 - max_context): p + 1]
         q = [g[x].to_numpy(float) for x in ("q10", "q50", "q90")]
-        f = {"model": Forecast(q[1], _deciles(*q)), "laws": seldon.predict(c, h)[0],
-             "core": radiant.core_predict(c, h)[0], "naive": radiant.naive_forecast(c, h)}
+        jobs.append((c, h))
         out.append({"spec": replace(specs[sid], horizon=h), "sid": sid, "origin": o, "end": s.index[p + h],
-                    "dates": s.index[p + 1: p + 1 + h], "actual": actual, "f": f, "area": radiant.area(specs[sid])})
+                    "dates": s.index[p + 1: p + 1 + h], "actual": actual, "f": {"model": Forecast(q[1], _deciles(*q))},
+                    "area": radiant.area(specs[sid])})
+    for w, f in zip(out, _map(jobs, n_workers)):
+        w["f"].update(f)
     return out
 
 

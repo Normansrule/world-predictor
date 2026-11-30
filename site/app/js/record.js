@@ -8,7 +8,8 @@
   const BAND = { "very likely": "Very likely", likely: "Likely", leans: "Leans", tossup: "Toss-up" };
   const MODEL = { "timesfm-2.5": "TimesFM", seldon: "Seldon", "seldon-laws": "Seldon laws", radiant: "Radiant", "radiant-core": "Radiant core",
     "chronos-bolt": "Chronos-Bolt", "auto-ets": "AutoETS", ensemble: "Ensemble" };
-  const day = (s, long) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, long ? { weekday: "short", day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" });
+  const dayShort = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short" }), dayLong = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const day = (s, long) => (long ? dayLong(s) : dayShort(s));
   const move = (c) => (c >= 0 ? "+" : "−") + Math.abs(c * 100).toFixed(Math.abs(c) < 0.1 ? 1 : 0) + "%";
   // Temperatures change by degrees, not percent; everything else by percent.
   const change = (c) => (c[9] === "temp" ? (c[10] >= 0 ? "+" : "−") + Math.abs(c[10]).toFixed(1) + "°C"
@@ -342,9 +343,10 @@
         return;
       }
       const ch = e.target.closest("[data-tr-chart]"), mc = e.target.closest("[data-tr-charts]");
-      if (ch || mc) { const y = window.scrollY; if (ch) { state.chart = ch.dataset.trChart; state.charts = 6; } else state.charts += 6; host.innerHTML = page(); window.scrollTo(0, y); return; }
+      const keep = (y) => { host.classList.add("cv-off"); host.innerHTML = page(); window.scrollTo(0, y); requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove("cv-off"))); };
+      if (ch || mc) { const y = window.scrollY; if (ch) { state.chart = ch.dataset.trChart; state.charts = 6; } else state.charts += 6; keep(y); return; }
       if (a) { state.area = a.dataset.trArea; state.shown = 7; host.innerHTML = page(); }
-      else if (more) { state.shown += 7; const y = window.scrollY; host.innerHTML = page(); window.scrollTo(0, y); }
+      else if (more) { state.shown += 7; keep(window.scrollY); }
     };
   }
 

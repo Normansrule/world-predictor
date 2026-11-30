@@ -80,6 +80,49 @@ def signals(z: np.ndarray, t: int, horizon: int) -> np.ndarray:
     return np.array([momentum, momentum * extreme, reversal, momentum * wild, spike])
 
 
+def signals_many(z: np.ndarray, ts: np.ndarray, horizon: int) -> np.ndarray:
+    """``signals`` at every index in ``ts`` at once, bit for bit the same numbers.
+
+    Each trailing window is copied into a contiguous row, so numpy sums every row in the same
+    order as it sums the single window in ``signals``. Only the year-long window is shorter than a
+    year near the start of a series, so those few rows work it out one at a time; dates with less
+    than ``MIN_TRAIN`` points behind them, or fewer than ``horizon``, go through ``signals``. A
+    weekly race replay calls this about 30,000 times, and this is where its time went."""
+    ts = np.asarray(ts, dtype=int)
+    out = np.empty((len(ts), len(SIGNALS)))
+    ok = ts >= max(MIN_TRAIN, horizon)
+    for i in np.flatnonzero(~ok):
+        out[i] = signals(z, int(ts[i]), horizon)
+    if not ok.any():
+        return out
+    t = ts[ok]
+    dz = np.diff(z)
+    lag = horizon  # t >= horizon here, so min(horizon, t) is the horizon
+    momentum = z[t] - z[t - lag] if lag >= 3 else np.zeros(len(t))
+
+    def trailing_std(rows_t: np.ndarray, width: int) -> np.ndarray:
+        rows = np.ascontiguousarray(dz[rows_t[:, None] - width + np.arange(width)[None, :]])
+        return np.std(rows, axis=1)
+
+    sd = trailing_std(t, 60)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        extreme = np.where(sd > 0, np.abs(momentum / (sd * np.sqrt(lag))) > 1.5, False)
+    reversal = z[t] - z[t - 5]
+    recent = trailing_std(t, 20)
+    long = np.empty(len(t))
+    year = t >= 250
+    if year.any():
+        long[year] = trailing_std(t[year], 250)
+    for k in np.flatnonzero(~year):
+        long[k] = float(np.std(dz[: t[k]]))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        wild = np.where((recent > 0) & (long > 0), np.log(recent / long), 0.0)
+    window = np.ascontiguousarray(z[t[:, None] - horizon + 1 + np.arange(horizon)[None, :]])
+    spike = z[t] - np.median(window, axis=1)
+    out[ok] = np.column_stack([momentum, momentum * extreme, reversal, momentum * wild, spike])
+    return out
+
+
 def fit(z: np.ndarray, horizon: int, lam: float = LAMBDA) -> tuple[np.ndarray, np.ndarray] | None:
     """The core's weights on the signals and its residuals per step ahead, learned from earlier
     dates of this series. None when the history is too short to learn anything."""
@@ -90,7 +133,7 @@ def fit(z: np.ndarray, horizon: int, lam: float = LAMBDA) -> tuple[np.ndarray, n
         return None
     # Every training date times every step ahead, built as whole arrays: the same numbers, in the
     # same order and by the same arithmetic as one row at a time, only without a Python loop per row.
-    sig = np.array([signals(z, int(t), horizon) for t in ts])
+    sig = signals_many(z, ts, horizon)
     hs = np.arange(1, horizon + 1)
     x = (sig[:, None, :] * hs[None, :, None] / horizon).reshape(-1, sig.shape[1])
     y = (z[ts[:, None] + hs[None, :]] - z[ts][:, None]).reshape(-1)

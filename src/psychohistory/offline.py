@@ -47,7 +47,7 @@ def bundle(site: Path, out: Path | None = None, built: str | None = None) -> Pat
     html = html.replace('<link rel="stylesheet" href="css/app.css">', "<style>" + _safe(css, "style") + "</style>")
     # Web fonts and the install manifest need the network; the app's font stacks fall back to system fonts.
     html = re.sub(r'\s*<link rel="(preconnect|manifest)"[^>]*>', "", html)
-    html = re.sub(r'\s*<link rel="stylesheet" href="https://[^"]*">', "", html)
+    html = re.sub(r'\s*<link rel="stylesheet" href="https://[^"]*"[^>]*>', "", html)
     icon = Path(site) / "assets" / "icon.svg"
     if icon.exists():
         uri = "data:image/svg+xml;base64," + base64.b64encode(icon.read_bytes()).decode()

@@ -6,7 +6,7 @@
   const W = 1200, H = 630;
   const pct = (p) => (p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : Math.round(p * 100) + "%");
   const sp = (v) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "%";
-  const day = (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
   function colors() {
     const cs = getComputedStyle(document.documentElement), v = (k, d) => (cs.getPropertyValue(k) || "").trim() || d;

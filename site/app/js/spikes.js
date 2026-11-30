@@ -3,7 +3,7 @@
 // actually landed. Reads D.spikes (built by psychohistory.spikes).
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const day = (s) => { const d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }); };
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short", timeZone: "UTC" });
   const month = (s) => { const d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { month: "short", year: "numeric", timeZone: "UTC" }); };
   const x = (v) => (v === null || v === undefined || !isFinite(v) ? "–" : (v >= 10 ? Math.round(v) : v.toFixed(v >= 2 ? 1 : 2)) + "×");
   const miss = (m) => (m === null || m === undefined ? "–" : Math.round(Math.expm1(m) * 100) + "%");

@@ -23,7 +23,7 @@
   const LIMIT = { dir: 15, eye: 22 };
   const t = (d) => Date.parse(d + "T00:00:00Z");
   const today = () => new Date().toISOString().slice(0, 10);
-  const day = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short", year: "numeric" });
   const num = (v) => { if (v == null || !Number.isFinite(v)) return "–"; const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(2) + "M" : a >= 1e4 ? (v / 1e3).toFixed(1) + "k" : a >= 100 ? v.toFixed(0) : a >= 1 ? v.toFixed(2) : v.toPrecision(3); };
   const pctTxt = (v) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + "%";
 
@@ -148,6 +148,7 @@
       if (!used.has(id)) { used.add(id); order.push(id); }
     }
     const seen = new Set(avoidSeen ? P.seen : []), out = [];
+    order.slice(0, n + 4).forEach((id) => file(id));  // fetch the likely files side by side, not one after another
     for (const id of order) {
       if (out.length >= n) break;
       const J = await file(id);
@@ -164,6 +165,7 @@
   // the weekly run has added new windows.
   async function dealKeys(D, keys, eyes) {
     const { meta } = pool(D), out = [];
+    keys.forEach((key) => { const id = key.split("@")[0]; if (meta[id]) file(id); });
     for (const key of keys) {
       const [id, date] = key.split("@");
       if (!meta[id]) continue;

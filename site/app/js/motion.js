@@ -91,5 +91,25 @@
     requestAnimationFrame(tick);
   }
 
+  // Dates, fast: one Intl.DateTimeFormat per style and a cache per date string. Building a formatter on
+  // every call (what toLocaleDateString with options does) was the slowest line on the Track record.
+  function dateFormat(opts, locale) {
+    let f = null;
+    const memo = new Map();
+    return (s) => {
+      const key = String(s ?? "").slice(0, 10);
+      let out = memo.get(key);
+      if (out === undefined) {
+        const d = new Date(key + "T12:00:00Z");
+        if (isNaN(d)) out = String(s ?? "");
+        else { f = f || new Intl.DateTimeFormat(locale, opts); out = f.format(d); }
+        if (memo.size > 5000) memo.clear();
+        memo.set(key, out);
+      }
+      return out;
+    };
+  }
+
   window.WPMotion = { count, enter, pop, shake, grow, tween, burst, calm };
+  window.WPDate = dateFormat;
 })();

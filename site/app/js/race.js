@@ -8,8 +8,8 @@
   const FUTURE = { "timesfm-2.5": (o) => o.fan, radiant: (o) => o.radiant, seldon: (o) => o.seldon && o.seldon.fan };
   const RANGES = [["ytd", "YTD"], ["1y", "1Y"], ["2y", "2Y"], ["5y", "5Y"], ["10y", "10Y"]];
   const t = (s) => Date.parse(s + "T00:00:00Z");
-  const month = (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", year: "numeric" });
-  const dayL = (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const month = window.WPDate ? window.WPDate({ month: "short", year: "numeric" }) : (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", year: "numeric" });
+  const dayL = window.WPDate ? window.WPDate({ day: "numeric", month: "short", year: "numeric" }) : (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   const num = (v) => { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(1) + "M" : a >= 1e4 ? (v / 1e3).toFixed(0) + "k" : a >= 100 ? v.toFixed(0) : a >= 1 ? v.toFixed(1) : v.toPrecision(2); };
   const cache = {}, state = { range: "1y" };
 

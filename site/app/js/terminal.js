@@ -19,7 +19,7 @@
     jpm: "JPM", amd: "AMD", corn: "ZC", usdjpy: "USDJPY", weather_sao_paulo: "WX:SAO",
     nflx: "NFLX", brk: "BRK.B", gbpusd: "GBPUSD", platinum: "XPT", xrp: "XRP", weather_mumbai: "WX:BOM",
     visa: "V", wmt: "WMT", hsi: "HSI", soybeans: "ZS", weather_cape_town: "WX:CPT",
-    intc: "INTC", ko: "KO", cocoa: "CC", audusd: "AUDUSD", weather_singapore: "WX:SIN", dis: "DIS", pfe: "PFE", coffee: "KC", usdcad: "USDCAD", weather_mexico_city: "WX:MEX", ba: "BA", crm: "CRM", sugar: "SB", usdinr: "USDINR", weather_lagos: "WX:LOS" };
+    intc: "INTC", ko: "KO", cocoa: "CC", audusd: "AUDUSD", weather_singapore: "WX:SIN", dis: "DIS", pfe: "PFE", coffee: "KC", usdcad: "USDCAD", weather_mexico_city: "WX:MEX", ba: "BA", crm: "CRM", sugar: "SB", usdinr: "USDINR", weather_lagos: "WX:LOS", cost: "COST", lly: "LLY", orcl: "ORCL", mcd: "MCD", oil_brent: "BRENT", usdmxn: "USDMXN", palladium: "PA", usdchf: "USDCHF", weather_toronto: "WX:YYZ" };
   const SETTLE_DAYS = 7; // a call settles on the first real value within a week of its date
   const state = { area: "all", focus: null, watchOnly: false, msg: "", allOdds: false };
   let D = null, host = null;

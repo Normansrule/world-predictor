@@ -78,6 +78,9 @@ Nothing here is financial advice, and most of the interesting results are about 
 
 ## Key features
 
+- **Your city.** Will next week be warmer or cooler where you live, will it rain, and how often those
+  calls have been right in that city, said plainly when the record is poor. The city is guessed from
+  your time zone, with no location prompt.
 - **Call It, a game on real data.** A real chart with the ending hidden: call it higher or lower, bet
   how sure you are, and watch what really happened beside what TimesFM, Seldon and Radiant said at that
   same moment. Quick runs, a daily five that is the same for everyone, bullseye rounds, live calls on the
@@ -115,7 +118,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 140 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain), every one fetched from free open data, forecast by the same
+  the weather and the planet: 160 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -1212,7 +1215,35 @@ runner adds fewer rather than losing them), about two to four years a week, unti
 every day. Radiant and Seldon are replayed from those windows on every run, each with weights
 learned only from windows that had finished by its start (Chronos-Bolt, which is not run there,
 sits out of both mixes). Until the replay reaches far enough, the longer buttons stay greyed out and
-say how far back it goes. The rehearsal times ten years of it at about four and a half minutes.
+say how far back it goes.
+
+Replaying Radiant and Seldon on every kept window is the step that grows with each new series: at 150
+series and ten years it is about 29,000 windows a week, and by round 34 the rehearsal had it at 538
+seconds of its 600-second budget. Two changes in round 35 cut it down without changing a single
+number. Radiant's core used to measure its five signals one training date at a time (about 190 times
+per window); `radiant.signals_many` now measures them for all the dates at once, copying each
+trailing window into its own row so numpy adds them up in exactly the same order, which makes one
+core forecast about eight times faster (11.9 ms to 1.5 ms). And the windows, each worked out on its
+own, are now spread over every core the runner has (GitHub's have four; `RACE_WORKERS` overrides it).
+On a 26-series sample with ten years of history the replay went from 91 seconds to 13, and its output
+was compared row by row with the old code's: all 255,283 rows identical. A test keeps it that way,
+checking the fast signals against the slow ones bit for bit on prices, flat stretches, temperatures
+and every horizon. The rehearsal now times the whole race step at 136 seconds for 160 series, down from 538 for 150.
+
+### Your city: will it be warmer, will it rain?
+
+<img src="docs/assets/app-today-city.png" alt="The Your city card on Today with London chosen: London will be warmer next week, daily high likely 3 to 13 degrees, 83% sure, a six-week chart of daily highs with the likely range on 4 December, and in red: 6 of 21 temperature calls right in London (29%), it has been wrong more often than right here lately, so take this one lightly; beside it, London will stay dry, 60% sure, 5 of 5 rain calls right" width="100%">
+
+Today now has a **Your city** card: will next week be warmer or cooler, how high the daily high is
+likely to go, will it rain, and, most importantly, how often those calls have been right *in that
+city*. It starts on the nearest city it forecasts, guessed from your device's time zone (no location
+prompt; a city still waiting for its first forecast falls back to the next nearest) and remembers the
+one you pick. Each call has its own record and a row of ticks and crosses for its latest results, and
+it says plainly when the record is poor: on 29 November, London's warmer-or-cooler calls had been right
+6 times in 21, and the card tells you to take that one lightly, while Tokyo's were right 16 in 21. Rain
+calls are for the first day the weather archive does not yet have, which can be a day or two behind
+the calendar, and the card says so. These are TimesFM's statistical calls from each city's own
+history, scored like everything else, not a weather service's forecast.
 
 ### Today: alerts, time frames and the 70% club
 
@@ -2083,6 +2114,33 @@ after `psychohistory site`.
 around that promise, in the spirit of a professional market terminal: dense, fast, keyboard-first, and
 honest about what it doesn't know. Its one big moment is the seal itself, in the Lab.
 
+**Speed, measured (round 34).** Every number below is from a phone-sized window with the network
+held to about 9 Mbit/s with 60 ms latency and the processor slowed four times, against the same real
+data (the 29 November run), served gzipped as GitHub Pages serves it; each is the middle of three runs.
+
+| | Before | After |
+|---|---:|---:|
+| First paint | 0.62 s | 0.30 s |
+| Today on screen | 2.86 s | 2.14 s |
+| Bytes for the first screen | 1,582 KB | 1,285 KB |
+| Long tasks while loading | 987 ms | 544 ms |
+| Open the Time Vault | 4.54 s | 0.27 s |
+| Open the Track record | 0.72 s | 0.20 s |
+| Deal a Call It run | 1.07 s | 0.47 s |
+| Open the Year ledger (first time) | 0.53 s | 0.84 s |
+
+What changed: the Year ledger and the Replay, a third of the data file and each read by one page,
+now load when their page first opens (`src/psychohistory/lazydata.py`, run after the one-file offline
+copy is made, so that copy still has everything); the browser fetches them anyway once it is idle, so
+they are there offline. That is why the Year ledger's first opening is a little slower and everything
+else faster. The Time Vault draws its receipts 150 at a time with a *Show more* button instead of 3,000
+rows at once, and looks series up in a table instead of searching the list for every row. Dates are
+formatted with one cached formatter per style (building a new one per call was the slowest line on the
+Track record). Sections below the fold are laid out only when they come near the screen
+(`content-visibility`). The web fonts no longer block the first paint, the drifting background drops a
+blur it did not need, Call It's spinning border turns once per round instead of forever, and Call It
+fetches a run's charts side by side instead of one after another.
+
 **Accessibility floor, measured (round 6).** Every view was opened in both themes on a desktop and
 a 390 px phone, and every text element and control measured in the browser: text contrast against
 WCAG 2.2's 4.5:1 (3:1 for large text), control size against its 24 px minimum target (2.5.8),
@@ -2171,7 +2229,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**92 of 94 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**97 of 99 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2211,7 +2269,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 30/30</summary>
+<details><summary><b>🚀 New technologies</b> · 34/34</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2243,10 +2301,14 @@ World Predictor is Apache-2.0).
 - [x] The fear clock on Today: market fear beside TimesFM's weekly VIX call, with how often each was right when they agreed and when they split
 - [x] 130 series: Disney, Pfizer, coffee, the Canadian dollar, flood and strike news, heat pumps, space tourism, Mexico City weather and rain
 - [x] 140 series: Boeing, Salesforce, sugar, the Indian rupee, heatwave and corruption news, AGI, carbon capture, Lagos weather and rain
+- [x] 150 series: Costco, Eli Lilly, palladium, the Swiss franc, space and nuclear-talks news, vertical farming, hydrogen cars, Toronto weather and rain
+- [x] 160 series: Oracle, McDonald's, Brent crude, the Mexican peso, earthquake and debt-ceiling news, perovskite solar cells, desalination, Berlin weather and rain
+- [x] Your city on Today: temperature and rain calls for the nearest city, with how often each was right there
+- [x] Race replay about seven times faster with bit-identical numbers (vectorised Radiant signals, all CPU cores)
 
 </details>
 
-<details><summary><b>🌐 Web app (GitHub Pages)</b> · 28/28</summary>
+<details><summary><b>🌐 Web app (GitHub Pages)</b> · 29/29</summary>
 
 - [x] World terminal: command line, world board, movers, just-opened forecasts, focus and scoreboard
 - [x] Your book: sealed calls settled for good, running skill against TimesFM, export and import
@@ -2276,6 +2338,7 @@ World Predictor is Apache-2.0).
 - [x] Call It first in the menu (key G), a Today banner for it, and Scores moved under More on a phone
 - [x] Call It topics, a no-timer mode, two new badges and where you beat the machines, area by area
 - [x] Call It challenges: a link with your exact rounds and score for a friend to beat, and a review of every round
+- [x] Faster: the Time Vault opens in a quarter of a second instead of four and a half, a fifth less to download, and the Year and Replay data load when opened
 
 </details>
 

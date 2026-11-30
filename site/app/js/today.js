@@ -171,7 +171,7 @@
 
   // ---------- the brief: what came due, changes of mind, streaks (D.brief, built by psychohistory.brief) ----------
   // A strip for one call that came due: the 80% range as a band, the middle as a tick, what happened as a dot.
-  const day = (s) => { const d = new Date(s + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }); };
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short", timeZone: "UTC" });
   function strip(c) {
     const lo = Math.min(c.low, c.actual, 0), hi = Math.max(c.high, c.actual, 0), pad = (hi - lo) * 0.08 || 0.01;
     const x = (v) => (((v - lo + pad) / (hi - lo + 2 * pad)) * 100).toFixed(1) + "%";
@@ -348,7 +348,7 @@
   }
 
   // The screen, top to bottom. Every change redraws it in place and keeps the scroll position.
-  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
+  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + (window.WPCity ? window.WPCity.card(D) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
   const link = () => `#today/${state.id}${state.frame !== "all" ? ":" + state.frame : ""}`;
 
   function render(host, data, arg) {
@@ -366,6 +366,7 @@
     host.innerHTML = page(F);
     drawHistory();
     if (window.WPFast) window.WPFast.mood(host, D);
+    if (window.WPCity) window.WPCity.wire(host, D);
     host.querySelectorAll(".counter b").forEach(count);
     if (arg) requestAnimationFrame(() => { const h = document.getElementById("tf-h"); if (h) h.scrollIntoView({ block: "start" }); });
     host.onclick = (e) => {
@@ -403,8 +404,10 @@
   }
   function repaint(host, F) {
     const y = scrollY;
+    host.classList.add("cv-off");  // lay every section out once, so the scroll position comes back exactly
     host.innerHTML = page(F);
-    drawHistory(); if (window.WPFast) window.WPFast.mood(host, D); scrollTo(0, y);
+    drawHistory(); if (window.WPFast) window.WPFast.mood(host, D); if (window.WPCity) window.WPCity.wire(host, D); scrollTo(0, y);
+    requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove("cv-off")));
     window.history.replaceState(null, "", link());  // the address always names what is on screen
   }
   // Counters count up once, unless motion is reduced.

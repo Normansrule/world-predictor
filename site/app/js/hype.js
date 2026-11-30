@@ -8,7 +8,7 @@
   const pc = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
   const big = (v) => (v >= 1e4 ? Math.round(v / 1e3) + "k" : v >= 1e3 ? (v / 1e3).toFixed(1) + "k" : Math.round(v));
   const month = (s) => { const d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { month: "short", year: "numeric", timeZone: "UTC" }); };
-  const day = (s) => { const d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const CALL = { up: "up", down: "down", flat: "about the same" };
   const PHASE_C = { rising: "var(--t-major, var(--up))", peak: "var(--down)", sliding: "var(--warn)", trough: "var(--tfm)", recovering: "var(--up)", plateau: "var(--tech)" };
   const ORDER = ["rising", "peak", "sliding", "trough", "recovering", "plateau"];

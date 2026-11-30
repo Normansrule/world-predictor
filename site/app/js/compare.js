@@ -116,7 +116,7 @@
     if (!who || !models.includes(who)) who = models[0] || D.meta.model;
     const weeks = batchesOf(D, who, null);
     if (batch && !weeks.includes(batch)) batch = weeks.length ? weeks[weeks.length - 1] : null;
-    const short = (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+    const short = (window.WPDate ? window.WPDate({ month: "short", day: "numeric", timeZone: "UTC" }, "en") : (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" }));
     host.querySelector("#cmp-batch").innerHTML = weeks.map((w) => `<button class="chip" data-k="${w}" aria-pressed="${w === batch}">${short(w)}</button>`).join("") +
       `<button class="chip" data-k="new" aria-pressed="${!batch}">Newest · not due yet</button>`;
     host.querySelector("#cmp-who").innerHTML = models.map((m) => `<button class="chip" data-k="${esc(m)}" aria-pressed="${m === who}">${esc(nameOf(m))}</button>`).join("");
@@ -166,7 +166,7 @@
   // a dot: filled green inside the 80% range, red outside.
   function drawJudged(items) {
     const { plot, legend } = window.WPCharts;
-    const fmtD = (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+    const fmtD = (window.WPDate ? window.WPDate({ month: "short", day: "numeric", timeZone: "UTC" }, "en") : (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" }));
     const lines = [], bands = [], hit = [], miss = [], rows = [];
     let from = null, to = null;
     items.forEach((o, i) => {

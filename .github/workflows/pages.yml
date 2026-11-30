@@ -51,6 +51,8 @@ jobs:
           python3 src/psychohistory/offline.py _site
           # The news feed (feed.xml) and the JSON API (api/), from the same data the app shows.
           python3 src/psychohistory/feeds.py _site
+          # Big parts read by one page each (the Year ledger, the Replay) load when that page opens.
+          python3 src/psychohistory/lazydata.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

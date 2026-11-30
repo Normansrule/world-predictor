@@ -45,6 +45,10 @@ QUERIES = {
     "wiki_heat_pump": '"heat pumps"', "wiki_space_tourism": '"space tourism"',
     "ba": "Boeing", "crm": "Salesforce", "sugar": '"sugar prices"', "usdinr": '("Indian rupee" OR "Reserve Bank of India")',
     "wiki_agi": '"artificial general intelligence"', "wiki_carbon_capture": '"carbon capture"',
+    "cost": "Costco", "lly": '("Eli Lilly" OR Mounjaro OR Zepbound)', "palladium": '"palladium prices"', "usdchf": '("Swiss franc" OR "Swiss National Bank")',
+    "wiki_vertical_farming": '"vertical farming"', "wiki_hydrogen": '("hydrogen cars" OR "hydrogen vehicles")',
+    "orcl": "Oracle", "mcd": "McDonald's", "oil_brent": '("Brent crude" OR OPEC)', "usdmxn": '("Mexican peso" OR "Banxico")',
+    "wiki_perovskite": '"perovskite"', "wiki_desalination": '"desalination"',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets
 

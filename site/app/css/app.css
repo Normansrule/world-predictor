@@ -858,7 +858,7 @@ table.tm-calls code { font-size: 11px; color: var(--ink-3); }
 #view-today { max-width: 1280px; }
 .hero-t { position: relative; overflow: hidden; border-radius: 20px; padding: 40px 36px 28px; margin: 4px 0 28px; isolation: isolate;
   background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 92%, transparent), color-mix(in srgb, var(--panel-2) 80%, transparent)); border: 1px solid var(--line); }
-.orb { position: absolute; z-index: -1; width: 620px; height: 620px; right: -160px; top: -300px; border-radius: 50%; filter: blur(60px); opacity: .55;
+.orb { position: absolute; z-index: -1; width: 620px; height: 620px; right: -160px; top: -300px; border-radius: 50%; filter: blur(60px); opacity: .55; will-change: transform;
   background: conic-gradient(from 0deg, #9b87ff, #ff5fa2, #ffb347, #46e2c8, #9b87ff); animation: orb 18s linear infinite; }
 @keyframes orb { to { transform: rotate(360deg); } }
 .eyebrow { margin: 0 0 10px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
@@ -1595,7 +1595,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .chip:focus-visibl
   border: 1px solid var(--line-soft); box-shadow: var(--lift); }
 .pl-hero::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
   background: conic-gradient(from var(--spin, 0deg), transparent 0 60%, var(--you), var(--politics), var(--markets), transparent 90%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: pl-spin 9s linear infinite; }
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: pl-spin 9s linear 1; }
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes pl-spin { to { --spin: 360deg; } }
 .pl-wave { position: absolute; inset: auto 0 0 0; width: 100%; height: 42%; z-index: -1; opacity: .38; }
@@ -1778,7 +1778,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .chip:focus-visibl
 
 /* ---------- Round 31: a living backdrop, the play promo, richer charts ---------- */
 /* Two slow colour fields drift behind everything (transform only, on the compositor); calm mode stills them. */
-body.term::before, body.term::after { content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(90px); opacity: .22; will-change: transform; }
+body.term::before, body.term::after { content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .22; will-change: transform; }
 body.term::before { left: -20vmax; top: -25vmax; background: radial-gradient(circle, var(--you), transparent 65%); animation: wp-drift-a 38s ease-in-out infinite alternate; }
 body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(circle, var(--seldon), transparent 65%); opacity: .14; animation: wp-drift-b 46s ease-in-out infinite alternate; }
 @keyframes wp-drift-a { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
@@ -1848,3 +1848,44 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
 .pl-rv-m { display: flex; gap: 4px; } .pl-rv-m span { font: 600 11px var(--mono); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 6px; padding: 2px 5px; }
 .pl-review em { font: 600 13px var(--mono); font-style: normal; color: var(--ink-2); min-width: 44px; text-align: right; }
 @media (max-width: 560px) { .pl-review li { grid-template-columns: 20px 1fr auto; } .pl-rv-m { display: none; } }
+
+/* ---------- performance (round 34) ---------- */
+/* Sections below the fold are laid out and painted only when they come near the screen. */
+#today-root > .block, #record-root > .block, #events-root > .block, #hype-root > .block, #spikes-root > .block, #calendar-root > .block {
+  content-visibility: auto; contain-intrinsic-size: auto 640px; }
+.cv-off > .block { content-visibility: visible !important; }
+/* A page whose data is still arriving says so instead of sitting empty. */
+.view[aria-busy="true"]::before { content: "Loading this page's data…"; display: block; margin: 40px auto; max-width: 320px; text-align: center; color: var(--ink-2);
+  font: 500 13px var(--mono); padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--line-2); }
+
+/* ---------- Your city (Today) ---------- */
+.cy-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.cy-pick button { font: 500 13px var(--sans, inherit); min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.cy-pick button:hover { color: var(--ink); border-color: var(--weather); }
+.cy-pick button[aria-pressed="true"] { background: var(--weather); border-color: var(--weather); color: var(--panel); font-weight: 600; }
+.cy-pick button:focus-visible { outline: 2px solid var(--weather); outline-offset: 2px; }
+.cy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.cy-part { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--weather); border-radius: var(--r); background: var(--panel); min-width: 0; }
+.cy-k { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.cy-call { margin: 0; font-size: 18px; font-weight: 650; line-height: 1.25; color: var(--ink); }
+.cy-call.up { color: var(--down); } .cy-call.down { color: var(--weather); }
+.cy-call.rain.wet { color: var(--weather); } .cy-call.rain.dry { color: var(--warn); }
+.cy-range { margin: 0; font-size: 13px; color: var(--ink-2); } .cy-range b { font: 600 14px var(--mono); color: var(--ink); }
+.cy-ch { font: 600 12px var(--mono); color: var(--ink); }
+.cy-chart { width: 100%; height: auto; max-height: 170px; display: block; margin: 4px 0 2px; }
+.cy-chart path { fill: none; stroke: var(--weather); stroke-width: 2; stroke-linejoin: round; }
+.cy-chart circle { fill: var(--weather); }
+.cy-chart .cy-band { fill: color-mix(in srgb, var(--weather) 28%, transparent); stroke: var(--weather); stroke-width: 1.5; }
+.cy-chart .lab { font: 10px var(--mono); fill: var(--ink-3); }
+.cy-trust { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.cy-trust b { color: var(--ink); font-family: var(--mono); }
+.cy-trust.good b { color: var(--up); } .cy-trust.bad b { color: var(--down); } .cy-trust.mid b { color: var(--warn); }
+.cy-lag { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.cy-past { display: flex; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
+.cy-past li { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; font: 700 12px var(--mono); }
+.cy-past li.ok { background: color-mix(in srgb, var(--up) 18%, transparent); color: var(--up); }
+.cy-past li.no { background: color-mix(in srgb, var(--down) 18%, transparent); color: var(--down); }
+.cy-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+@media (max-width: 520px) { .cy-call { font-size: 16px; } .cy-grid { grid-template-columns: 1fr; }
+  .cy-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px 4px; scroll-snap-type: x proximity; }
+  .cy-pick::-webkit-scrollbar { display: none; } .cy-pick button { flex: none; scroll-snap-align: start; } }

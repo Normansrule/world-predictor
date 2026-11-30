@@ -309,6 +309,26 @@
           "title": "140 series: Boeing, Salesforce, sugar, the Indian rupee, heatwave and corruption news, AGI, carbon capture, Lagos weather and rain",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "150 series: Costco, Eli Lilly, palladium, the Swiss franc, space and nuclear-talks news, vertical farming, hydrogen cars, Toronto weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "160 series: Oracle, McDonald's, Brent crude, the Mexican peso, earthquake and debt-ceiling news, perovskite solar cells, desalination, Berlin weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Your city on Today: temperature and rain calls for the nearest city, with how often each was right there",
+          "done": true,
+          "evidence": "site/app/js/city.js"
+        },
+        {
+          "title": "Race replay about seven times faster with bit-identical numbers (vectorised Radiant signals, all CPU cores)",
+          "done": true,
+          "evidence": "src/psychohistory/radiant.py"
         }
       ]
     },
@@ -456,6 +476,11 @@
           "title": "Call It challenges: a link with your exact rounds and score for a friend to beat, and a review of every round",
           "done": true,
           "evidence": "site/app/js/play.js"
+        },
+        {
+          "title": "Faster: the Time Vault opens in a quarter of a second instead of four and a half, a fifth less to download, and the Year and Replay data load when opened",
+          "done": true,
+          "evidence": "src/psychohistory/lazydata.py"
         }
       ]
     },

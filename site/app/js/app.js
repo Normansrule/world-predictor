@@ -357,7 +357,7 @@
     if (!host) return;
     const rows = (D.opened || []).filter((r) => r[1] === model && r[8] !== null);
     if (!rows.length) { host.innerHTML = '<div class="empty"><b>Nothing opened yet.</b>The grid fills in as sealed forecasts come due.</div>'; return; }
-    const info = (id) => D.series.find((r) => r.id === id) || D.outlook.find((o) => o.id === id) || { title: id };
+    const info = (id) => seriesInfo(id) || { title: id };
     const days = [...new Set(rows.map((r) => r[3]))].sort();
     const by = new Map();
     rows.forEach((r) => {
@@ -378,7 +378,7 @@
     const label = (t) => String(t).replace(/^Wikipedia views: /, "Wiki: ").replace(/^Share of (world news )?coverage (mentioning|about) /, "News: ")
       .replace(/^Average of the technology pageview series.*/, "Tech interest, average").replace(/ \(.*\)$/, "").replace(/^CBOE Volatility Index$/, "VIX")
       .replace(/^iShares 20\+ Year Treasury Bond ETF$/, "Long Treasury bonds").replace(/^iShares MSCI World ETF$/, "MSCI World");
-    const short = (d) => { const t = new Date(d + "T00:00:00Z"); return t.toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" }); };
+    const short = (window.WPDate ? window.WPDate({ month: "short", day: "numeric", timeZone: "UTC" }, "en") : (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" }));
     const tip = (s, d, c) => `${s.title}, ${short(d)}: ${c.hit} of ${c.n} forecast${c.n === 1 ? "" : "s"} inside the 80% range` + (c.calls ? `, direction right ${c.right} of ${c.calls}` : "");
     const total = list.reduce((t, s) => { t.n += s.n; t.hit += s.hit; return t; }, { n: 0, hit: 0 });
     $("vault-grid-meta").textContent = `${list.length} series × ${days.length} days · ${fmt.pct(total.n ? total.hit / total.n : null)} inside`;
@@ -397,30 +397,44 @@
     $("vault-grid-filter").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; st.area = b.dataset.k; grid(); };
   }
 
-  // The Time Vault's receipts: each opened forecast of the real future, newest first.
+  // One lookup table for series titles and areas, instead of a search through every series per row.
+  let infoMap = null;
+  function seriesInfo(id) {
+    if (!infoMap || infoMap.D !== D) {
+      infoMap = new Map(); infoMap.D = D;
+      (D.outlook || []).forEach((o) => infoMap.set(o.id, o));
+      (D.series || []).forEach((r) => infoMap.set(r.id, r));  // the series list wins, as before
+    }
+    return infoMap.get(id);
+  }
+
+  // The Time Vault's receipts: each opened forecast of the real future, newest first. Long lists are
+  // drawn a page at a time; thousands of rows at once made the Time Vault take seconds on a phone.
+  const VAULT_PAGE = 150;
   function opened() {
     const rows = (D.opened || []).filter((r) => r[1] === model);
     const host = $("vault-opened");
     if (!rows.length) { host.innerHTML = '<tr><td><div class="empty"><b>Nothing opened yet.</b>Sealed forecasts appear here as their dates arrive.</div></td></tr>'; return; }
-    const titleOf = (id) => ((D.series.find((r) => r.id === id) || D.outlook.find((o) => o.id === id) || {}).title || id);
-    const areaOf = (id) => ((D.series.find((r) => r.id === id) || D.outlook.find((o) => o.id === id) || {}).domain);
+    const titleOf = (id) => ((seriesInfo(id) || {}).title || id);
+    const areaOf = (id) => (seriesInfo(id) || {}).domain;
     const inside = (r) => r[8] !== null && r[8] >= r[5] && r[8] <= r[7];
     const called = (r) => (r[9] === null || r[10] === null || Math.abs(r[9] - 0.5) < 0.005 ? null : (r[9] > 0.5) === (r[10] === 1));
-    const st = opened.st || (opened.st = { area: "all" });
+    const st = opened.st || (opened.st = { area: "all", shown: VAULT_PAGE });
     const areas = [...new Set(rows.map((r) => areaOf(r[0])))].filter(Boolean);
     $("vault-filter").innerHTML = [["all", "All"], ...AREAS.filter(([d]) => areas.includes(d))].map(([k, l]) =>
       `<button class="chip" data-k="${k}" style="--c:${k === "all" ? "var(--tfm)" : hue(k)}" aria-pressed="${k === st.area}">${l}</button>`).join("");
-    $("vault-filter").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; st.area = b.dataset.k; opened(); };
+    $("vault-filter").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; st.area = b.dataset.k; st.shown = VAULT_PAGE; opened(); };
     const shown = rows.filter((r) => st.area === "all" || areaOf(r[0]) === st.area);
     const n = shown.length, hit = shown.filter(inside).length, dir = shown.map(called).filter((v) => v !== null);
     $("vault-opened-meta").textContent = `${hit} of ${n} inside the 80% range · direction right ${dir.filter(Boolean).length} of ${dir.length}`;
     host.innerHTML = `<thead><tr><th>Series</th><th>Date</th><th>Sealed</th><th>80% range</th><th>Actual</th><th>Range</th><th>Direction</th></tr></thead><tbody>` +
-      shown.map((r) => {
+      shown.slice(0, st.shown).map((r) => {
         const c = called(r);
         return `<tr style="--c:${hue(areaOf(r[0]))}"><td><a href="#series/${esc(r[0])}">${esc(titleOf(r[0]))}</a></td><td>${esc(r[3])}</td><td>${esc(r[2])}<small>${r[11] ? "before release †" : `${r[4]} step${r[4] === 1 ? "" : "s"} ahead`}</small></td>
           <td>${fmt.num(r[5])} to ${fmt.num(r[7])}</td><td>${fmt.num(r[8])}</td>
           <td>${inside(r) ? '<span class="pos">✓ in</span>' : '<span class="neg">✗ out</span>'}</td><td>${c === null ? '<span class="dim">–</span>' : c ? '<span class="pos">✓ right</span>' : '<span class="neg">✗ wrong</span>'}</td></tr>`;
-      }).join("") + "</tbody>";
+      }).join("") + "</tbody>" + (shown.length > st.shown ? `<tfoot><tr><td colspan="7"><button class="btn small" data-vault-more>Show ${Math.min(VAULT_PAGE * 2, shown.length - st.shown).toLocaleString()} more of ${(shown.length - st.shown).toLocaleString()}</button></td></tr></tfoot>` : "");
+    host.onclick = (e) => { if (e.target.closest("[data-vault-more]")) { st.shown += VAULT_PAGE * 2; opened(); } };
     $("vault-lag").hidden = !shown.some((r) => r[11]);
   }
 
@@ -647,8 +661,28 @@
     if (more) more.classList.toggle("here", !!(cur && more.contains(cur)));
     if (cur && matchMedia("(max-width: 860px)").matches) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
     document.title = `${NAMES[name]} · World Predictor`;
-    if (!rendered.has(name) || arg || name === "series") { views[name](arg); rendered.add(name); }
+    if (!rendered.has(name) || arg || name === "series") {
+      const wait = needData(NEED[name] || []);
+      if (!wait) { views[name](arg); rendered.add(name); return; }
+      const view = $("view-" + name);
+      view.setAttribute("aria-busy", "true");
+      wait.then(() => { view.removeAttribute("aria-busy"); if (current === name) { views[name](arg); rendered.add(name); } });
+    }
   }
+
+  // Parts of the data that one page reads are fetched when that page first opens (see
+  // src/psychohistory/lazydata.py); a data.js that still has them inline needs nothing.
+  const NEED = { year: ["year"], replay: ["replay"] };
+  const lazyLoads = {};
+  function needData(keys) {
+    const L = D._lazy || {}, miss = keys.filter((k) => D[k] === undefined && L[k]);
+    if (!miss.length) return null;
+    return Promise.all(miss.map((k) => (lazyLoads[k] = lazyLoads[k] || fetch("data/" + L[k]).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((v) => { if (v != null) D[k] = v; else delete lazyLoads[k]; }))));
+  }
+  // Once the first screen is up and the browser is idle, fetch them anyway, so the offline copy has them.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 2500));
+  addEventListener("load", () => setTimeout(() => idle(() => needData(Object.keys(D._lazy || {}))), 4000), { once: true });
   window.addEventListener("hashchange", () => {
     const go = () => { show(location.hash.slice(1)); window.scrollTo(0, 0); };
     // A view opened by a key opens at once (it happens dozens of times a session); a click gets a short crossfade.

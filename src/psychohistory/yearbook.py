@@ -37,13 +37,13 @@ RADIANT = "radiant"
 # have one value a year, so they are left out.
 GROUPS = [
     ("gold", "Gold", ["gold"]),
-    ("silver", "Silver and platinum", ["silver", "platinum"]),
+    ("silver", "Silver, platinum and palladium", ["silver", "platinum", "palladium"]),
     ("bonds", "Bonds", ["us10y", "tlt"]),
     ("fear", "Fear gauge", ["vix"]),
     ("indices", "Stock indices", ["sp500", "nasdaq100", "msci_world", "nikkei", "ftse", "dax", "hsi"]),
-    ("stocks", "Stocks", ["aapl", "nvda", "tsla", "xom", "msft", "amzn", "googl", "meta", "jpm", "amd", "nflx", "brk", "visa", "wmt", "intc", "ko", "dis", "pfe", "ba", "crm"]),
-    ("commodities", "Oil, gas, metals and grains", ["oil_wti", "natgas", "copper", "wheat", "corn", "soybeans", "cocoa", "coffee", "sugar"]),
-    ("fx", "Currencies", ["eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr"]),
+    ("stocks", "Stocks", ["aapl", "nvda", "tsla", "xom", "msft", "amzn", "googl", "meta", "jpm", "amd", "nflx", "brk", "visa", "wmt", "intc", "ko", "dis", "pfe", "ba", "crm", "cost", "lly", "orcl", "mcd"]),
+    ("commodities", "Oil, gas, metals and grains", ["oil_wti", "oil_brent", "natgas", "copper", "wheat", "corn", "soybeans", "cocoa", "coffee", "sugar"]),
+    ("fx", "Currencies", ["eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn"]),
     ("crypto", "Crypto", ["bitcoin", "ethereum", "solana", "xrp"]),
     ("news", "World news", [s.id for s in catalog.NEWS]),
     ("politics", "Politics", [s.id for s in catalog.POLITICS]),

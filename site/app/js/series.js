@@ -206,7 +206,7 @@
       // The newest sealed forecast (not due yet), or any earlier week's next to what really happened.
       const C = window.WPCompare, weeks = C ? C.batchesOf(D, model, [id]) : [];
       if (state.week === undefined || state.weekId !== id) { state.weekId = id; state.week = null; }
-      const short = (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+      const short = (window.WPDate ? window.WPDate({ month: "short", day: "numeric", timeZone: "UTC" }, "en") : (d) => new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", day: "numeric", timeZone: "UTC" }));
       const drawFan = () => {
         host.querySelector("#sp-weeks-row").hidden = !weeks.length;
         host.querySelector("#sp-weeks").innerHTML = weeks.length ? weeks.map((w) => `<button class="chip" data-k="${w}" aria-pressed="${w === state.week}">${short(w)}</button>`).join("") +

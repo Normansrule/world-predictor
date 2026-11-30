@@ -20,7 +20,7 @@
   const pct = (p) => (p === null || p === undefined ? "–" : p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : Math.round(p * 100) + "%");
   const num = (v) => (v === null || v === undefined ? "–" : esc(Number(v).toPrecision(3)));
   const sp = (v) => (v === null || v === undefined || !isFinite(v) ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(0) + "%");
-  const day = (s) => { const d = new Date(String(s).slice(0, 10) + "T12:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" }); };
+  const day = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short", timeZone: "UTC" });
   const frameWord = () => (state.frame === "week" ? "next week" : "in four weeks");
   const target = (it) => (state.frame === "week" ? it.week_target : it.month_target);
   const odds = (it, k) => ((it[state.frame] || {})[k]);

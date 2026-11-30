@@ -416,7 +416,11 @@ def test_web_app_data_and_site(tmp_path):
     for rel in ("index.html", "sw.js", "manifest.webmanifest", "app/index.html", "app/js/app.js", "app/js/charts.js",
                 "app/js/trace.js", "app/js/series.js", "app/data/pipeline.js", "app/css/app.css"):
         assert (built / rel).exists(), rel
-    assert (built / "app" / "data" / "data.js").read_text() == text
+    # The built site holds the same data, with the one-page parts (Year, Replay) moved next to it.
+    shipped = json.loads((built / "app" / "data" / "data.js").read_text().strip()[len("window.WP_DATA="):-1])
+    for key, rel in shipped.pop("_lazy", {}).items():
+        shipped[key] = json.loads((built / "app" / "data" / rel).read_text())
+    assert shipped == json.loads(text.strip()[len("window.WP_DATA="):-1])
 
 
 def test_demo_payload_is_marked_and_complete():
@@ -2269,6 +2273,67 @@ def test_fear_clock_sits_beside_timesfm_vix_calls_without_peeking():
     assert fastlane.fear_vs_call(None) is None and fastlane.fear_vs_call({**race, "m": {}}) is None
 
 
+def test_your_city_card_picks_a_city_by_time_zone_and_says_how_often_it_was_right_there():
+    """Today's "Your city" card: cities only (not the world's air or the oceans), guessed from the
+    time zone with a nearby fall-back, each call with its own record there, said plainly when poor."""
+    import json
+    import shutil
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    assert "app/js/city.js" in (root / "site" / "sw.js").read_text() and 'src="js/city.js"' in (root / "site" / "app" / "index.html").read_text()
+    assert "WPCity.card(D)" in (root / "site" / "app" / "js" / "today.js").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    def call(i, kind, name, up, rec):
+        return {"id": i, "domain": "weather", "name": name, "call": f"{name} call", "up": up, "kind": kind, "lo": 3.0, "hi": 13.0,
+                "chance": 0.8, "band": "very likely", "made_on": "2026-11-29", "target": "2026-12-04" if kind == "temp" else "2026-11-28", "record": rec}
+    D = {"tally": {"now": [call("weather_london", "temp", "London", True, {"n": 21, "right": 6, "wrong": 15}),
+                           call("rain_london", "rain", "London", False, {"n": 5, "right": 5, "wrong": 0}),
+                           call("weather_new_york", "temp", "New York", False, None),
+                           call("weather_world_air", "temp", "The world's air", False, None),
+                           call("weather_arctic_ice", "ice", "Arctic sea ice", True, None)],
+                   "days": [{"date": "2026-11-27", "calls": [["weather_london", "weather", "London will be warmer", 0.8, False, 0, "2026-11-20", "2026-11-19", "cooler"]]}]},
+         "outlook": [{"id": "weather_london", "history": [[f"2026-11-{d:02d}", 8 + d % 5] for d in range(1, 29)]}]}
+    js = (f"global.window={{}};global.CSS={{escape:(s)=>s}};const tz=process.argv[1];Intl.DateTimeFormat=function(){{return{{resolvedOptions:()=>({{timeZone:tz}})}}}};"
+          f"require({json.dumps(str(root / 'site' / 'app' / 'js' / 'city.js'))});const C=window.WPCity,D={json.dumps(D)};const l=C.cities(D);"
+          "console.log(JSON.stringify({keys:l.map(c=>c.key),pick:C.pick(l),html:C.card(D),past:C.past(D,'weather_london')}))")
+    run = lambda tz: json.loads(subprocess.run(["node", "-e", js, tz], capture_output=True, text=True, check=True).stdout)
+    out = run("Europe/London")
+    assert out["keys"] == ["london", "new_york"] and out["pick"] == "london"
+    assert "6 of 21" in out["html"] and "wrong more often than right" in out["html"] and "5 of 5" in out["html"]
+    assert "runs a couple of days behind" in out["html"] and "No temperature calls here have settled yet" not in out["html"]
+    assert out["past"] == [{"date": "2026-11-27", "right": False, "said": "London will be warmer", "was": "cooler"}]
+    assert run("America/Toronto")["pick"] == "new_york"  # Toronto has no forecast yet: the next nearest
+    assert run("Pacific/Fiji")["pick"] == "london"  # anywhere else: the first city
+
+
+def test_race_replay_is_faster_and_gives_exactly_the_same_numbers():
+    """The weekly race replays Radiant's core on every kept window. Its signals are now worked out
+    as whole arrays and the windows spread over processes; both must give bit-for-bit the numbers
+    of the one-at-a-time code, on prices, flat stretches, temperatures and every horizon."""
+    import time
+    from psychohistory import race, radiant
+    rng = np.random.default_rng(7)
+    for trial in range(60):
+        n, h = int(rng.integers(70, 2600)), int(rng.choice([1, 2, 3, 5, 7, 14, 21, 28]))
+        y = np.exp(np.cumsum(rng.normal(0, 0.02, n))) if trial % 2 else np.abs(rng.normal(20, 5, n)) + 1
+        if trial % 5 == 0:
+            y[60:95] = y[60]  # a flat stretch: zero spread, the guarded branches
+        z, ts = np.log(y), np.arange(radiant.MIN_TRAIN, n - h, max(1, h // 4))
+        one = np.array([radiant.signals(z, int(t), h) for t in ts]) if len(ts) else np.empty((0, 5))
+        assert np.array_equal(radiant.signals_many(z, ts, h), one, equal_nan=True), (trial, n, h)
+    y = np.exp(np.cumsum(rng.normal(0, 0.02, 1024)))
+    began = time.perf_counter()
+    for _ in range(20):
+        radiant.core_predict(y, 21)
+    assert (time.perf_counter() - began) / 20 < 0.02  # was about 12 ms on a laptop, now under 2
+    jobs = [(np.exp(np.cumsum(rng.normal(0, 0.02, 400))), 21) for _ in range(240)]
+    serial, spread = race._map(jobs, 1), race._map(jobs, 2)
+    for a, b in zip(serial, spread):
+        assert list(a) == list(b) == ["laws", "core", "naive"]
+        assert all(np.array_equal(a[k].quantiles, b[k].quantiles) and np.array_equal(a[k].point, b[k].point) for k in a)
+
+
 def test_race_grows_back_ten_years_on_a_fixed_grid_and_replays_without_peeking(tmp_path):
     """The race keeps TimesFM's windows (here a cheap stand-in), adds them newest first a few at a
     time on a grid that a new day does not shift, and replays Radiant and Seldon from windows that
@@ -2507,3 +2572,25 @@ T.dealKeys(D, c.k, c.e).then((R) => console.log(JSON.stringify({
     assert out["got"] == out["want"] and out["got"][0] > out["got"][1]
     assert out["kinds"] == ["dir", "eye", "dir"] and out["score"] == 640 and out["topic"] == "markets"
     assert out["junk"] == [None, None, None, None]  # bad base64, odd keys and other routes are not challenges
+
+
+def test_lazy_data_moves_one_page_parts_out_of_the_first_load(tmp_path):
+    import json
+    from psychohistory import lazydata
+    data = tmp_path / "app" / "data"
+    data.mkdir(parents=True)
+    payload = {"meta": {"model": "timesfm-2.5"}, "outlook": [1, 2], "year": {"groups": [{"key": "gold"}]}, "replay": {"title": "Gold"}}
+    (data / "data.js").write_text("window.WP_DATA=" + json.dumps(payload) + ";\n")
+    moved = lazydata.split(tmp_path)
+    assert set(moved) == {"year", "replay"}
+    left = json.loads((data / "data.js").read_text().strip()[len("window.WP_DATA="):-1])
+    assert "year" not in left and "replay" not in left and left["outlook"] == [1, 2]
+    assert left["_lazy"] == {"year": "lazy/year.json", "replay": "lazy/replay.json"}
+    assert json.loads((data / "lazy" / "year.json").read_text()) == payload["year"]
+    assert lazydata.split(tmp_path) == {}  # running it twice changes nothing
+    assert lazydata.split(tmp_path / "missing") == {}
+    root = Path(__file__).resolve().parents[1]
+    app, sw = (root / "site" / "app" / "js" / "app.js").read_text(), (root / "site" / "sw.js").read_text()
+    assert 'const NEED = { year: ["year"], replay: ["replay"] }' in app and "D._lazy" in app and "/data/lazy/" in sw
+    pages = (root / ".github" / "workflows" / "pages.yml").read_text()
+    assert pages.index("offline.py _site") < pages.index("lazydata.py _site")  # the one-file copy keeps everything inline
