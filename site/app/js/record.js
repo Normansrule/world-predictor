@@ -278,6 +278,7 @@
         <span class="tr-meta"><span class="tr-chance b-${c.band.replace(" ", "-")}">${esc(BAND[c.band] || c.band)} · ${pct(c.chance)}</span>
         ${c.record ? `<span>right ${c.record.right} of ${c.record.n}</span>` : "<span>no record yet</span>"}</span>
         ${c.lo != null ? `<span class="tr-rng"${c.range_record ? ` title="Its ranges here held ${c.range_record[0]} of ${c.range_record[1]} times so far"` : ""}>Likely <b>${span(c.lo, c.hi, c.kind)}</b></span>` : ""}
+        ${window.WPThree ? window.WPThree.bar(c, { compact: true }) : ""}
         <span class="tr-foot"><span>by ${esc(day(c.target))}</span>${T2.confident && T2.confident.bar != null ? (c.chance >= T2.confident.bar ? `<span class="tr-sb yes">✓ stands behind it</span>` : `<span class="tr-sb">a guess, below its ${pct(T2.confident.bar)} bar</span>`) : ""}</span></a>`).join("")}</div></section>`;
   }
 
@@ -316,6 +317,7 @@
     return `<div class="card tr-series"><header class="ph"><h2>In plain words</h2>${rec ? `<span class="pm">its record here: ${rec.right} right, ${rec.wrong} wrong (${pct(rec.share)})</span>` : ""}</header>
       ${c ? `<p class="tr-says ${c.up ? "up" : "down"}"><b>${esc(c.call)}</b> by ${esc(day(c.target))} <span class="tr-chance b-${c.band.replace(" ", "-")}">${esc(BAND[c.band] || c.band)} · ${pct(c.chance)}</span></p>` : ""}
       ${c && c.lo != null ? `<p class="tr-rng big">Likely between <b>${span(c.lo, c.hi, c.kind)}</b> on ${esc(day(c.target))} (aimed at 8 times in 10)${c.range_record ? `. Its ranges here held ${c.range_record[0]} of ${c.range_record[1]} times so far.` : "."}</p>` : ""}
+      ${c && c.three && window.WPThree ? `<h3 class="th-h">Higher, about the same or lower by ${esc(day(c.target))}?</h3>${window.WPThree.bar(c)}` : ""}
       <div class="rc" data-race="${esc(id)}">${chart(id, data, { w: 1000, h: 300, back: 60 })}</div>
       ${past.length ? `<p class="dim" style="margin:8px 0 4px">Its last ${past.length} calls here, newest first:</p><ul class="tr-calls">${past.map(([dt, k]) => `<li class="${k[4] ? "ok" : "no"}"><span class="tr-mark">${k[4] ? "✓" : "✗"}</span>
         <span class="tr-call"><b>${esc(k[2])}</b><small>for ${esc(day(dt))}</small></span><span class="tr-chance">${pct(k[3])}</span><span class="tr-what">${esc(k[8][0].toUpperCase() + k[8].slice(1))} <small>${change(k)}</small>${k[11] ? `<small class="tr-rl ${k[11][2] ? "ok" : "no"}">range ${span(k[11][0], k[11][1], k[9])} ${k[11][2] ? "✓" : "✗"}</small>` : ""}</span></li>`).join("")}</ul>` : ""}
@@ -326,7 +328,7 @@
     if (!T || !T.record) {
       return `<section class="block"><h2>Track record</h2><div class="empty"><b>No call has come due yet.</b>The first ones settle a day after the first weekly forecast.</div></section>`;
     }
-    return scoreboard() + behind() + rangeBlock() + surprises() + nowCards(D, 12).replace('class="pm" href="#record"', 'class="pm" hidden href="#record"') + charts() + areas() + sureness() + log() + models();
+    return scoreboard() + behind() + rangeBlock() + (window.WPThree ? window.WPThree.record(T.three) : "") + surprises() + nowCards(D, 12).replace('class="pm" href="#record"', 'class="pm" hidden href="#record"') + charts() + areas() + sureness() + log() + models();
   }
 
   function render(host, data) {

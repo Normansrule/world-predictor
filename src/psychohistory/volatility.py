@@ -148,6 +148,9 @@ def backtest(spec: SeriesSpec, series: pd.Series, paths: pd.DataFrame | None = N
             v = implied_variance(row.q10, row.q90, int(row.step))
             if v is not None:
                 implied[(pd.Timestamp(row.origin), int(row.step), row.model)] = v
+    by_origin: dict[tuple, dict[str, float]] = {}  # the same entries, in the same order, found by origin and step
+    for (o, st, m), v in implied.items():
+        by_origin.setdefault((o, st), {})[m] = v
     rows = []
     position = {d: i for i, d in enumerate(dates)}
     origins = set(range(min_train, len(r) - min(steps) + 1, every))
@@ -163,7 +166,7 @@ def backtest(spec: SeriesSpec, series: pd.Series, paths: pd.DataFrame | None = N
                 continue
             forecasts = {name: f[h] for name, f in fits.items()}
             origin = pd.Timestamp(dates[t])
-            forecasts |= {m: v for (o, s, m), v in implied.items() if o == origin and s == h}
+            forecasts |= by_origin.get((origin, h), {})
             if NAIVE not in forecasts:  # an implied-only origin still needs its baseline
                 forecasts[NAIVE] = float(np.mean(r[max(0, t - MONTH.get(spec.freq, 21)):t] ** 2))
             for name, variance in forecasts.items():
@@ -173,6 +176,39 @@ def backtest(spec: SeriesSpec, series: pd.Series, paths: pd.DataFrame | None = N
                                  "vol": annual(variance, spec.freq), "realized": annual(realized, spec.freq),
                                  "qlike": float(qlike(realized, variance))})
     return pd.DataFrame(rows)
+
+
+_JOB: tuple = ()  # what the worker processes read: (specs, series, paths), shared by fork, never pickled
+
+
+def _one(i: int) -> pd.DataFrame:
+    specs, series, paths = _JOB
+    return backtest(specs[i], series[specs[i].id], paths)
+
+
+def backtest_all(specs: list[SeriesSpec], series: dict[str, pd.Series], paths: pd.DataFrame | None = None,
+                 n_workers: int | None = None) -> list[pd.DataFrame]:
+    """``backtest`` for every market, in order. GARCH refits are the slow part and each market's are
+    its own, so the markets are spread over the runner's cores (``RACE_WORKERS`` sets how many, as
+    for the race); the rows are the same whichever process made them."""
+    global _JOB
+    from .race import workers
+    specs = [s for s in specs if s.id in series]
+    n = workers() if n_workers is None else n_workers
+    if n <= 1 or len(specs) < 4:
+        return [backtest(s, series[s.id], paths) for s in specs]
+    import multiprocessing as mp
+    if "fork" not in mp.get_all_start_methods():
+        return [backtest(s, series[s.id], paths) for s in specs]
+    from concurrent.futures import ProcessPoolExecutor
+    _JOB = (specs, series, paths)
+    try:
+        with ProcessPoolExecutor(max_workers=n, mp_context=mp.get_context("fork")) as pool:
+            return list(pool.map(_one, range(len(specs))))
+    except (OSError, RuntimeError):  # no processes allowed here: do it in this one
+        return [backtest(s, series[s.id], paths) for s in specs]
+    finally:
+        _JOB = ()
 
 
 def _versus_naive(part: pd.DataFrame, key: str) -> pd.DataFrame:

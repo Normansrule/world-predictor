@@ -18,7 +18,7 @@
     "America/New_York": "new_york", "America/Detroit": "new_york", "America/Chicago": "new_york", "America/Toronto": "toronto|new_york", "America/Montreal": "toronto|new_york",
     "America/Los_Angeles": "los_angeles", "America/Vancouver": "los_angeles", "America/Phoenix": "los_angeles", "America/Denver": "los_angeles",
     "America/Mexico_City": "mexico_city", "America/Sao_Paulo": "sao_paulo", "America/Argentina/Buenos_Aires": "sao_paulo",
-    "Asia/Tokyo": "tokyo", "Asia/Seoul": "tokyo", "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "singapore", "Asia/Jakarta": "singapore", "Asia/Bangkok": "singapore",
+    "Asia/Tokyo": "tokyo", "Asia/Seoul": "seoul|tokyo", "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "singapore", "Asia/Jakarta": "singapore", "Asia/Bangkok": "singapore",
     "Asia/Kolkata": "new_delhi", "Asia/Calcutta": "new_delhi", "Australia/Sydney": "sydney", "Australia/Melbourne": "sydney", "Australia/Brisbane": "sydney",
     "Africa/Johannesburg": "cape_town", "Africa/Lagos": "lagos|cape_town", "Africa/Accra": "lagos|cape_town",
   };
@@ -88,6 +88,7 @@
     const tempHtml = t ? `<div class="cy-part"><span class="cy-k">Next week · ${esc(day(t.target))}</span>
         <p class="cy-call ${t.up ? "up" : "down"}">${t.up ? "▲" : "▼"} ${esc(t.call)}</p>
         <p class="cy-range">Daily high likely <b>${t.lo.toFixed(0)}–${t.hi.toFixed(0)} °C</b> · <span class="cy-ch">${pct(t.chance)} sure</span></p>
+        ${window.WPThree ? window.WPThree.bar({ ...t, name: c.name }) : ""}
         ${chart(D, t)}${trust(t.record && { ...t.record, city: c.name }, "temperature")}${strip(past(D, t.id))}</div>` : "";
     const wet = r && r.up;
     const rainHtml = r ? `<div class="cy-part"><span class="cy-k">Rain · ${esc(day(r.target))}</span>

@@ -328,7 +328,7 @@ def cmd_vol(args) -> None:
         specs = [s for s in catalog.select(args.domain, args.series) if volatility.horizons(s.freq) and s.domain == "markets"]
         series = _load(specs, args.data_dir)
         paths = _results(args)[1]
-        frames = [volatility.backtest(spec, series[spec.id], paths) for spec in specs if spec.id in series]
+        frames = volatility.backtest_all(specs, series, paths)
         rows = pd.concat(full, ignore_index=True) if (full := [f for f in frames if not f.empty]) else pd.DataFrame()
         if rows.empty:
             print("No market had enough data for a volatility backtest. Try `psychohistory fetch` first.")

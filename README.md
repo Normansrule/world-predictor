@@ -78,6 +78,10 @@ Nothing here is financial advice, and most of the interesting results are about 
 
 ## Key features
 
+- **Higher, about the same, or lower.** Every week-ahead forecast is also read as three chances that
+  add up to 100%, with what "about the same" means for that series spelled out (half its typical
+  week), and those three-way calls are scored against what happened, against a blind pick and against
+  habit.
 - **Your city.** Will next week be warmer or cooler where you live, will it rain, and how often those
   calls have been right in that city, said plainly when the record is poor. The city is guessed from
   your time zone, with no location prompt.
@@ -118,7 +122,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 160 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain), every one fetched from free open data, forecast by the same
+  the weather and the planet: 170 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -647,6 +651,15 @@ week out (+16%), so that question is open. The weekly run reruns the test on the
 full history and seals new volatility forecasts every week in `predictions/vol_ledger.csv`, so the
 Monitor's volatility board grows a live record beside the backtest. In the Markets desk, each market
 has a volatility outlook with every forecaster's record on that asset.
+
+The backtest refits GARCH every week of every market's history, and by 160 series it had become the
+slowest step of the weekly run (386 of its 600 seconds in the rehearsal). Each market's refits are its
+own, so since round 36 the markets are spread over every core the runner has (`RACE_WORKERS` sets how
+many, as for the race). On 52 markets with eleven years each it went from 308 seconds to 87 on four
+cores, and the rows were compared with the one-at-a-time run: all 171,252 identical. (Running the
+GARCH recursion for many weeks side by side was tried too: identical numbers, but no faster, because
+the time goes into the arithmetic itself, not into Python.) The rehearsal now times the whole step at
+110 seconds for 170 series, down from 386 for 160, and the whole rehearsal at 428 seconds, down from 685.
 
 <img src="docs/assets/app-vol-outlook.png" alt="The Markets desk's volatility outlook for gold: GARCH, EWMA, TimesFM's range, Seldon's range and last month's volatility for the next week and month, each with its record on gold" width="100%">
 
@@ -1229,6 +1242,34 @@ On a 26-series sample with ten years of history the replay went from 91 seconds 
 was compared row by row with the old code's: all 255,283 rows identical. A test keeps it that way,
 checking the fast signals against the slow ones bit for bit on prices, flat stretches, temperatures
 and every horizon. The rehearsal now times the whole race step at 136 seconds for 160 series, down from 538 for 150.
+
+### Higher, about the same, or lower?
+
+<img src="docs/assets/app-three.png" alt="The S&P 500 page: The S&P 500 will be higher by December 4, a toss-up at 60%; then Higher, about the same or lower by December 4? A bar split 49% green, 15% grey and 36% red, with the note: about the same here means within plus or minus 0.65% of today's 7,297, half its typical week" width="100%">
+
+"Will it be higher?" leaves out the answer people often want: *will it barely move?* So every
+week-ahead forecast is now also read as three chances that add up to 100%: **higher**, **about the
+same**, and **lower** (for news: more in the news, about the same, less; for temperatures: warmer,
+about the same, cooler). They sit on every card in *What it says now*, on every series page and in
+*Your city*. Rain stays a yes-or-no question.
+
+"About the same" has to mean something different for each series, since a 1% week is wild for the
+Swiss franc and nothing for bitcoin. So it is set from the series' own settled weeks: a move smaller
+than **half its typical week** (the median size of its weekly moves), in percent, or in degrees for
+temperatures. The card says what that is in plain numbers ("within ±0.65% of today's 7,297"). Roughly
+a quarter of weeks land in the middle, so all three outcomes are live. A series with fewer than five
+settled weeks borrows its area's middle threshold until it has its own. The chances are read from the
+forecast's 10th, 50th and 90th percentiles exactly the way the rest of the app reads them
+(`src/psychohistory/three.py`).
+
+They are scored too, on the Track record, with no hindsight: each call's "about the same" is set only
+from weeks that had settled before it was made. On the 30 November data, 179 three-way calls had
+settled, and the likeliest of the three happened **79 times (44%)**, against about 33% for a blind
+pick. The harder test is habit, "say whatever this series did most often before": on the 121 calls
+where habit could be worked out, it was right 40% of the time and the forecast 45%. Not everywhere,
+though: on markets habit is ahead (53% against 43%, on 53 calls), and the page says so. The chances
+read at face value fairly well so far: "about the same" was given 28% on average and happened 29% of
+the time; "higher" was given 37% and happened 32%, "lower" 34% and happened 39%.
 
 ### Your city: will it be warmer, will it rain?
 
@@ -2229,7 +2270,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**97 of 99 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**100 of 102 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2269,7 +2310,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 34/34</summary>
+<details><summary><b>🚀 New technologies</b> · 37/37</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2305,6 +2346,9 @@ World Predictor is Apache-2.0).
 - [x] 160 series: Oracle, McDonald's, Brent crude, the Mexican peso, earthquake and debt-ceiling news, perovskite solar cells, desalination, Berlin weather and rain
 - [x] Your city on Today: temperature and rain calls for the nearest city, with how often each was right there
 - [x] Race replay about seven times faster with bit-identical numbers (vectorised Radiant signals, all CPU cores)
+- [x] Higher, about the same or lower: three chances on every week-ahead forecast, scored against a blind pick and habit
+- [x] Volatility backtest over every CPU core with identical rows
+- [x] 170 series: Nike, Adobe, cattle, the Brazilian real, shortage and resignation news, exoskeletons, microplastics, Seoul weather and rain
 
 </details>
 

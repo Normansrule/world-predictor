@@ -2307,6 +2307,54 @@ def test_your_city_card_picks_a_city_by_time_zone_and_says_how_often_it_was_righ
     assert run("Pacific/Fiji")["pick"] == "london"  # anywhere else: the first city
 
 
+def test_three_way_chances_add_up_mean_something_and_are_scored_without_hindsight():
+    """Higher, about the same or lower: the three chances add to 100, "about the same" is half the
+    series' typical settled week, temperatures are in degrees, and the record uses only weeks that had
+    settled before each call (so a later wild week cannot change an earlier call's threshold)."""
+    from psychohistory import three
+    p = three.split(90, 100, 110, 100, 0.02)
+    assert p["same"] > 0 and abs(sum(p.values()) - 1) < 1e-12 and p["higher"] == pytest.approx(p["lower"])
+    assert three.split(110, 120, 130, 100, 0.02)["higher"] == pytest.approx(0.95)  # all the range above: capped like p_up3
+    assert sum(three.percents({"higher": 0.333, "same": 0.333, "lower": 0.334}).values()) == 100
+    assert three.threshold([0.01, -0.02, 0.03, -0.04, 0.05]) == pytest.approx(0.015) and three.threshold([0.1] * 4) is None
+    assert three.split(9, 10, 11, 10, 1.0, absolute=True)["same"] == pytest.approx(0.8)  # within ±1 degree: from the 10th to the 90th percentile
+    days = pd.date_range("2026-09-01", periods=70, freq="D")
+    rng = np.random.default_rng(5)
+    rows = []
+    for i, d in enumerate(days):
+        last = 100.0
+        actual = last * (1 + rng.normal(0, 0.02)) if i < 60 else last * 1.5  # a wild last ten weeks
+        rows.append({"made_on": (d - pd.Timedelta(days=7)).date().isoformat(), "model": "timesfm-2.5", "series_id": "gold", "domain": "markets",
+                     "last_date": (d - pd.Timedelta(days=7)).date().isoformat(), "last_value": last, "step": 5, "target_date": d.date().isoformat(),
+                     "q10": 97.0, "q50": 100.5, "q90": 104.0, "p_up": 0.55, "actual": actual})
+    scored = pd.DataFrame(rows)
+    mv = three.moves(scored, {"gold": "B"})
+    assert len(mv) == 70 and mv["move"].iloc[-1] == pytest.approx(0.5)
+    early = three.thresholds(mv, before=days[40])[0]["gold"]
+    assert early == pytest.approx(0.5 * np.median(np.abs(mv["move"].iloc[:40])))  # nothing after the cut
+    rec = three.record(scored, {"gold": "B"})
+    assert rec["n"] > 40 and abs(sum(rec["said"].values()) - 1) < 1e-3 and rec["happened"]["higher"] >= 10 / rec["n"]
+    assert "habit" in rec and "likeliest of the three" in three.describe(rec)
+    now = [{"id": "gold", "kind": "price", "domain": "markets", "target": rows[-1]["target_date"], "made_on": rows[-1]["made_on"]},
+           {"id": "rain_london", "kind": "rain", "domain": "weather", "target": "x", "made_on": "y"}]
+    three.attach(now, scored, mv)
+    t = now[0]["three"]
+    assert sum(t[k] for k in three.OUTCOMES) == 100 and t["own"] and "three" not in now[1]
+
+
+def test_volatility_backtest_over_processes_gives_the_same_rows():
+    """The volatility backtest spreads markets over processes; the rows must be exactly those of one
+    market after another."""
+    from psychohistory import catalog, volatility
+    rng = np.random.default_rng(9)
+    idx = pd.bdate_range("2021-01-01", periods=900)
+    specs = [s for s in catalog.CATALOG if s.id in ("sp500", "gold", "eurusd", "vix", "copper")]
+    series = {s.id: pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx)))), idx) for s in specs}
+    one = volatility.backtest_all(specs, series, None, n_workers=1)
+    many = volatility.backtest_all(specs, series, None, n_workers=3)
+    assert len(one) == 5 and all(a.equals(b) for a, b in zip(one, many))
+
+
 def test_race_replay_is_faster_and_gives_exactly_the_same_numbers():
     """The weekly race replays Radiant's core on every kept window. Its signals are now worked out
     as whole arrays and the windows spread over processes; both must give bit-for-bit the numbers

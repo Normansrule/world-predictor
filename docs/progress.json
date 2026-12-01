@@ -329,6 +329,21 @@
           "title": "Race replay about seven times faster with bit-identical numbers (vectorised Radiant signals, all CPU cores)",
           "done": true,
           "evidence": "src/psychohistory/radiant.py"
+        },
+        {
+          "title": "Higher, about the same or lower: three chances on every week-ahead forecast, scored against a blind pick and habit",
+          "done": true,
+          "evidence": "src/psychohistory/three.py"
+        },
+        {
+          "title": "Volatility backtest over every CPU core with identical rows",
+          "done": true,
+          "evidence": "src/psychohistory/volatility.py"
+        },
+        {
+          "title": "170 series: Nike, Adobe, cattle, the Brazilian real, shortage and resignation news, exoskeletons, microplastics, Seoul weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },

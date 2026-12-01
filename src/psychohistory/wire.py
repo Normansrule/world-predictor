@@ -49,6 +49,8 @@ QUERIES = {
     "wiki_vertical_farming": '"vertical farming"', "wiki_hydrogen": '("hydrogen cars" OR "hydrogen vehicles")',
     "orcl": "Oracle", "mcd": "McDonald's", "oil_brent": '("Brent crude" OR OPEC)', "usdmxn": '("Mexican peso" OR "Banxico")',
     "wiki_perovskite": '"perovskite"', "wiki_desalination": '"desalination"',
+    "nke": "Nike", "adbe": "Adobe", "usdbrl": '("Brazilian real" OR "Banco Central do Brasil")', "cattle": '"cattle prices"',
+    "wiki_exoskeleton": '"exoskeleton"', "wiki_microplastics": '"microplastics"',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets
 
