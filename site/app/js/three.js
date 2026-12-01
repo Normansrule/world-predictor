@@ -67,5 +67,44 @@
       <p class="note">“About the same” is a move smaller than half of that series' typical week, set only from weeks settled before each forecast. When the chances it gives match how often things happen, you can read them at face value.</p></section>`;
   }
 
-  window.WPThree = { bar, record, within, words };
+  // Movers and sleepers: this week's calls ranked by the chance of a real move (higher or lower by
+  // more than half the series' usual week) against the chance it stays about the same. Each series is
+  // measured against its own normal, so a quiet currency and a jumpy coin are ranked fairly.
+  function movers(D, n = 5) {
+    const T = (D && D.tally) || {}, R = T.three, own = (R && R.series) || {};
+    const list = (T.now || []).filter((c) => c.three && c.kind !== "rain");
+    if (list.length < 2 * n) return "";
+    const move = (c) => c.three.higher + c.three.lower;
+    // One per area first, so the lists are not five currencies or five news topics in a row; then the rest.
+    const spread = (sorted, skip = new Set()) => {
+      const out = [], seen = new Set();
+      for (const c of sorted) if (out.length < n && !skip.has(c.id) && !seen.has(c.domain)) { out.push(c); seen.add(c.domain); }
+      for (const c of sorted) if (out.length < n && !skip.has(c.id) && !out.includes(c)) out.push(c);
+      return out;
+    };
+    const top = spread([...list].sort((a, b) => move(b) - move(a) || a.name.localeCompare(b.name)));
+    const calm = spread([...list].sort((a, b) => b.three.same - a.three.same || a.name.localeCompare(b.name)), new Set(top.map((c) => c.id)));
+    const row = (c, stay) => {
+      const t = c.three, w = words(c.kind), up = t.higher >= t.lower, r = own[c.id];
+      const lean = stay ? `${t.same}% about the same` : `${move(c) >= 99 ? "Almost surely" : move(c) + "%"} a real move; likelier: ${up ? esc(w[0].toLowerCase()) : esc(w[2].toLowerCase())}`;
+      return `<li><a href="#series/${encodeURIComponent(c.id)}" style="--c:var(--${esc(c.domain)})"><span class="mv-n">${esc(c.name)}</span>
+        <span class="mv-p">${lean}</span>${bar(c, { compact: true })}${r && r[0] >= 3 ? `<small class="mv-r">its three-way record: ${r[1]} of ${r[0]}</small>` : ""}</a></li>`;
+    };
+    const day = T.now[0] && T.now[0].target;
+    return `<section class="block mv" aria-labelledby="mv-h"><header class="bh"><div><h2 id="mv-h">Movers and sleepers</h2>
+      <p>What is most likely to make a real move by ${esc(day ? new Date(day + "T12:00:00Z").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "next week")}, and what is most likely to stay put.</p></div></header>
+      <div class="mv-grid"><div><h3>Most likely to move</h3><ol class="mv-list">${top.map((c) => row(c, false)).join("")}</ol></div>
+        <div><h3>Most likely to stay put</h3><ol class="mv-list">${calm.map((c) => row(c, true)).join("")}</ol></div></div>
+      <p class="note">A real move means more than half of that series' typical week, so each one is measured against its own normal.${R && R.n ? ` Across every settled call so far, the likeliest of the three happened ${pct(R.share)} of the time, where a blind pick gets about 33%.` : ""}</p></section>`;
+  }
+
+  // One series' own three-way record, as a sentence for its page.
+  function mine(D, id) {
+    const R = D && D.tally && D.tally.three, r = R && R.series && R.series[id];
+    if (!r || !r[0]) return "";
+    const s = r[1] / r[0];
+    return `<p class="th-mine">Its three-way calls here: the likeliest happened <b>${r[1]} of ${r[0]}</b> times (${pct(s)}).${r[0] < 5 ? " Too few to judge yet." : s > 0.4 ? " Better than a blind pick (about 33%)." : " No better than a blind pick so far, so read these chances lightly."}</p>`;
+  }
+
+  window.WPThree = { bar, record, within, words, movers, mine };
 })();

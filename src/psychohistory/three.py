@@ -187,7 +187,7 @@ def record(scored: pd.DataFrame | None, freqs: dict[str, str], model: str = "tim
             for x in past:
                 counts[outcome(x, t)] += 1
             habit = max(OUTCOMES, key=lambda k: counts[k])
-        rows.append({"domain": r.domain, "top": top, "happened": happened, "hit": top == happened,
+        rows.append({"series_id": r.series_id, "domain": r.domain, "top": top, "happened": happened, "hit": top == happened,
                      "habit": None if habit is None else habit == happened, **{f"p_{k}": p[k] for k in OUTCOMES}})
     if not rows:
         return None
@@ -204,6 +204,8 @@ def record(scored: pd.DataFrame | None, freqs: dict[str, str], model: str = "tim
     out = score(df)
     out["areas"] = {d: score(g) for d, g in df.groupby("domain") if len(g) >= 10}
     out["half"] = HALF
+    # Each series' own record, [settled calls, times the likeliest happened], for its own page.
+    out["series"] = {sid: [int(len(g)), int(g["hit"].sum())] for sid, g in df.groupby("series_id")}
     return out
 
 

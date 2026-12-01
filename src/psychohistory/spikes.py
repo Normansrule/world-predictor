@@ -125,13 +125,18 @@ def backtest(data: dict[str, pd.Series], paths: pd.DataFrame | None = None, spec
         tp = paths[paths["model"] == TIMESFM].assign(origin=lambda f: pd.to_datetime(f["origin"]), date=lambda f: pd.to_datetime(f["date"]))
         tfm = {sid: g for sid, g in tp.groupby("series_id")}
     rows = []
+    lag = LAG + HORIZON
+    # Only the target day of ``curve`` is needed for each spike, so take that one column once and
+    # find, per spike, which past spikes had reached that day by its origin (as ``curve`` does).
+    col = np.array([s["after"][lag - 1] for s in every], dtype=float) if every else np.zeros(0)
+    reached = np.array([s["peak_date"].value for s in every], dtype=np.int64) + lag * 86_400_000_000_000
     for sp in every:
-        lag = LAG + HORIZON
         actual = sp["after"][lag - 1]
         if not np.isfinite(actual):
             continue
         origin = sp["peak_date"] + pd.Timedelta(days=LAG)
-        past = curve(every, before=origin)[lag - 1]  # a spike's own day 29 comes after its origin, so it never counts
+        known = col[(reached <= pd.Timestamp(origin).value) & np.isfinite(col)]
+        past = float(np.median(known)) if len(known) >= MIN_PAST else np.nan  # a spike's own day 29 comes after its origin, so it never counts
         rows.append({"series_id": sp["series_id"], "peak_date": sp["peak_date"].date().isoformat(), "ratio": round(sp["ratio"], 3),
                      "half": sp["half"], "origin": origin.date().isoformat(), "days_after": lag, "actual": round(float(actual), 4),
                      "old level": 1.0, "past spikes": None if not np.isfinite(past) else round(float(past), 4),

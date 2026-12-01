@@ -12,6 +12,7 @@ Charts are drawn as plain SVG by ``site/app/js/app.js``: no chart library to dow
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 import shutil
@@ -637,8 +638,15 @@ OPENED_PER_SERIES = 60  # newest opened predictions kept per series
 def _sealed_after(target, made_on) -> int:
     """1 when a forecast was sealed on or after its own date (its value not yet published), else 0.
     Labels that are not dates (the demo's runs) count as sealed in advance."""
+    made = _made_at(made_on)
+    return int(made is not None and pd.Timestamp(target) <= made)
+
+
+@functools.lru_cache(maxsize=4096)
+def _made_at(made_on):
+    """A sealing label read as a time (None when it is not a date); a few labels repeat thousands of times."""
     made = pd.to_datetime(made_on, errors="coerce")
-    return int(not pd.isna(made) and pd.Timestamp(target) <= made)
+    return None if pd.isna(made) else made
 
 
 def opened_payload(scored: pd.DataFrame | None, model: str) -> list[list]:

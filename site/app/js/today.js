@@ -348,7 +348,7 @@
   }
 
   // The screen, top to bottom. Every change redraws it in place and keeps the scroll position.
-  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + (window.WPCity ? window.WPCity.card(D) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
+  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + (window.WPCity ? window.WPCity.card(D) : "") + (window.WPThree ? window.WPThree.movers(D) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
   const link = () => `#today/${state.id}${state.frame !== "all" ? ":" + state.frame : ""}`;
 
   function render(host, data, arg) {

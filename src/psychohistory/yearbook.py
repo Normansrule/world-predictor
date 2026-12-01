@@ -41,9 +41,9 @@ GROUPS = [
     ("bonds", "Bonds", ["us10y", "tlt"]),
     ("fear", "Fear gauge", ["vix"]),
     ("indices", "Stock indices", ["sp500", "nasdaq100", "msci_world", "nikkei", "ftse", "dax", "hsi"]),
-    ("stocks", "Stocks", ["aapl", "nvda", "tsla", "xom", "msft", "amzn", "googl", "meta", "jpm", "amd", "nflx", "brk", "visa", "wmt", "intc", "ko", "dis", "pfe", "ba", "crm", "cost", "lly", "orcl", "mcd", "nke", "adbe"]),
-    ("commodities", "Oil, gas, metals and grains", ["oil_wti", "oil_brent", "natgas", "copper", "wheat", "corn", "soybeans", "cocoa", "coffee", "sugar", "cattle"]),
-    ("fx", "Currencies", ["eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl"]),
+    ("stocks", "Stocks", ["aapl", "nvda", "tsla", "xom", "msft", "amzn", "googl", "meta", "jpm", "amd", "nflx", "brk", "visa", "wmt", "intc", "ko", "dis", "pfe", "ba", "crm", "cost", "lly", "orcl", "mcd", "nke", "adbe", "unh", "avgo"]),
+    ("commodities", "Oil, gas, metals and grains", ["oil_wti", "oil_brent", "natgas", "copper", "wheat", "corn", "soybeans", "cocoa", "coffee", "sugar", "cattle", "cotton"]),
+    ("fx", "Currencies", ["eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl", "usdkrw"]),
     ("crypto", "Crypto", ["bitcoin", "ethereum", "solana", "xrp"]),
     ("news", "World news", [s.id for s in catalog.NEWS]),
     ("politics", "Politics", [s.id for s in catalog.POLITICS]),
@@ -71,6 +71,7 @@ def forecasts(paths: pd.DataFrame | None, entries: pd.DataFrame | None, series_i
     several, the one made last before the day."""
     out = {m: {"value": {}, "origin": {}, "source": {}} for m in models}
     lo, hi = days[0], days[-1]
+    sorted_index = data is not None and data.index.is_monotonic_increasing
     if paths is not None and not paths.empty:
         part = paths[(paths["series_id"] == series_id) & paths["model"].isin(models)].copy()
         part["date"] = pd.to_datetime(part["date"])
@@ -80,8 +81,12 @@ def forecasts(paths: pd.DataFrame | None, entries: pd.DataFrame | None, series_i
         for r in part.itertuples(index=False):
             start = None
             if data is not None:
-                before = data[data.index <= r.origin]
-                start = float(before.iloc[-1]) if len(before) else None
+                if sorted_index:  # the last value on or before the origin, found by bisection
+                    k = int(data.index.searchsorted(r.origin, side="right"))
+                    start = float(data.iloc[k - 1]) if k else None
+                else:
+                    before = data[data.index <= r.origin]
+                    start = float(before.iloc[-1]) if len(before) else None
             book = out[r.model]
             book["value"][r.date] = float(r.q50)
             book["origin"][r.date] = start
@@ -173,13 +178,26 @@ def build(data: dict[str, pd.Series], paths: pd.DataFrame | None, entries: pd.Da
             present |= set(frame["model"])
     models = [m for m in (model, RADIANT, SELDON, LAWS) if m == model or m in present]  # a challenger with no forecasts yet is left out
     groups, board = [], {m: {"days": 0, "abs": 0.0, "closest": 0.0, "series": 0, "beats": 0} for m in models}
+    # Split the forecast records by series once, keeping their order, instead of scanning all of
+    # them again for every series (the same rows reach each series either way).
+    by_series = {}
+    for name, frame in (("paths", paths), ("entries", entries)):
+        if frame is not None and not frame.empty:
+            frame = frame[frame["model"].isin(models)]
+            by_series[name] = {k: g for k, g in frame.groupby("series_id", sort=False)}
+    empty = {name: frame.iloc[:0] for name, frame in (("paths", paths), ("entries", entries)) if frame is not None and not frame.empty}
+
+    def part(name, frame, sid):
+        if name not in by_series:
+            return frame
+        return by_series[name].get(sid, empty[name])
     for key, title, ids in GROUPS:
         items = []
         for sid in ids:
             spec = next((s for s in catalog.CATALOG if s.id == sid), None)
             if spec is None:
                 continue
-            table = series_table(sid, data.get(sid), paths, entries, models, year)
+            table = series_table(sid, data.get(sid), part("paths", paths, sid), part("entries", entries, sid), models, year)
             stats = compare(table, models, lag=max(0, spec.horizon - 1))
             items.append({"id": sid, "title": spec.description, "freq": spec.freq, "domain": spec.domain,
                           "table": table, "stats": stats})

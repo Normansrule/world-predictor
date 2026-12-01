@@ -2642,3 +2642,67 @@ def test_lazy_data_moves_one_page_parts_out_of_the_first_load(tmp_path):
     assert 'const NEED = { year: ["year"], replay: ["replay"] }' in app and "D._lazy" in app and "/data/lazy/" in sw
     pages = (root / ".github" / "workflows" / "pages.yml").read_text()
     assert pages.index("offline.py _site") < pages.index("lazydata.py _site")  # the one-file copy keeps everything inline
+
+
+def test_faster_export_gives_exactly_the_same_numbers():
+    """The export's shortcuts change nothing: the spikes backtest's past-spikes rule equals the full
+    curve's day, the own council's cached window charges give the same weights, and the year ledger
+    built from records split by series once equals the one that scans them for every series."""
+    import numpy as np
+    from psychohistory import radiant, seldon, spikes, yearbook
+    rng = np.random.default_rng(7)
+    peaks = pd.date_range("2024-01-01", periods=60, freq="9D")
+    every = [{"series_id": "x", "peak_date": p, "after": np.where(rng.random(60) < 0.1, np.nan, rng.random(60) + 0.5)} for p in peaks]
+    lag = spikes.LAG + spikes.HORIZON
+    col = np.array([s["after"][lag - 1] for s in every])
+    reached = np.array([s["peak_date"].value for s in every]) + lag * 86_400_000_000_000
+    for sp in every:
+        origin = sp["peak_date"] + pd.Timedelta(days=spikes.LAG)
+        known = col[(reached <= origin.value) & np.isfinite(col)]
+        fast = float(np.median(known)) if len(known) >= spikes.MIN_PAST else np.nan
+        slow = spikes.curve(every, before=origin)[lag - 1]
+        assert (np.isnan(fast) and np.isnan(slow)) or fast == slow
+    def windows():
+        r = np.random.default_rng(3)
+        return [radiant.Window("markets" if k % 2 else "tech", pd.Timestamp("2026-01-01") + pd.Timedelta(days=k),
+                               {e: r.random(5) + 1 for e in seldon.OWN if (k + len(e)) % 4}, r.random(5) + 1) for k in range(40)]
+    w = windows()
+    first = seldon.own_weights(w, "markets", "2026-01-25")
+    assert all("_own_charge" in x.__dict__ for x in w if x.domain == "markets" and x.end <= pd.Timestamp("2026-01-25"))
+    assert np.array_equal(first, seldon.own_weights(w, "markets", "2026-01-25")) and np.array_equal(first, seldon.own_weights(windows(), "markets", "2026-01-25"))
+    days = pd.date_range("2026-01-01", periods=40, freq="D")
+    data = {sid: pd.Series(np.arange(40.0) + k, index=days) for k, sid in enumerate(("aapl", "nvda"))}
+    paths = pd.DataFrame([{"series_id": sid, "model": m, "origin": str(days[o].date()), "date": str(days[o + h].date()), "q50": 10.0 + o + h + k}
+                          for k, sid in enumerate(("nvda", "aapl", "xom")) for m in ("drift", yearbook.LAWS) for o in range(0, 30, 3) for h in (1, 2)])
+    built = yearbook.build(data, paths, None, "drift", year=2026)
+    for g in built["groups"]:
+        for item in g["series"]:
+            assert item["table"] == yearbook.series_table(item["id"], data.get(item["id"]), paths, None, ["drift", yearbook.LAWS], 2026)
+
+
+def test_movers_and_sleepers_rank_by_a_real_move_against_each_series_own_normal():
+    """Today's movers and sleepers: most likely to move by higher plus lower, most likely to stay put
+    by "about the same", nobody in both lists, and each series page says its own three-way record."""
+    import json
+    import shutil
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    assert "WPThree.movers(D)" in (root / "site" / "app" / "js" / "today.js").read_text()
+    assert "WPThree.mine(data, id)" in (root / "site" / "app" / "js" / "record.js").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    now = [{"id": f"s{k}", "name": f"Series {k}", "domain": "markets", "kind": "price", "target": "2026-12-08",
+            "three": {"higher": 10 + 5 * k, "same": 80 - 8 * k, "lower": 10 + 3 * k, "t": 0.01, "abs": False, "own": True, "last": 100}} for k in range(10)]
+    now.append({"id": "rain_x", "name": "Rain", "domain": "weather", "kind": "rain", "target": "2026-12-08"})
+    D = {"tally": {"now": now, "three": {"n": 30, "hit": 13, "share": 0.4333, "series": {"s9": [6, 4], "s0": [2, 1]}}}}
+    js = (f"global.window={{}};require({json.dumps(str(root / 'site' / 'app' / 'js' / 'three.js'))});const T=window.WPThree,D={json.dumps(D)};"
+          "console.log(JSON.stringify({html:T.movers(D),mine:T.mine(D,'s9'),few:T.mine(D,'s0'),none:T.mine(D,'s5'),short:T.movers({tally:{now:D.tally.now.slice(0,6)}})}))")
+    out = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    move, stay = out["html"].split("Most likely to stay put")
+    assert "Almost surely" not in move and "likelier: higher" in move
+    assert [f"Series {k}<" in move for k in range(10)] == [k >= 5 for k in range(10)]
+    assert [f"Series {k}<" in stay for k in range(10)] == [k < 5 for k in range(10)]
+    assert move.index("Series 9<") < move.index("Series 5<") and stay.index("Series 0<") < stay.index("Series 4<")
+    assert "its three-way record: 4 of 6" in move and "43%" in out["html"] and "Rain" not in out["html"]
+    assert "4 of 6" in out["mine"] and "Better than a blind pick" in out["mine"] and "Too few to judge" in out["few"]
+    assert out["none"] == "" and out["short"] == ""

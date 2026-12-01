@@ -1913,3 +1913,15 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
 .th-areas { margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
 .th-warn { font: 600 11px var(--mono); color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
 .th-mini { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 11.5px var(--mono); color: var(--ink-3); } .th-mini .top { color: var(--ink); font-weight: 700; }
+
+/* Movers and sleepers (Today) */
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 22px; }
+.mv-grid h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.mv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mv-list a { display: grid; gap: 3px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line)); color: inherit; text-decoration: none; background: var(--panel); }
+.mv-list a:hover, .mv-list a:focus-visible { border-color: var(--c, var(--ink-3)); }
+.mv-n { font-weight: 600; font-size: 14px; }
+.mv-p { font-size: 12.5px; color: var(--ink-2); }
+.mv-r { font-size: 11.5px; color: var(--ink-3); }
+.mv-list .th { margin: 2px 0 0; }
+.th-mine { margin: 2px 0 6px; font-size: 13px; color: var(--ink-2); }

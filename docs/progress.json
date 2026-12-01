@@ -344,6 +344,21 @@
           "title": "170 series: Nike, Adobe, cattle, the Brazilian real, shortage and resignation news, exoskeletons, microplastics, Seoul weather and rain",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Movers and sleepers on Today, and each series' own three-way record on its page",
+          "done": true,
+          "evidence": "site/app/js/three.js"
+        },
+        {
+          "title": "App data export about a third faster with byte-identical output",
+          "done": true,
+          "evidence": "src/psychohistory/yearbook.py"
+        },
+        {
+          "title": "180 series: UnitedHealth, Broadcom, cotton, the Korean won, drought and hostage news, solid-state batteries, lab-grown diamonds, Dubai weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },

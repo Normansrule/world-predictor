@@ -122,7 +122,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 170 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain), every one fetched from free open data, forecast by the same
+  the weather and the planet: 180 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -660,6 +660,17 @@ cores, and the rows were compared with the one-at-a-time run: all 171,252 identi
 GARCH recursion for many weeks side by side was tried too: identical numbers, but no faster, because
 the time goes into the arithmetic itself, not into Python.) The rehearsal now times the whole step at
 110 seconds for 170 series, down from 386 for 160, and the whole rehearsal at 428 seconds, down from 685.
+
+Round 37 went after the app's data export, the step that builds everything the app reads. Profiling
+showed three repeats: the year ledger scanned every saved forecast path again for each of 165 series,
+the spikes backtest rebuilt a 60-day curve over every past spike to read one day of it, and Seldon's own
+council re-scored the same finished windows for each of 702 forecasts. Each is now done once (paths split
+by series, only the needed day taken, each window's score kept on it), and date labels are parsed once.
+On the real data the export went from 116 to 43 seconds under the profiler's eye and from 65 to 43 without
+it, and the app data and year ledger it writes were compared byte for byte with the old ones: identical.
+In the rehearsal, now with 180 series, the export takes 55 seconds (65 at 170) and the spikes step 8
+(25 at 170); the whole rehearsal is 460 seconds, as ten more series add time to the race and the
+volatility backtest.
 
 <img src="docs/assets/app-vol-outlook.png" alt="The Markets desk's volatility outlook for gold: GARCH, EWMA, TimesFM's range, Seldon's range and last month's volatility for the next week and month, each with its record on gold" width="100%">
 
@@ -1270,6 +1281,18 @@ where habit could be worked out, it was right 40% of the time and the forecast 4
 though: on markets habit is ahead (53% against 43%, on 53 calls), and the page says so. The chances
 read at face value fairly well so far: "about the same" was given 28% on average and happened 29% of
 the time; "higher" was given 37% and happened 32%, "lower" 34% and happened 39%.
+
+### Movers and sleepers: what is most likely to move this week?
+
+<img src="docs/assets/app-movers.png" alt="Movers and sleepers on Today: most likely to move, such as Arctic sea ice, corruption news and Intel stock, each with its higher, about the same and lower bar; most likely to stay put, such as the dollar against the yen and SpaceX Starship interest, with its three-way record" width="100%">
+
+Today now ranks this week's forecasts by the chance of a **real move** (higher plus lower) against the
+chance of staying **about the same**: the five most likely to move and the five most likely to stay
+put, each with its three-way bar and, once it has a few settled calls, its own record ("its three-way
+record: 4 of 6"). Because "about the same" is half of each series' own typical week, the ranking is
+fair across very different things: a quiet currency only counts as a mover when its forecast range is
+wide *for a currency*. Every series page now also says how its own three-way calls have done, and says
+so plainly when they are no better than a blind pick.
 
 ### Your city: will it be warmer, will it rain?
 
@@ -2270,7 +2293,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**100 of 102 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**103 of 105 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2310,7 +2333,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 37/37</summary>
+<details><summary><b>🚀 New technologies</b> · 40/40</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2349,6 +2372,9 @@ World Predictor is Apache-2.0).
 - [x] Higher, about the same or lower: three chances on every week-ahead forecast, scored against a blind pick and habit
 - [x] Volatility backtest over every CPU core with identical rows
 - [x] 170 series: Nike, Adobe, cattle, the Brazilian real, shortage and resignation news, exoskeletons, microplastics, Seoul weather and rain
+- [x] Movers and sleepers on Today, and each series' own three-way record on its page
+- [x] App data export about a third faster with byte-identical output
+- [x] 180 series: UnitedHealth, Broadcom, cotton, the Korean won, drought and hostage news, solid-state batteries, lab-grown diamonds, Dubai weather and rain
 
 </details>
 

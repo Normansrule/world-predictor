@@ -436,6 +436,26 @@ OWN_ETA = 2.0
 OWN_SINCE = "2026-11-10"  # forecasts sealed before this day came from the old council, with TimesFM in it
 
 
+def _own_charge(w) -> np.ndarray | None:
+    """One window's charge to each own voter (its miss over the council's average there; 1 where
+    it is missing), or None when the window says nothing. Kept on the window, as the same windows
+    are read again for every forecast an export makes."""
+    cached = w.__dict__.get("_own_charge", False)
+    if cached is not False:
+        return cached
+    out = None
+    a = np.asarray(w.actual, float)
+    ok = np.isfinite(a) & (a != 0)
+    if ok.any():
+        miss = np.array([float(np.mean(np.abs(np.asarray(w.paths[e], float)[ok] - a[ok]) / np.abs(a[ok])))
+                         if e in w.paths else np.nan for e in OWN])
+        if np.isfinite(miss).any():
+            mean = float(np.nanmean(miss))
+            out = np.where(np.isfinite(miss), miss / max(mean, 1e-12), 1.0)
+    w.__dict__["_own_charge"] = out
+    return out
+
+
 def own_weights(windows: Sequence, area: str | None = None, at=None) -> np.ndarray:
     """The own council's weights (in ``OWN`` order) for a forecast in ``area`` made at ``at`` (None:
     now), from that area's finished windows (``radiant.Window``: each voter's middle path). A voter
@@ -445,16 +465,9 @@ def own_weights(windows: Sequence, area: str | None = None, at=None) -> np.ndarr
     for w in windows:
         if (area is not None and w.domain != area) or (at is not None and w.end > at):
             continue
-        a = np.asarray(w.actual, float)
-        ok = np.isfinite(a) & (a != 0)
-        if not ok.any():
-            continue
-        miss = np.array([float(np.mean(np.abs(np.asarray(w.paths[e], float)[ok] - a[ok]) / np.abs(a[ok])))
-                         if e in w.paths else np.nan for e in OWN])
-        if not np.isfinite(miss).any():
-            continue
-        mean = float(np.nanmean(miss))
-        total += np.where(np.isfinite(miss), miss / max(mean, 1e-12), 1.0)
+        charge = _own_charge(w)
+        if charge is not None:
+            total += charge
     logits = -OWN_ETA * total
     out = np.exp(logits - logits.max())
     return out / out.sum()

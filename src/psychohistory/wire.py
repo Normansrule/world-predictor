@@ -51,6 +51,8 @@ QUERIES = {
     "wiki_perovskite": '"perovskite"', "wiki_desalination": '"desalination"',
     "nke": "Nike", "adbe": "Adobe", "usdbrl": '("Brazilian real" OR "Banco Central do Brasil")', "cattle": '"cattle prices"',
     "wiki_exoskeleton": '"exoskeleton"', "wiki_microplastics": '"microplastics"',
+    "unh": "UnitedHealth", "avgo": "Broadcom", "usdkrw": '("Korean won" OR "Bank of Korea")', "cotton": '"cotton prices"',
+    "wiki_solid_state_battery": '"solid-state battery"', "wiki_synthetic_diamond": '("lab-grown diamond" OR "lab-grown diamonds")',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets
 
