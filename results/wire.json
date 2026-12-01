@@ -1,6 +1,211 @@
 {
- "fetched": "2026-12-01T07:47Z",
+ "fetched": "2026-12-01T11:44Z",
  "topics": {
+  "news_shortage": {
+   "query": "(\"supply chain\" OR shortage OR shortages)",
+   "articles": [
+    {
+     "title": "National Assembly meets today ; 29 - point agenda issued",
+     "url": "https://arynews.tv/national-assembly-meets-today-29-point-agenda-issued",
+     "domain": "arynews.tv",
+     "country": "Pakistan",
+     "seen": "2026-12-01T06:30Z"
+    },
+    {
+     "title": "Florida is set for its 21st execution this year as Ricardo Gonzalez faces lethal injection",
+     "url": "https://www.niagarafallsreview.ca/news/world/united-states/florida-is-set-for-its-21st-execution-this-year-as-ricardo-gonzalez-faces-lethal-injection/article_2b189ba0-adeb-5a76-80b2-aa6f446c94ba.html",
+     "domain": "niagarafallsreview.ca",
+     "country": "Canada",
+     "seen": "2026-12-01T06:30Z"
+    },
+    {
+     "title": "FläktGroup Recognized for Innovation at Microsoft Supplier Prestige Awards 2026",
+     "url": "https://bubblear.com/flaktgroup-recognized-for-innovation-at-microsoft-supplier-prestige-awards-2026/41467/",
+     "domain": "bubblear.com",
+     "country": "Argentina",
+     "seen": "2026-12-01T04:30Z"
+    },
+    {
+     "title": "Protect Your Data With KXCO Post - Quantum Cryptography : What Is Free , and What KXCO Adds",
+     "url": "https://www.livetradingnews.com/protect-your-data-with-kxco-post-quantum-cryptography",
+     "domain": "livetradingnews.com",
+     "country": "United States",
+     "seen": "2026-12-01T04:30Z"
+    },
+    {
+     "title": "Trump Administration Issues a Major Warning for Americans Operating in China",
+     "url": "https://pjmedia.com/sarah-anderson/2026/11/30/trump-administration-issues-a-major-warning-for-americans-operating-in-china-n4959884",
+     "domain": "pjmedia.com",
+     "country": "United States",
+     "seen": "2026-12-01T04:30Z"
+    },
+    {
+     "title": "Monday Final Word",
+     "url": "https://hotair.com/ed-morrissey/2026/11/30/mondays-final-word-n3821458",
+     "domain": "hotair.com",
+     "country": "United States",
+     "seen": "2026-12-01T04:30Z"
+    }
+   ],
+   "fetched": "2026-12-01T11:33Z"
+  },
+  "wiki_semaglutide": {
+   "query": "(Ozempic OR Wegovy OR semaglutide)",
+   "articles": [
+    {
+     "title": "GIFT Nifty down 71 pts ; IGI , Tata firms , Dr Reddys , Power Grid , RBL Bank among top stocks in focus",
+     "url": "https://www.businesstoday.in/markets/trending-stocks/story/gift-nifty-down-71-pts-igi-tata-firms-dr-reddys-power-grid-rbl-bank-among-top-stocks-in-focus-570380-2026-12-01",
+     "domain": "businesstoday.in",
+     "country": "India",
+     "seen": "2026-12-01T03:30Z"
+    },
+    {
+     "title": "Indian shares to open muted after November rally ; strong GDP growth supports sentiment",
+     "url": "https://www.livemint.com/market/stock-market-news/indian-shares-to-open-muted-after-november-rally-strong-gdp-growth-supports-sentiment-11796093478615.html",
+     "domain": "livemint.com",
+     "country": "India",
+     "seen": "2026-12-01T03:30Z"
+    },
+    {
+     "title": "Top stocks to watch today : HDFC Bank , Tata Group Cos , Tech Mahindra , Power Grid , NCC , Dr Reddy in focus on 1 December",
+     "url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-hdfc-bank-tata-group-cos-tech-mahindra-power-grid-ncc-dr-reddy-s-in-focus-on-1-december-11796090198753.html",
+     "domain": "livemint.com",
+     "country": "India",
+     "seen": "2026-12-01T03:30Z"
+    },
+    {
+     "title": "Doctor weighs in on bizarre GLP - 1 side effect that leaves users  addicted  to smelling perfumes",
+     "url": "https://www.dailymail.com/health/article-16334081/glp1-ozempic-effect-addicted-smelling-perfumes.html",
+     "domain": "dailymail.com",
+     "country": "United States",
+     "seen": "2026-12-01T00:30Z"
+    },
+    {
+     "title": "Criminal Networks Along The Brazil - Paraguay Border Adapt Production And Logistics Under Pressure - Analysis",
+     "url": "https://www.eurasiareview.com/30112026-criminal-networks-along-the-brazil-paraguay-border-adapt-production-and-logistics-under-pressure-analysis/",
+     "domain": "eurasiareview.com",
+     "country": "United States",
+     "seen": "2026-11-30T02:45Z"
+    },
+    {
+     "title": "GLP - 1 Users Report a New , Costly Obsession With Perfume",
+     "url": "https://nypost.com/2026/11/29/lifestyle/glp-1-users-report-a-new-costly-obsession-with-perfume/",
+     "domain": "nypost.com",
+     "country": "United States",
+     "seen": "2026-11-29T21:15Z"
+    }
+   ],
+   "fetched": "2026-12-01T11:40Z"
+  },
+  "wiki_heat_pump": {
+   "query": "\"heat pumps\"",
+   "articles": [
+    {
+     "title": "Walthamstow Pumphouse Museum faces £40 , 800 energy bill",
+     "url": "https://www.london-now.co.uk/news/26768303.walthamstow-pumphouse-museum-faces-40-800-energy-bill/",
+     "domain": "london-now.co.uk",
+     "country": "",
+     "seen": "2026-12-01T06:30Z"
+    },
+    {
+     "title": "Freezing Cold Costs EVs 22 Percent , but Polestar , Tesla & Audi Better",
+     "url": "https://www.autoconnectedcar.com/2026/11/freezing-cold-costs-evs-22-percent-but-polestar-tesla-audi-better/",
+     "domain": "autoconnectedcar.com",
+     "country": "United States",
+     "seen": "2026-12-01T04:30Z"
+    },
+    {
+     "title": "Elgin HVAC Company Fire & Ice Air Conditioning & Heating Sponsors Elgin Symphony Orchestra to Support Music and Youth Access in the Fox River Valley",
+     "url": "http://www.pittsburghstar.com/news/279475429/elgin-hvac-company-fire-ice-air-conditioning-heating-sponsors-elgin-symphony-orchestra-to-support-music-and-youth-access-in-the-fox-river-valley",
+     "domain": "pittsburghstar.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Housebuilder secures £6 . 6m funding for 50 - home development",
+     "url": "https://www.thebusinessdesk.com/yorkshire/news/2164347-housebuilder-secures-6.6m-funding-for-50-home-development/",
+     "domain": "thebusinessdesk.com",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Elgin HVAC Company Fire & Ice Air Conditioning & Heating Sponsors Elgin Symphony Orchestra to Support Music and Youth Access in the Fox River Valley",
+     "url": "http://www.dallassun.com/news/279475429/elgin-hvac-company-fire-ice-air-conditioning-heating-sponsors-elgin-symphony-orchestra-to-support-music-and-youth-access-in-the-fox-river-valley",
+     "domain": "dallassun.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:30Z"
+    },
+    {
+     "title": "National Grid unveils £12bn electricity network investment plan",
+     "url": "https://www.worcesternews.co.uk/news/26773822.national-grid-unveils-12bn-electricity-network-investment-plan/",
+     "domain": "worcesternews.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-11-30T11:30Z"
+    }
+   ],
+   "fetched": "2026-12-01T11:42Z"
+  },
+  "wiki_space_tourism": {
+   "query": "\"space tourism\"",
+   "articles": [
+    {
+     "title": "Fantastic News for SpaceX Stock Investors !",
+     "url": "https://www.fool.com/investing/2026/11/28/fantastic-news-for-spacex-stock-investors/?source=iedfolrf0000001",
+     "domain": "fool.com",
+     "country": "United States",
+     "seen": "2026-11-28T19:15Z"
+    },
+    {
+     "title": "Fantastic News for SpaceX Stock Investors !",
+     "url": "https://www.fool.com/investing/2026/11/28/fantastic-news-for-spacex-stock-investors/",
+     "domain": "fool.com",
+     "country": "United States",
+     "seen": "2026-11-28T16:45Z"
+    }
+   ],
+   "fetched": "2026-12-01T11:42Z"
+  },
+  "wiki_agi": {
+   "query": "\"artificial general intelligence\"",
+   "articles": [
+    {
+     "title": "Google AI models are improving themselves , says DeepMind chief as Gemini narrows gap with rivals",
+     "url": "https://www.livemint.com/ai/google-ai-models-are-improving-themselves-says-deepmind-chief-as-gemini-narrows-gap-with-rivals-11796011540455.html",
+     "domain": "livemint.com",
+     "country": "India",
+     "seen": "2026-11-30T06:45Z"
+    },
+    {
+     "title": "Google DeepMind chief credits AI betterment for faster Gemini releases",
+     "url": "https://www.thenews.com.pk/latest/1425674-google-deepmind-chief-credits-ai-self-improvement-for-faster-gemini-releases",
+     "domain": "thenews.com.pk",
+     "country": "Pakistan",
+     "seen": "2026-11-29T19:30Z"
+    },
+    {
+     "title": "AI - Driven Hedge Fund Spends $49 , 315 a Day On Claude - and Still Lost 65 % Last Quarter",
+     "url": "https://247wallst.com/investing/2026/11/29/ai-driven-hedge-fund-spends-49315-a-day-on-claude-and-still-lost-65-last-quarter/",
+     "domain": "247wallst.com",
+     "country": "United States",
+     "seen": "2026-11-29T17:30Z"
+    },
+    {
+     "title": "Why Does Anyone Give A F ** k What Leopold Aschenbrenner Thinks ?",
+     "url": "http://www.zerohedge.com/news/2026-11-28/why-does-anyone-give-fk-what-leopold-aschenbrenner-thinks",
+     "domain": "zerohedge.com",
+     "country": "United States",
+     "seen": "2026-11-29T03:30Z"
+    },
+    {
+     "title": "Why China AI bench is harder to beat than any single lab",
+     "url": "https://fortune.com/2026/11/28/china-ai-deep-bench/",
+     "domain": "fortune.com",
+     "country": "United States",
+     "seen": "2026-11-29T02:30Z"
+    }
+   ],
+   "fetched": "2026-12-01T11:44Z"
+  },
   "news_drought": {
    "query": "(drought OR droughts OR \"water shortage\")",
    "articles": [
@@ -47,7 +252,8 @@
      "seen": "2026-12-01T03:30Z"
     }
    ],
-   "fetched": "2026-12-01T07:44Z"
+   "fetched": "2026-12-01T07:44Z",
+   "stale": true
   },
   "politics_resign": {
    "query": "(resignation OR resigns OR \"cabinet reshuffle\")",
@@ -95,7 +301,8 @@
      "seen": "2026-12-01T03:30Z"
     }
    ],
-   "fetched": "2026-12-01T07:44Z"
+   "fetched": "2026-12-01T07:44Z",
+   "stale": true
   },
   "politics_hostage": {
    "query": "(hostage OR hostages OR \"prisoner swap\" OR \"prisoner exchange\")",
@@ -143,7 +350,8 @@
      "seen": "2026-11-30T22:30Z"
     }
    ],
-   "fetched": "2026-12-01T07:47Z"
+   "fetched": "2026-12-01T07:47Z",
+   "stale": true
   },
   "news_space": {
    "query": "(\"space launch\" OR NASA OR \"space station\")",
@@ -3066,13 +3274,8 @@
   }
  },
  "failed": {
-  "news_shortage": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22supply+chain%22+OR+shortage+OR+shortages%29+sourcelang%3Aenglish&mode=ArtList&format=jso",
-  "wiki_6g": "skipped: the wire's time budget ran out",
-  "wiki_mrna": "skipped: the wire's time budget ran out",
-  "wiki_semaglutide": "skipped: the wire's time budget ran out",
-  "wiki_heat_pump": "skipped: the wire's time budget ran out",
-  "wiki_space_tourism": "skipped: the wire's time budget ran out",
-  "wiki_agi": "skipped: the wire's time budget ran out",
+  "wiki_6g": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%226G%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDesc",
+  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
   "wiki_carbon_capture": "skipped: the wire's time budget ran out",
   "wiki_vertical_farming": "skipped: the wire's time budget ran out",
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
@@ -3198,6 +3401,9 @@
   "news_earthquake": "skipped: the wire's time budget ran out",
   "politics_debt": "skipped: the wire's time budget ran out",
   "politics_nuclear": "skipped: the wire's time budget ran out",
-  "news_space": "skipped: the wire's time budget ran out"
+  "news_space": "skipped: the wire's time budget ran out",
+  "news_drought": "skipped: the wire's time budget ran out",
+  "politics_resign": "skipped: the wire's time budget ran out",
+  "politics_hostage": "skipped: the wire's time budget ran out"
  }
 }
