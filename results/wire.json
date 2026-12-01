@@ -1,6 +1,54 @@
 {
- "fetched": "2026-11-30T22:54Z",
+ "fetched": "2026-12-01T01:28Z",
  "topics": {
+  "news_space": {
+   "query": "(\"space launch\" OR NASA OR \"space station\")",
+   "articles": [
+    {
+     "title": "Who is Muhammad Zeeshan Ali ? Meet the Sargodha fighter pilot who became the first Pakistani in orbit",
+     "url": "https://www.pakistantimes.com/muhammad-zeeshan-ali-the-sargodha-fighter-pilot-who-became-the-first-pakistani-in-orbit-16977/",
+     "domain": "pakistantimes.com",
+     "country": "Pakistan",
+     "seen": "2026-11-30T22:30Z"
+    },
+    {
+     "title": "Ryan Gosling rips through space in  Star Wars : Starfighter  trailer",
+     "url": "https://www.wyff4.com/article/ryan-gosling-rips-through-space-in-first-star-wars-starfighter-trailer/74568416",
+     "domain": "wyff4.com",
+     "country": "United States",
+     "seen": "2026-11-30T22:30Z"
+    },
+    {
+     "title": "Why scientists are sending cancer drugs into space",
+     "url": "https://www.sbs.com.au/news/article/cancer-drugs-space/drwzaocss",
+     "domain": "sbs.com.au",
+     "country": "Australia",
+     "seen": "2026-11-30T22:30Z"
+    },
+    {
+     "title": "How the blue wave could hand Elon Musk major wins",
+     "url": "https://www.aol.com/articles/blue-wave-could-hand-elon-203614000.html",
+     "domain": "aol.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Martian meteorite may be oldest ever discovered on Earth",
+     "url": "https://www.popsci.com/science/oldest-martian-meteorite-sahara/",
+     "domain": "popsci.com",
+     "country": "United States",
+     "seen": "2026-11-30T21:45Z"
+    },
+    {
+     "title": "Pakistani Astronaut Returns From Historic China Space Mission",
+     "url": "https://1150wima.iheart.com/content/2026-11-30-pakistani-astronaut-returns-from-historic-china-space-mission/",
+     "domain": "1150wima.iheart.com",
+     "country": "United States",
+     "seen": "2026-11-30T11:30Z"
+    }
+   ],
+   "fetched": "2026-12-01T01:21Z"
+  },
   "news_earthquake": {
    "query": "(earthquake OR tsunami)",
    "articles": [
@@ -47,7 +95,8 @@
      "seen": "2026-11-30T21:45Z"
     }
    ],
-   "fetched": "2026-11-30T22:43Z"
+   "fetched": "2026-11-30T22:43Z",
+   "stale": true
   },
   "politics_debt": {
    "query": "(\"debt ceiling\" OR \"government shutdown\" OR \"budget deficit\")",
@@ -95,7 +144,8 @@
      "seen": "2026-11-30T04:15Z"
     }
    ],
-   "fetched": "2026-11-30T22:48Z"
+   "fetched": "2026-11-30T22:48Z",
+   "stale": true
   },
   "politics_nuclear": {
    "query": "(\"nuclear weapons\" OR \"nuclear talks\" OR \"nuclear deal\")",
@@ -143,7 +193,8 @@
      "seen": "2026-11-30T05:45Z"
     }
    ],
-   "fetched": "2026-11-30T22:49Z"
+   "fetched": "2026-11-30T22:49Z",
+   "stale": true
   },
   "news_floods": {
    "query": "(flood OR flooding)",
@@ -2870,9 +2921,10 @@
   }
  },
  "failed": {
-  "news_space": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22space+launch%22+OR+NASA+OR+%22space+station%22%29+sourcelang%3Aenglish&mode=ArtList&form",
-  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
-  "wiki_mrna": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22mRNA%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDes",
+  "news_shortage": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22supply+chain%22+OR+shortage+OR+shortages%29+sourcelang%3Aenglish&mode=ArtList&format=jso",
+  "politics_resign": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28resignation+OR+resigns+OR+%22cabinet+reshuffle%22%29+sourcelang%3Aenglish&mode=ArtList&form",
+  "wiki_6g": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
+  "wiki_mrna": "skipped: the wire's time budget ran out",
   "wiki_semaglutide": "skipped: the wire's time budget ran out",
   "wiki_heat_pump": "skipped: the wire's time budget ran out",
   "wiki_space_tourism": "skipped: the wire's time budget ran out",
@@ -2882,6 +2934,8 @@
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
   "wiki_perovskite": "skipped: the wire's time budget ran out",
   "wiki_desalination": "skipped: the wire's time budget ran out",
+  "wiki_exoskeleton": "skipped: the wire's time budget ran out",
+  "wiki_microplastics": "skipped: the wire's time budget ran out",
   "wiki_neuralink": "skipped: the wire's time budget ran out",
   "meta": "skipped: the wire's time budget ran out",
   "jpm": "skipped: the wire's time budget ran out",
@@ -2898,6 +2952,8 @@
   "lly": "skipped: the wire's time budget ran out",
   "orcl": "skipped: the wire's time budget ran out",
   "mcd": "skipped: the wire's time budget ran out",
+  "nke": "skipped: the wire's time budget ran out",
+  "adbe": "skipped: the wire's time budget ran out",
   "ko": "skipped: the wire's time budget ran out",
   "hsi": "skipped: the wire's time budget ran out",
   "brk": "skipped: the wire's time budget ran out",
@@ -2917,6 +2973,7 @@
   "usdinr": "skipped: the wire's time budget ran out",
   "usdchf": "skipped: the wire's time budget ran out",
   "usdmxn": "skipped: the wire's time budget ran out",
+  "usdbrl": "skipped: the wire's time budget ran out",
   "platinum": "skipped: the wire's time budget ran out",
   "soybeans": "skipped: the wire's time budget ran out",
   "cocoa": "skipped: the wire's time budget ran out",
@@ -2924,6 +2981,7 @@
   "sugar": "skipped: the wire's time budget ran out",
   "palladium": "skipped: the wire's time budget ran out",
   "oil_brent": "skipped: the wire's time budget ran out",
+  "cattle": "skipped: the wire's time budget ran out",
   "xrp": "skipped: the wire's time budget ran out",
   "solana": "skipped: the wire's time budget ran out",
   "news_election": "skipped: the wire's time budget ran out",
@@ -2986,6 +3044,9 @@
   "politics_immigration": "skipped: the wire's time budget ran out",
   "wiki_drones": "skipped: the wire's time budget ran out",
   "wiki_vr": "skipped: the wire's time budget ran out",
-  "wiki_cultured_meat": "skipped: the wire's time budget ran out"
+  "wiki_cultured_meat": "skipped: the wire's time budget ran out",
+  "news_earthquake": "skipped: the wire's time budget ran out",
+  "politics_debt": "skipped: the wire's time budget ran out",
+  "politics_nuclear": "skipped: the wire's time budget ran out"
  }
 }
