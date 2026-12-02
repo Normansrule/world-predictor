@@ -1,39 +1,39 @@
-576 recorded windows. Average sMAPE per series (lower is better); early and late split in time:
+1962 recorded windows. Average sMAPE per series (lower is better); early and late split in time:
 
                                         all  early   late  markets   news   tech  yearly
 variant                                                                                 
-TimesFM                               13.04  14.26  12.83     4.52  14.94  13.82   25.87
-Chronos-Bolt                          12.87  13.88  12.92     4.76  15.28  14.83   17.88
-Radiant as shipped                    12.46  13.21  12.55     4.49  14.84  13.65   19.37
-Old start (63% TimesFM, 10% Chronos)  12.57  13.44  12.55     4.49  14.85  13.63   20.89
-Learning rate 1                       12.47  13.23  12.55     4.48  14.78  13.67   19.63
-Learning rate 4                       12.46  13.22  12.55     4.49  14.92  13.65   19.27
-Fixed share 3% (forgets)              12.47  13.22  12.57     4.49  14.80  13.71   19.46
-25% always on the two foundations     12.48  13.27  12.56     4.49  14.84  13.70   19.52
-50% always on the two foundations     12.53  13.38  12.60     4.51  14.86  13.79   19.82
+TimesFM                               26.43  14.22  26.27     5.26  22.91  15.44   25.87
+Chronos-Bolt                          26.69  14.34  26.60     5.36  23.41  16.13   17.88
+Radiant as shipped                    26.29  14.14  26.15     5.20  23.04  15.53   19.37
+Old start (63% TimesFM, 10% Chronos)  26.31  14.15  26.15     5.21  22.98  15.51   20.89
+Learning rate 1                       26.29  14.14  26.14     5.20  23.04  15.53   19.63
+Learning rate 4                       26.29  14.14  26.15     5.19  23.03  15.53   19.27
+Fixed share 3% (forgets)              26.19  14.15  26.06     5.21  22.81  15.59   19.46
+25% always on the two foundations     26.27  14.12  26.14     5.19  22.96  15.54   19.52
+50% always on the two foundations     26.28  14.11  26.16     5.20  22.92  15.56   19.82
 
 The 80% range on the late windows, Radiant as recorded and with a learned width:
 
-               cover  pinball      area
-kind                                   
-as recorded    0.769    4.149       all
-learned width  0.768    4.152       all
-shipped rule   0.773    4.183       all
-as recorded    0.734    1.541   markets
-as recorded    0.787    4.969      news
-as recorded    0.795    8.844  politics
-as recorded    0.746    4.982      tech
-as recorded    0.796    3.139   weather
-as recorded    0.812    7.171    yearly
-learned width  0.727    1.549   markets
-learned width  0.778    4.976      news
-learned width  0.782    8.842  politics
-learned width  0.749    4.980      tech
-learned width  0.798    3.140   weather
-learned width  0.854    7.189    yearly
-shipped rule   0.734    1.541   markets
-shipped rule   0.787    4.969      news
-shipped rule   0.795    8.844  politics
-shipped rule   0.746    4.982      tech
-shipped rule   0.796    3.139   weather
-shipped rule   0.896    8.031    yearly
+               cover       pinball      area
+kind                                        
+as recorded    0.760  4.653697e+10       all
+learned width  0.782  4.444319e+10       all
+shipped rule   0.761  4.653697e+10       all
+as recorded    0.703  1.782000e+00   markets
+as recorded    0.743  7.834000e+00      news
+as recorded    0.796  1.039000e+01  politics
+as recorded    0.755  5.661000e+00      tech
+as recorded    0.824  1.561438e+11   weather
+as recorded    0.812  7.171000e+00    yearly
+learned width  0.774  1.774000e+00   markets
+learned width  0.768  7.814000e+00      news
+learned width  0.803  1.040500e+01  politics
+learned width  0.784  5.681000e+00      tech
+learned width  0.784  1.491186e+11   weather
+learned width  0.854  7.189000e+00    yearly
+shipped rule   0.703  1.782000e+00   markets
+shipped rule   0.743  7.834000e+00      news
+shipped rule   0.796  1.039000e+01  politics
+shipped rule   0.755  5.661000e+00      tech
+shipped rule   0.824  1.561438e+11   weather
+shipped rule   0.896  8.031000e+00    yearly
