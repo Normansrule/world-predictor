@@ -1,5 +1,5 @@
 {
- "run_id": "46807315307",
+ "run_id": "46934315372",
  "recorded": "Rebuilt on 2026-10-19 from this run's outputs: the run predates run_status.json. Reasons come from reading the run log on 2026-10-18; both were fixed in commit 633e744 and the next weekly run retries every series.",
  "stages": {
   "predict": {
@@ -375,7 +375,7 @@
    "skipped": {}
   },
   "fetch": {
-   "at": "2026-12-02T04:42:52Z",
+   "at": "2026-12-02T18:09:59Z",
    "ok": [
     "aapl",
     "adbe",
@@ -560,50 +560,35 @@
    ],
    "skipped": {},
    "stale": {
-    "news_ai": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
+    "news_climate": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-02)",
     "news_drought": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_earthquake": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_election": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
     "news_energy": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_floods": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
-    "news_heatwave": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28heatwave+OR+%22heat+wave%22%29&mode=timelinevol&format=json&STARTDATETIME=20261016000000&ENDDATETIME=20261202042818&TIMELINESMOOTH=0 (used the copy through 2026-11-30)",
     "news_housing": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_inflation": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_jobs": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
-    "news_pandemic": "Busy: GDELT still busy after 570s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
     "news_protest": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_shortage": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
-    "news_space": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
-    "news_war": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "news_wildfire": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
-    "politics_ceasefire": "Busy: GDELT still busy after 585s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
+    "politics_ceasefire": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28ceasefire+OR+%22peace+talks%22%29&mode=timelinevol&format=json&STARTDATETIME=20261016000000&ENDDATETIME=20261202175443&TIMELINESMOOTH=0 (used the copy through 2026-11-30)",
+    "politics_corruption": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-02)",
     "politics_coup": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "politics_debt": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
-    "politics_impeachment": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
+    "politics_impeachment": "Busy: GDELT still busy after 555s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
+    "politics_nato": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-02)",
     "politics_nuclear": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
     "politics_referendum": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "politics_resign": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
-    "politics_sanctions": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
     "politics_strikes": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-11-30)",
     "politics_summits": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
     "politics_tariffs": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-01)",
-    "rain_cape_town": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "rain_lagos": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "rain_mexico_city": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_berlin": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) (used the copy through 2026-11-30)",
-    "weather_cape_town": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) (used the copy through 2026-11-30)",
-    "weather_dubai": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
+    "politics_un": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-02)",
+    "rain_mumbai": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-01)",
+    "rain_sao_paulo": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-01)",
     "weather_lagos": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_london": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) (used the copy through 2026-11-30)",
-    "weather_mexico_city": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_mumbai": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_new_delhi": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_new_york": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) (used the copy through 2026-11-30)",
-    "weather_paris": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_sao_paulo": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) (used the copy through 2026-11-30)",
-    "weather_seoul": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_singapore": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)",
-    "weather_sydney": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)"
+    "weather_mexico_city": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-11-30)"
    }
   }
  }

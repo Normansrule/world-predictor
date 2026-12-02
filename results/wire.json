@@ -1,6 +1,54 @@
 {
- "fetched": "2026-12-02T05:39Z",
+ "fetched": "2026-12-02T18:21Z",
  "topics": {
+  "wiki_carbon_capture": {
+   "query": "\"carbon capture\"",
+   "articles": [
+    {
+     "title": "ExxonMobil Eyes Record Output and $20 Billion in Buybacks for 2027",
+     "url": "https://oilprice.com/Company-News/ExxonMobil-Eyes-Record-Output-and-20-Billion-in-Buybacks-for-2027.html",
+     "domain": "oilprice.com",
+     "country": "United States",
+     "seen": "2026-12-02T04:30Z"
+    },
+    {
+     "title": "Oracle offers $540M in power bill credits as part of Project Jupiter benefits proposal",
+     "url": "https://cbs4local.com/newsletter-daily/oracle-offers-540m-in-power-bill-credits-as-part-of-project-jupiter-benefits-proposal",
+     "domain": "cbs4local.com",
+     "country": "United States",
+     "seen": "2026-12-02T03:00Z"
+    },
+    {
+     "title": "Lake Charles Democrat announces bid for Louisiana governor",
+     "url": "https://www.wwltv.com/article/news/politics/louisiana-politics/lake-charles-democrat-announces-bid-for-louisiana-governor-parish-politics-political-government-law-rights-ammendment-landry-jeff/289-645a0cee-1a2c-4adf-be3e-622211838cc5",
+     "domain": "wwltv.com",
+     "country": "United States",
+     "seen": "2026-12-01T21:30Z"
+    },
+    {
+     "title": "Shell completes acquisition of Tri Star Energy , more than doubling US company - owned convenience retail sites",
+     "url": "https://www.prnewswire.com/news-releases/shell-completes-acquisition-of-tri-star-energy-more-than-doubling-us-company-owned-convenience-retail-sites-302954271.html",
+     "domain": "prnewswire.com",
+     "country": "United States",
+     "seen": "2026-12-01T21:30Z"
+    },
+    {
+     "title": "Shell Oil Products U . S .: Shell completes acquisition of Tri Star Energy , more than doubling US company - owned convenience retail sites",
+     "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70277658-shell-oil-products-u-s-shell-completes-acquisition-of-tri-star-energy-more-than-doubling-us-company-owned-convenience-retail-sites-008.htm",
+     "domain": "finanznachrichten.de",
+     "country": "Germany",
+     "seen": "2026-12-01T21:30Z"
+    },
+    {
+     "title": "Energy Minister Says Beijing Wants Canadian Energy to Help China  Win  AI Race",
+     "url": "https://www.theepochtimes.com/world/energy-minister-says-beijing-wants-canadian-energy-to-help-china-win-ai-race-6131146",
+     "domain": "theepochtimes.com",
+     "country": "United States",
+     "seen": "2026-12-01T04:30Z"
+    }
+   ],
+   "fetched": "2026-12-02T18:17Z"
+  },
   "news_shortage": {
    "query": "(\"supply chain\" OR shortage OR shortages)",
    "articles": [
@@ -3279,10 +3327,9 @@
   }
  },
  "failed": {
-  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
-  "wiki_mrna": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22mRNA%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDes",
-  "wiki_carbon_capture": "skipped: the wire's time budget ran out",
-  "wiki_vertical_farming": "skipped: the wire's time budget ran out",
+  "wiki_6g": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%226G%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDesc",
+  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
+  "wiki_vertical_farming": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22vertical+farming%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&",
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
   "wiki_perovskite": "skipped: the wire's time budget ran out",
   "wiki_desalination": "skipped: the wire's time budget ran out",
