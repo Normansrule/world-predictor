@@ -1,20 +1,20 @@
 # The brief
 
-## Came due, 2026-11-26 to 2026-12-02
+## Came due, 2026-11-27 to 2026-12-03
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 3443 | 165 | 77% | 69% | +12.1% |
-| Radiant | 3323 | 165 | 79% | 69% | +11.6% |
-| Chronos-Bolt | 3443 | 165 | 77% | 69% | +16.4% |
-| Seldon | 3323 | 165 | 76% | 69% | +3.0% |
-| Seldon laws | 3443 | 165 | 74% | 64% | +4.2% |
-| AutoETS | 3443 | 165 | 84% | 59% | +0.0% |
-| Ensemble | 3443 | 165 | 84% | 68% | +9.2% |
+| TimesFM | 4075 | 168 | 78% | 69% | +11.1% |
+| Radiant | 3973 | 168 | 79% | 69% | +8.0% |
+| Chronos-Bolt | 4075 | 168 | 78% | 68% | +14.4% |
+| Seldon | 3973 | 168 | 76% | 68% | +3.1% |
+| Seldon laws | 4075 | 168 | 73% | 62% | +4.2% |
+| AutoETS | 4075 | 168 | 82% | 57% | +0.0% |
+| Ensemble | 4075 | 168 | 83% | 68% | +10.1% |
 
-**Radiant's closest calls:** Wikipedia views: Fusion power (said -1.2%, was -1.2% by 2026-11-29); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -4.1%, was -4.1% by 2026-11-30); Daily high temperature in New York (deg C, Open-Meteo) (said -34.3%, was -34.3% by 2026-12-01); Interest in AI (Wikipedia) (said -7.2%, was -7.2% by 2026-12-01); Wikipedia views: Self-driving car (said +26.5%, was +26.5% by 2026-12-01).
+**Radiant's closest calls:** Wikipedia views: Fusion power (said -1.2%, was -1.2% by 2026-11-29); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -4.1%, was -4.1% by 2026-11-30); Daily high temperature in New York (deg C, Open-Meteo) (said -34.3%, was -34.3% by 2026-12-01); Interest in AI (Wikipedia) (said -7.2%, was -7.2% by 2026-12-01); Share of coverage about ceasefires and peace talks (said +20.5%, was +20.5% by 2026-11-30).
 
-**Biggest surprises:** Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Daily rain in Mexico City (mm, Open-Meteo) (range -96.0% to -14.6%, was +601.8%, 7.6 range widths outside); Wikipedia views: Quantum computing (range -10.1% to +24.6%, was +154.2%, 3.7 range widths outside); Daily rain in New York (mm, Open-Meteo) (range -472.0% to +4980.8%, was +20100.0%, 2.8 range widths outside); Daily rain in Toronto (mm, Open-Meteo) (range -371.0% to +1264.7%, was +5350.0%, 2.5 range widths outside).
+**Biggest surprises:** Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Daily rain in Mexico City (mm, Open-Meteo) (range -96.0% to -14.6%, was +601.8%, 7.6 range widths outside); Wikipedia views: Quantum computing (range -10.1% to +24.6%, was +154.2%, 3.7 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -238.8% to +953.8%, was +4700.0%, 3.1 range widths outside); Daily rain in London (mm, Open-Meteo) (range -182.6% to +630.1%, was +2850.0%, 2.7 range widths outside).
 
 ## Radiant changed its mind, 2026-12-01 to 2026-12-02
 
@@ -33,8 +33,8 @@ Chance of ending above today's level on the farthest date both batches cover. 10
 
 ## Streaks (TimesFM, next-step calls, one per sealed batch)
 
-**Right 3+ in a row:** Wikipedia views: Quantum computing (16 straight, 17 of 19 overall); Wikipedia views: Large language model (11 straight, 17 of 19 overall); Apple Inc. (10 straight, 12 of 20 overall); Interest in AI (Wikipedia) (8 straight, 16 of 19 overall); Share of world news coverage mentioning climate change (8 straight, 10 of 14 overall).
+**Right 3+ in a row:** Wikipedia views: Quantum computing (17 straight, 18 of 20 overall); Wikipedia views: Humanoid robot (8 straight, 16 of 20 overall); Share of world news coverage mentioning climate change (8 straight, 10 of 14 overall); Average of the technology pageview series above, each scaled to its own mean (8 straight, 14 of 20 overall); CBOE Volatility Index (VIX, the fear gauge) (7 straight, 12 of 14 overall).
 
-**Wrong 3+ in a row:** Amazon.com Inc. (7 straight, 0 of 7 overall); Intel Corporation (5 straight, 0 of 5 overall); Share of world news coverage mentioning elections (3 straight, 10 of 15 overall); World news attention (3 straight, 7 of 15 overall); Daily high temperature in London (deg C, Open-Meteo) (3 straight, 5 of 12 overall).
+**Wrong 3+ in a row:** Tesla Inc. (6 straight, 10 of 20 overall); Intel Corporation (5 straight, 0 of 5 overall); Walmart Inc. (5 straight, 0 of 5 overall); Australian dollar in US dollars (4 straight, 0 of 4 overall); Hang Seng (Hong Kong stocks) (4 straight, 0 of 4 overall).
 
 A streak of a few calls is weak evidence on its own; the Monitor's tests say whether a record is more than luck.

@@ -1,6 +1,6 @@
 # World Predictor: Seldon scorecard
 
-_Generated 2026-12-02 with model `timesfm-2.5`. Skill = 1 - MAE(model) / MAE(naive random walk); positive is better than naive. Coverage80 should be close to 0.80 for an honest forecaster. Brier scores the probability of going up (0.25 = coin flip, lower is better). See docs/METHODOLOGY.md._
+_Generated 2026-12-03 with model `timesfm-2.5`. Skill = 1 - MAE(model) / MAE(naive random walk); positive is better than naive. Coverage80 should be close to 0.80 for an honest forecaster. Brier scores the probability of going up (0.25 = coin flip, lower is better). See docs/METHODOLOGY.md._
 
 ## In plain English
 
@@ -160,46 +160,46 @@ _Predictions are sealed with a date before the future happens and opened when it
 
 | domain   | model        |   series |   predictions |   median_skill |   direction |   coverage80 |   brier |
 |:---------|:-------------|---------:|--------------:|---------------:|------------:|-------------:|--------:|
-| markets  | auto-ets     |       68 |          4114 |         -0.000 |       0.513 |        0.747 |   0.252 |
-| markets  | chronos-bolt |       68 |          4114 |         -0.040 |       0.517 |        0.780 |   0.267 |
-| markets  | ensemble     |       68 |          4114 |          0.017 |       0.548 |        0.799 |   0.252 |
-| markets  | radiant      |       68 |          2582 |          0.003 |       0.566 |        0.801 |   0.249 |
-| markets  | radiant-core |       68 |          2582 |          0.000 |       0.481 |        0.745 |   0.249 |
-| markets  | seldon       |       68 |          2582 |         -0.000 |       0.456 |        0.730 |   0.255 |
-| markets  | seldon-laws  |       68 |          3596 |         -0.000 |       0.456 |        0.760 |   0.258 |
-| markets  | timesfm-2.5  |       68 |          4114 |         -0.004 |       0.547 |        0.818 |   0.252 |
-| news     | auto-ets     |       17 |          1873 |          0.068 |       0.603 |        0.850 |   0.230 |
-| news     | chronos-bolt |       17 |          1873 |          0.452 |       0.744 |        0.780 |   0.182 |
-| news     | ensemble     |       17 |          1873 |          0.246 |       0.729 |        0.850 |   0.180 |
-| news     | radiant      |       17 |          1171 |          0.341 |       0.734 |        0.787 |   0.180 |
-| news     | radiant-core |       17 |          1171 |          0.012 |       0.648 |        0.653 |   0.243 |
-| news     | seldon       |       17 |          1171 |          0.388 |       0.743 |        0.787 |   0.183 |
-| news     | seldon-laws  |       17 |          1675 |          0.122 |       0.621 |        0.599 |   0.204 |
-| news     | timesfm-2.5  |       17 |          1873 |          0.348 |       0.734 |        0.786 |   0.180 |
-| politics | auto-ets     |       14 |           785 |         -0.001 |       0.637 |        0.713 |   0.204 |
-| politics | chronos-bolt |       14 |           785 |          0.226 |       0.745 |        0.618 |   0.162 |
-| politics | ensemble     |       14 |           785 |          0.211 |       0.711 |        0.649 |   0.171 |
-| politics | radiant      |       14 |           785 |          0.227 |       0.705 |        0.613 |   0.174 |
-| politics | radiant-core |       14 |           785 |          0.008 |       0.798 |        0.628 |   0.243 |
-| politics | seldon       |       14 |           785 |          0.249 |       0.740 |        0.618 |   0.161 |
-| politics | seldon-laws  |       14 |           785 |          0.107 |       0.732 |        0.555 |   0.192 |
-| politics | timesfm-2.5  |       14 |           785 |          0.246 |       0.707 |        0.629 |   0.173 |
-| tech     | auto-ets     |       33 |          3608 |          0.001 |       0.662 |        0.880 |   0.210 |
-| tech     | chronos-bolt |       33 |          3608 |          0.386 |       0.845 |        0.847 |   0.133 |
-| tech     | ensemble     |       33 |          3608 |          0.390 |       0.838 |        0.921 |   0.135 |
-| tech     | radiant      |       33 |          2264 |          0.406 |       0.859 |        0.841 |   0.113 |
-| tech     | radiant-core |       33 |          2264 |          0.006 |       0.737 |        0.645 |   0.242 |
-| tech     | seldon       |       33 |          2264 |          0.370 |       0.849 |        0.856 |   0.131 |
-| tech     | seldon-laws  |       33 |          3160 |          0.267 |       0.818 |        0.726 |   0.129 |
-| tech     | timesfm-2.5  |       33 |          3608 |          0.422 |       0.856 |        0.817 |   0.114 |
-| weather  | auto-ets     |       38 |          1255 |          0.027 |       0.668 |        0.864 |   0.230 |
-| weather  | chronos-bolt |       38 |          1255 |          0.283 |       0.775 |        0.824 |   0.230 |
-| weather  | ensemble     |       38 |          1255 |          0.257 |       0.760 |        0.874 |   0.215 |
-| weather  | radiant      |       38 |          1255 |          0.296 |       0.748 |        0.837 |   0.219 |
-| weather  | radiant-core |       38 |          1255 |          0.000 |       0.651 |        0.879 |   0.243 |
-| weather  | seldon       |       38 |          1255 |          0.283 |       0.774 |        0.828 |   0.230 |
-| weather  | seldon-laws  |       38 |          1255 |          0.048 |       0.677 |        0.738 |   0.274 |
-| weather  | timesfm-2.5  |       38 |          1255 |          0.296 |       0.747 |        0.835 |   0.219 |
+| markets  | auto-ets     |       68 |          4521 |         -0.000 |       0.485 |        0.752 |   0.253 |
+| markets  | chronos-bolt |       68 |          4521 |         -0.041 |       0.522 |        0.792 |   0.258 |
+| markets  | ensemble     |       68 |          4521 |         -0.003 |       0.539 |        0.797 |   0.250 |
+| markets  | radiant      |       68 |          2989 |         -0.016 |       0.542 |        0.794 |   0.250 |
+| markets  | radiant-core |       68 |          2989 |          0.001 |       0.507 |        0.745 |   0.249 |
+| markets  | seldon       |       68 |          2989 |         -0.000 |       0.484 |        0.718 |   0.254 |
+| markets  | seldon-laws  |       68 |          4003 |         -0.008 |       0.422 |        0.753 |   0.259 |
+| markets  | timesfm-2.5  |       68 |          4521 |         -0.022 |       0.529 |        0.804 |   0.254 |
+| news     | auto-ets     |       19 |          1943 |          0.068 |       0.586 |        0.749 |   0.252 |
+| news     | chronos-bolt |       19 |          1943 |          0.259 |       0.702 |        0.718 |   0.193 |
+| news     | ensemble     |       19 |          1943 |          0.187 |       0.689 |        0.785 |   0.192 |
+| news     | radiant      |       19 |          1241 |          0.310 |       0.729 |        0.726 |   0.182 |
+| news     | radiant-core |       19 |          1241 |          0.007 |       0.612 |        0.610 |   0.244 |
+| news     | seldon       |       19 |          1241 |          0.324 |       0.740 |        0.729 |   0.184 |
+| news     | seldon-laws  |       19 |          1745 |          0.087 |       0.665 |        0.545 |   0.193 |
+| news     | timesfm-2.5  |       19 |          1943 |          0.266 |       0.728 |        0.725 |   0.183 |
+| politics | auto-ets     |       15 |           855 |         -0.001 |       0.607 |        0.752 |   0.211 |
+| politics | chronos-bolt |       15 |           855 |          0.241 |       0.739 |        0.683 |   0.165 |
+| politics | ensemble     |       15 |           855 |          0.197 |       0.696 |        0.723 |   0.174 |
+| politics | radiant      |       15 |           855 |          0.241 |       0.727 |        0.690 |   0.173 |
+| politics | radiant-core |       15 |           855 |          0.008 |       0.756 |        0.657 |   0.243 |
+| politics | seldon       |       15 |           855 |          0.258 |       0.735 |        0.686 |   0.164 |
+| politics | seldon-laws  |       15 |           855 |          0.124 |       0.719 |        0.585 |   0.192 |
+| politics | timesfm-2.5  |       15 |           855 |          0.251 |       0.728 |        0.706 |   0.172 |
+| tech     | auto-ets     |       33 |          3835 |          0.043 |       0.668 |        0.871 |   0.210 |
+| tech     | chronos-bolt |       33 |          3835 |          0.374 |       0.811 |        0.804 |   0.135 |
+| tech     | ensemble     |       33 |          3835 |          0.311 |       0.821 |        0.900 |   0.139 |
+| tech     | radiant      |       33 |          2491 |          0.394 |       0.837 |        0.807 |   0.117 |
+| tech     | radiant-core |       33 |          2491 |          0.007 |       0.727 |        0.662 |   0.242 |
+| tech     | seldon       |       33 |          2491 |          0.331 |       0.815 |        0.812 |   0.133 |
+| tech     | seldon-laws  |       33 |          3387 |          0.262 |       0.808 |        0.718 |   0.133 |
+| tech     | timesfm-2.5  |       33 |          3835 |          0.408 |       0.834 |        0.784 |   0.119 |
+| weather  | auto-ets     |       38 |          1426 |          0.031 |       0.686 |        0.860 |   0.235 |
+| weather  | chronos-bolt |       38 |          1426 |          0.253 |       0.767 |        0.802 |   0.224 |
+| weather  | ensemble     |       38 |          1426 |          0.237 |       0.786 |        0.854 |   0.215 |
+| weather  | radiant      |       38 |          1426 |          0.272 |       0.748 |        0.822 |   0.221 |
+| weather  | radiant-core |       38 |          1426 |          0.000 |       0.645 |        0.881 |   0.244 |
+| weather  | seldon       |       38 |          1426 |          0.253 |       0.766 |        0.806 |   0.225 |
+| weather  | seldon-laws  |       38 |          1426 |          0.041 |       0.692 |        0.713 |   0.267 |
+| weather  | timesfm-2.5  |       38 |          1426 |          0.272 |       0.747 |        0.820 |   0.221 |
 
 ## 5. How far ahead can it see?
 
@@ -833,37 +833,37 @@ Every sealed forecast that has come due, scored against what really happened. Un
 
 | Model | Forecasts | Weekly batches | Skill vs "no change" | In 80% range | Right direction | Brier |
 |---|---|---|---|---|---|---|
-| auto-ets | 11635 | 20 | +0.0% | 80% | 53% | 0.245 |
-| chronos-bolt | 11635 | 20 | +16.1% | 70% | 67% | 0.196 |
-| ensemble | 11635 | 20 | +10.1% | 79% | 64% | 0.200 |
-| radiant | 8057 | 14 | +13.7% | 71% | 69% | 0.191 |
-| radiant-core | 8057 | 14 | +0.2% | 68% | 65% | 0.239 |
-| seldon | 8057 | 14 | +2.6% | 70% | 68% | 0.195 |
-| seldon-laws | 10471 | 18 | +3.9% | 67% | 61% | 0.210 |
-| timesfm-2.5 | 11635 | 20 | +13.3% | 68% | 67% | 0.199 |
+| auto-ets | 12580 | 20 | +0.0% | 80% | 53% | 0.245 |
+| chronos-bolt | 12580 | 20 | +14.6% | 70% | 67% | 0.196 |
+| ensemble | 12580 | 20 | +9.2% | 79% | 65% | 0.200 |
+| radiant | 9002 | 14 | +8.0% | 72% | 69% | 0.190 |
+| radiant-core | 9002 | 14 | +0.2% | 68% | 65% | 0.240 |
+| seldon | 9002 | 14 | +2.9% | 71% | 68% | 0.194 |
+| seldon-laws | 11416 | 18 | +3.3% | 67% | 61% | 0.210 |
+| timesfm-2.5 | 12580 | 20 | +10.2% | 69% | 67% | 0.198 |
 
 **Is timesfm-2.5 really better than "no change"?** A Diebold-Mariano test on the weekly batches (Newey-West variance, as the batches' horizons overlap, with the Harvey-Leybourne-Newbold small-sample correction and Student's t):
 
 - All areas: better than no change (p = 0.00)
-- Stock and value markets: not distinguishable from no change (p = 0.32)
-- World events in the news: better than no change (p = 0.01)
+- Stock and value markets: not distinguishable from no change (p = 0.44)
+- World events in the news: better than no change (p = 0.02)
 - Political events: better than no change (p = 0.02)
 - New technologies: better than no change (p = 0.00)
-- Weather and the planet: better than no change (p = 0.02)
+- Weather and the planet: not distinguishable from no change (p = 0.07)
 
-**Drift alarms** (forecasts due in the last 13 weeks): 418 raised. Every forecaster is tested on every series at once, so alarms must pass a Benjamini-Hochberg false-discovery cut of 5%.
+**Drift alarms** (forecasts due in the last 13 weeks): 405 raised. Every forecaster is tested on every series at once, so alarms must pass a Benjamini-Hochberg false-discovery cut of 5%.
 - auto-ets on audusd: range too wide
 - auto-ets on brk: range too wide
 - auto-ets on coffee: edge lost
 - auto-ets on dax: range too wide
 - auto-ets on gbpusd: range too wide
+- auto-ets on hsi: range too wide
 - auto-ets on jpm: range too wide
 - auto-ets on meta: range too wide
 - auto-ets on news_inflation: edge lost
-- auto-ets on news_wildfire: range too wide
 - auto-ets on nflx: range too wide
 - auto-ets on pfe: range too wide
-- auto-ets on platinum: range too wide
+- auto-ets on platinum: edge lost
 - auto-ets on politics_sanctions: range too wide
 - auto-ets on politics_un: range too wide
 - auto-ets on rain_cape_town: range too wide
@@ -871,13 +871,14 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - auto-ets on rain_mumbai: range too wide
 - auto-ets on rain_new_delhi: range too wide
 - auto-ets on rain_singapore: range too wide
+- auto-ets on rain_sydney: edge lost
 - auto-ets on rain_tokyo: range too wide
 - auto-ets on rain_tokyo: edge lost
 - auto-ets on silver: edge lost
 - auto-ets on solana: range too wide
 - auto-ets on soybeans: range too wide
+- auto-ets on usdcad: range too wide
 - auto-ets on usdjpy: range too wide
-- auto-ets on visa: range too wide
 - auto-ets on weather_cape_town: range too wide
 - auto-ets on weather_mumbai: range too wide
 - auto-ets on weather_new_delhi: range too wide
@@ -887,29 +888,25 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - auto-ets on wiki_6g: range too wide
 - auto-ets on wiki_ar: range too wide
 - auto-ets on wiki_cultured_meat: range too wide
-- auto-ets on wiki_drones: range too wide
-- auto-ets on wiki_mrna: range too wide
+- auto-ets on wiki_heat_pump: range too wide
+- auto-ets on wiki_heat_pump: edge lost
 - auto-ets on wiki_neuralink: range too wide
 - auto-ets on wiki_semaglutide: range too wide
 - auto-ets on wiki_smr: range too wide
 - auto-ets on wmt: edge lost
-- auto-ets on xrp: range too wide
 - chronos-bolt on aapl: edge lost
-- chronos-bolt on amd: range too wide
 - chronos-bolt on audusd: range too wide
 - chronos-bolt on brk: range too wide
 - chronos-bolt on coffee: range too wide
 - chronos-bolt on dax: range too wide
 - chronos-bolt on dis: range too wide
 - chronos-bolt on ethereum: range too wide
+- chronos-bolt on hsi: range too wide
 - chronos-bolt on intc: range too wide
 - chronos-bolt on jpm: range too wide
-- chronos-bolt on meta: range too wide
-- chronos-bolt on news_wildfire: range too wide
 - chronos-bolt on nflx: range too wide
 - chronos-bolt on nflx: edge lost
 - chronos-bolt on pfe: range too wide
-- chronos-bolt on platinum: range too wide
 - chronos-bolt on rain_london: edge lost
 - chronos-bolt on rain_los_angeles: edge lost
 - chronos-bolt on rain_mumbai: range too wide
@@ -917,8 +914,9 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - chronos-bolt on rain_singapore: range too wide
 - chronos-bolt on solana: edge lost
 - chronos-bolt on soybeans: range too wide
+- chronos-bolt on usdcad: range too wide
+- chronos-bolt on usdjpy: range too wide
 - chronos-bolt on visa: range too wide
-- chronos-bolt on vix: edge lost
 - chronos-bolt on weather_arctic_ice: edge lost
 - chronos-bolt on weather_cape_town: range too wide
 - chronos-bolt on weather_london: edge lost
@@ -927,28 +925,23 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - chronos-bolt on weather_sao_paulo: range too wide
 - chronos-bolt on weather_singapore: edge lost
 - chronos-bolt on weather_world_sea: edge lost
-- chronos-bolt on wheat: edge lost
 - chronos-bolt on wiki_6g: range too wide
 - chronos-bolt on wiki_cultured_meat: range too wide
-- chronos-bolt on wiki_drones: range too wide
-- chronos-bolt on wiki_mrna: edge lost
 - chronos-bolt on wiki_neuralink: range too wide
+- chronos-bolt on wiki_neuralink: edge lost
 - chronos-bolt on wiki_semaglutide: range too wide
-- chronos-bolt on wiki_smr: range too wide
 - chronos-bolt on xrp: edge lost
 - ensemble on audusd: range too wide
 - ensemble on brk: range too wide
 - ensemble on dax: range too wide
 - ensemble on dis: range too wide
 - ensemble on ethereum: range too wide
-- ensemble on gbpusd: range too wide
+- ensemble on hsi: range too wide
 - ensemble on intc: range too wide
 - ensemble on jpm: range too wide
 - ensemble on meta: range too wide
-- ensemble on news_wildfire: range too wide
 - ensemble on nflx: range too wide
 - ensemble on pfe: range too wide
-- ensemble on platinum: range too wide
 - ensemble on politics_sanctions: edge lost
 - ensemble on rain_cape_town: range too wide
 - ensemble on rain_london: edge lost
@@ -961,6 +954,8 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - ensemble on solana: range too wide
 - ensemble on solana: edge lost
 - ensemble on soybeans: range too wide
+- ensemble on usdcad: range too wide
+- ensemble on usdjpy: range too wide
 - ensemble on visa: range too wide
 - ensemble on weather_cape_town: range too wide
 - ensemble on weather_london: edge lost
@@ -973,32 +968,29 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - ensemble on wiki_6g: range too wide
 - ensemble on wiki_ar: range too wide
 - ensemble on wiki_cultured_meat: range too wide
-- ensemble on wiki_drones: range too wide
 - ensemble on wiki_humanoid: edge lost
-- ensemble on wiki_mrna: range too wide
 - ensemble on wiki_neuralink: range too wide
 - ensemble on wiki_semaglutide: range too wide
 - ensemble on wiki_smr: range too wide
 - ensemble on wmt: edge lost
-- ensemble on xrp: range too wide
 - radiant on amzn: range too wide
 - radiant on audusd: range too wide
 - radiant on brk: range too wide
-- radiant on corn: range too wide
 - radiant on dax: range too wide
 - radiant on dis: range too wide
 - radiant on ethereum: range too wide
-- radiant on gbpusd: range too wide
+- radiant on hsi: range too wide
 - radiant on intc: range too wide
 - radiant on jpm: range too wide
 - radiant on meta: range too wide
-- radiant on msft: range too wide
+- radiant on meta: edge lost
 - radiant on news_ai: range too wide
 - radiant on news_cyber: edge lost
-- radiant on news_wildfire: range too wide
+- radiant on news_wildfire: edge lost
 - radiant on nflx: range too wide
+- radiant on nikkei: range too wide
 - radiant on pfe: range too wide
-- radiant on platinum: range too wide
+- radiant on politics_sanctions: edge lost
 - radiant on rain_london: edge lost
 - radiant on rain_los_angeles: edge lost
 - radiant on rain_mumbai: range too wide
@@ -1006,6 +998,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant on rain_singapore: range too wide
 - radiant on solana: range too wide
 - radiant on soybeans: range too wide
+- radiant on usdcad: range too wide
 - radiant on weather_cape_town: range too wide
 - radiant on weather_mumbai: range too wide
 - radiant on weather_paris: range too wide
@@ -1015,24 +1008,19 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant on wiki_6g: range too wide
 - radiant on wiki_crispr: edge lost
 - radiant on wiki_cultured_meat: range too wide
-- radiant on wiki_drones: range too wide
-- radiant on wiki_mrna: edge lost
 - radiant on wiki_neuralink: range too wide
 - radiant on wiki_semaglutide: range too wide
-- radiant on xrp: range too wide
 - radiant-core on audusd: range too wide
 - radiant-core on dax: range too wide
 - radiant-core on dis: range too wide
 - radiant-core on gbpusd: range too wide
+- radiant-core on hsi: range too wide
 - radiant-core on jpm: range too wide
 - radiant-core on meta: range too wide
 - radiant-core on news_ai: range too wide
-- radiant-core on news_wildfire: range too wide
 - radiant-core on nflx: range too wide
 - radiant-core on pfe: range too wide
-- radiant-core on platinum: range too wide
 - radiant-core on politics_sanctions: edge lost
-- radiant-core on politics_un: range too wide
 - radiant-core on rain_cape_town: range too wide
 - radiant-core on rain_mumbai: range too wide
 - radiant-core on rain_new_delhi: range too wide
@@ -1040,8 +1028,8 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant-core on rain_singapore: range too wide
 - radiant-core on rain_sydney: range too wide
 - radiant-core on rain_tokyo: range too wide
-- radiant-core on solana: range too wide
 - radiant-core on soybeans: range too wide
+- radiant-core on usdcad: range too wide
 - radiant-core on usdjpy: range too wide
 - radiant-core on weather_cape_town: range too wide
 - radiant-core on weather_mumbai: range too wide
@@ -1050,19 +1038,17 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant-core on wiki_6g: range too wide
 - radiant-core on wiki_crispr: edge lost
 - radiant-core on wiki_cultured_meat: range too wide
-- radiant-core on wiki_mrna: range too wide
 - radiant-core on wiki_neuralink: range too wide
+- radiant-core on wiki_neuralink: edge lost
 - radiant-core on wiki_semaglutide: edge lost
-- radiant-core on xrp: range too wide
 - seldon on audusd: range too wide
 - seldon on dis: range too wide
 - seldon on gbpusd: range too wide
+- seldon on hsi: range too wide
 - seldon on jpm: range too wide
 - seldon on meta: range too wide
-- seldon on news_wildfire: range too wide
 - seldon on nflx: range too wide
 - seldon on pfe: range too wide
-- seldon on platinum: range too wide
 - seldon on rain_london: edge lost
 - seldon on rain_los_angeles: edge lost
 - seldon on rain_mumbai: range too wide
@@ -1070,6 +1056,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon on rain_singapore: range too wide
 - seldon on solana: range too wide
 - seldon on soybeans: range too wide
+- seldon on usdcad: range too wide
 - seldon on usdjpy: range too wide
 - seldon on weather_cape_town: range too wide
 - seldon on weather_london: edge lost
@@ -1081,49 +1068,39 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon on wiki_6g: range too wide
 - seldon on wiki_crispr: edge lost
 - seldon on wiki_cultured_meat: range too wide
-- seldon on wiki_drones: range too wide
-- seldon on wiki_mrna: edge lost
 - seldon on wiki_neuralink: range too wide
+- seldon on wiki_neuralink: edge lost
 - seldon on wiki_semaglutide: range too wide
-- seldon on wiki_smr: range too wide
-- seldon on xrp: range too wide
+- seldon-laws on audusd: range too wide
 - seldon-laws on brk: range too wide
 - seldon-laws on brk: edge lost
 - seldon-laws on dax: range too wide
 - seldon-laws on dis: range too wide
 - seldon-laws on ftse: edge lost
-- seldon-laws on gbpusd: range too wide
 - seldon-laws on gbpusd: edge lost
+- seldon-laws on hsi: range too wide
 - seldon-laws on intc: range too wide
 - seldon-laws on jpm: range too wide
 - seldon-laws on meta: range too wide
-- seldon-laws on news_wildfire: range too wide
 - seldon-laws on nflx: range too wide
 - seldon-laws on pfe: range too wide
 - seldon-laws on politics_sanctions: edge lost
 - seldon-laws on rain_mumbai: range too wide
 - seldon-laws on rain_new_delhi: range too wide
-- seldon-laws on rain_singapore: range too wide
 - seldon-laws on rain_tokyo: range too wide
 - seldon-laws on rain_tokyo: edge lost
 - seldon-laws on solana: range too wide
 - seldon-laws on soybeans: range too wide
+- seldon-laws on usdcad: range too wide
 - seldon-laws on usdjpy: edge lost
-- seldon-laws on visa: range too wide
 - seldon-laws on weather_cape_town: range too wide
 - seldon-laws on weather_mumbai: range too wide
 - seldon-laws on weather_new_delhi: edge lost
 - seldon-laws on weather_sao_paulo: range too wide
 - seldon-laws on wiki_6g: range too wide
-- seldon-laws on wiki_cultured_meat: range too wide
-- seldon-laws on wiki_drones: range too wide
-- seldon-laws on wiki_mrna: range too wide
-- seldon-laws on wiki_mrna: edge lost
+- seldon-laws on wiki_heat_pump: edge lost
 - seldon-laws on wiki_neuralink: range too wide
 - seldon-laws on wiki_semaglutide: range too wide
-- seldon-laws on wiki_smr: range too wide
-- seldon-laws on xrp: range too wide
-- timesfm-2.5 on amd: range too wide
 - timesfm-2.5 on amzn: range too wide
 - timesfm-2.5 on amzn: edge lost
 - timesfm-2.5 on audusd: range too wide
@@ -1133,17 +1110,18 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on dax: range too wide
 - timesfm-2.5 on dis: range too wide
 - timesfm-2.5 on ethereum: range too wide
-- timesfm-2.5 on gbpusd: range too wide
+- timesfm-2.5 on hsi: range too wide
 - timesfm-2.5 on intc: range too wide
 - timesfm-2.5 on jpm: range too wide
+- timesfm-2.5 on jpm: edge lost
 - timesfm-2.5 on meta: range too wide
 - timesfm-2.5 on msft: range too wide
 - timesfm-2.5 on news_ai: range too wide
 - timesfm-2.5 on news_cyber: edge lost
-- timesfm-2.5 on news_wildfire: range too wide
+- timesfm-2.5 on news_wildfire: edge lost
 - timesfm-2.5 on nflx: range too wide
+- timesfm-2.5 on nikkei: range too wide
 - timesfm-2.5 on pfe: range too wide
-- timesfm-2.5 on platinum: range too wide
 - timesfm-2.5 on politics_sanctions: edge lost
 - timesfm-2.5 on rain_london: edge lost
 - timesfm-2.5 on rain_los_angeles: edge lost
@@ -1152,7 +1130,8 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on rain_singapore: range too wide
 - timesfm-2.5 on solana: range too wide
 - timesfm-2.5 on soybeans: range too wide
-- timesfm-2.5 on visa: range too wide
+- timesfm-2.5 on usdcad: range too wide
+- timesfm-2.5 on usdcad: edge lost
 - timesfm-2.5 on weather_cape_town: range too wide
 - timesfm-2.5 on weather_mumbai: range too wide
 - timesfm-2.5 on weather_paris: range too wide
@@ -1160,34 +1139,33 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on weather_singapore: edge lost
 - timesfm-2.5 on weather_world_sea: edge lost
 - timesfm-2.5 on wiki_6g: range too wide
-- timesfm-2.5 on wiki_crispr: edge lost
 - timesfm-2.5 on wiki_cultured_meat: range too wide
-- timesfm-2.5 on wiki_drones: range too wide
-- timesfm-2.5 on wiki_mrna: edge lost
 - timesfm-2.5 on wiki_neuralink: range too wide
 - timesfm-2.5 on wiki_semaglutide: range too wide
 - timesfm-2.5 on wmt: edge lost
-- timesfm-2.5 on xrp: range too wide
 - auto-ets on aapl: range too wide
 - auto-ets on amzn: range too wide
+- auto-ets on bitcoin: range too narrow
 - auto-ets on ethereum: range too wide
 - auto-ets on gold: range too narrow
 - auto-ets on news_inflation: range too wide
-- auto-ets on nvda: range too narrow
-- auto-ets on politics_ceasefire: range too wide
 - auto-ets on politics_coup: range too wide
 - auto-ets on rain_new_york: range too wide
+- auto-ets on silver: range too narrow
 - auto-ets on vix: range too narrow
+- auto-ets on wiki_ai: range too wide
+- auto-ets on wiki_battery: range too wide
 - auto-ets on wiki_crispr: range too wide
 - auto-ets on wiki_fusion: range too wide
 - auto-ets on wiki_gene_therapy: range too wide
 - auto-ets on wiki_humanoid: range too wide
 - auto-ets on wiki_llm: range too wide
-- auto-ets on wiki_self_driving: range too wide
 - auto-ets on wiki_starship: range too wide
 - chronos-bolt on aapl: range too wide
 - chronos-bolt on amzn: range too wide
+- chronos-bolt on bitcoin: range too narrow
 - chronos-bolt on news_climate: range too narrow
+- chronos-bolt on news_composite: range too narrow
 - chronos-bolt on news_election: range too narrow
 - chronos-bolt on news_inflation: range too narrow
 - chronos-bolt on news_pandemic: range too narrow
@@ -1195,71 +1173,81 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - chronos-bolt on politics_referendum: range too narrow
 - chronos-bolt on silver: range too narrow
 - chronos-bolt on weather_new_delhi: range too wide
-- chronos-bolt on weather_sydney: range too wide
 - chronos-bolt on wiki_ar: range too wide
 - chronos-bolt on wiki_ev: range too narrow
+- chronos-bolt on wiki_fusion: range too wide
 - chronos-bolt on wiki_gene_therapy: range too wide
 - chronos-bolt on wiki_llm: range too narrow
-- chronos-bolt on wiki_self_driving: range too wide
 - ensemble on aapl: range too wide
 - ensemble on amzn: range too wide
+- ensemble on bitcoin: range too narrow
+- ensemble on gold: range too narrow
 - ensemble on news_pandemic: range too narrow
-- ensemble on politics_ceasefire: range too wide
 - ensemble on politics_coup: range too wide
-- ensemble on politics_sanctions: range too wide
+- ensemble on rain_london: range too narrow
+- ensemble on silver: range too narrow
 - ensemble on wiki_ai: range too wide
+- ensemble on wiki_battery: range too wide
 - ensemble on wiki_crispr: range too wide
 - ensemble on wiki_fusion: range too wide
 - ensemble on wiki_gene_therapy: range too wide
 - ensemble on wiki_humanoid: range too wide
-- ensemble on wiki_self_driving: range too wide
 - ensemble on wiki_starship: range too wide
 - radiant on natgas: range too wide
 - radiant on politics_referendum: range too narrow
+- radiant on rain_london: range too narrow
+- radiant on silver: range too narrow
 - radiant on weather_new_delhi: range too wide
 - radiant on weather_new_york: range too wide
+- radiant on wiki_ai: range too wide
 - radiant on wiki_humanoid: range too wide
-- radiant on wiki_self_driving: range too wide
-- radiant on wiki_smr: range too wide
+- radiant on wiki_starship: range too wide
 - radiant-core on aapl: range too wide
 - radiant-core on amzn: range too wide
-- radiant-core on brk: worse than no change
 - radiant-core on ethereum: range too wide
+- radiant-core on gold: range too narrow
 - radiant-core on news_composite: range too narrow
 - radiant-core on news_election: range too narrow
 - radiant-core on news_inflation: range too narrow
 - radiant-core on news_pandemic: range too narrow
-- radiant-core on politics_sanctions: range too wide
+- radiant-core on silver: range too narrow
 - radiant-core on tech_composite: range too narrow
 - radiant-core on vix: range too narrow
+- radiant-core on weather_sydney: range too narrow
 - radiant-core on wiki_ai: range too narrow
-- radiant-core on wiki_llm: range too narrow
-- seldon on brk: worse than no change
+- radiant-core on wiki_ev: range too narrow
+- radiant-core on wiki_self_driving: range too narrow
+- radiant-core on wiki_vr: range too narrow
 - seldon on ethereum: range too wide
+- seldon on gold: range too narrow
 - seldon on politics_referendum: range too narrow
+- seldon on silver: range too narrow
 - seldon on vix: range too narrow
 - seldon on weather_new_delhi: range too wide
-- seldon on weather_sydney: range too wide
 - seldon on wiki_ar: range too wide
 - seldon on wiki_humanoid: range too wide
-- seldon on wiki_llm: range too narrow
-- seldon on wiki_self_driving: range too wide
+- seldon-laws on aapl: range too wide
 - seldon-laws on amzn: range too wide
+- seldon-laws on bitcoin: range too narrow
 - seldon-laws on copper: range too narrow
 - seldon-laws on ethereum: range too wide
-- seldon-laws on msft: worse than no change
+- seldon-laws on ftse: range too narrow
+- seldon-laws on gold: range too narrow
 - seldon-laws on news_composite: range too narrow
 - seldon-laws on news_election: range too narrow
 - seldon-laws on news_inflation: range too narrow
 - seldon-laws on nvda: range too narrow
+- seldon-laws on rain_london: range too narrow
+- seldon-laws on rain_los_angeles: range too narrow
 - seldon-laws on silver: range too narrow
 - seldon-laws on vix: range too narrow
-- seldon-laws on wiki_llm: range too narrow
-- seldon-laws on wiki_self_driving: range too wide
-- timesfm-2.5 on aapl: range too wide
+- seldon-laws on wiki_humanoid: range too wide
+- seldon-laws on wiki_vr: range too narrow
+- timesfm-2.5 on gold: range too narrow
 - timesfm-2.5 on natgas: range too wide
 - timesfm-2.5 on news_inflation: range too narrow
 - timesfm-2.5 on politics_referendum: range too narrow
+- timesfm-2.5 on rain_london: range too narrow
 - timesfm-2.5 on silver: range too narrow
 - timesfm-2.5 on tlt: range too narrow
 - timesfm-2.5 on weather_new_delhi: range too wide
@@ -1268,8 +1256,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on wiki_crispr: range too narrow
 - timesfm-2.5 on wiki_ev: range too narrow
 - timesfm-2.5 on wiki_llm: range too narrow
-- timesfm-2.5 on wiki_self_driving: range too wide
-- timesfm-2.5 on wiki_smr: range too wide
+- timesfm-2.5 on wiki_starship: range too wide
 
 ## 10. Volatility forecasts
 
