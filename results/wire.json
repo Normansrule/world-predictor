@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-04T11:46Z",
+ "fetched": "2026-12-05T04:23Z",
  "topics": {
   "wiki_carbon_capture": {
    "query": "\"carbon capture\"",
@@ -3328,9 +3328,10 @@
   }
  },
  "failed": {
-  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
+  "wiki_6g": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%226G%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDesc",
   "wiki_mrna": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22mRNA%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDes",
-  "wiki_perovskite": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22perovskite%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=D",
+  "wiki_hydrogen": "skipped: the wire's time budget ran out",
+  "wiki_perovskite": "skipped: the wire's time budget ran out",
   "wiki_desalination": "skipped: the wire's time budget ran out",
   "wiki_exoskeleton": "skipped: the wire's time budget ran out",
   "wiki_microplastics": "skipped: the wire's time budget ran out",

@@ -1,20 +1,20 @@
 # The brief
 
-## Came due, 2026-11-28 to 2026-12-04
+## Came due, 2026-11-29 to 2026-12-05
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 4403 | 168 | 78% | 70% | +9.3% |
-| Radiant | 4341 | 168 | 78% | 70% | +7.0% |
-| Chronos-Bolt | 4403 | 168 | 78% | 69% | +11.2% |
-| Seldon | 4341 | 168 | 76% | 69% | +2.9% |
-| Seldon laws | 4403 | 168 | 72% | 64% | +5.3% |
-| AutoETS | 4403 | 168 | 82% | 59% | +0.0% |
-| Ensemble | 4403 | 168 | 82% | 69% | +8.0% |
+| TimesFM | 4685 | 167 | 77% | 69% | +8.7% |
+| Radiant | 4641 | 167 | 78% | 69% | +6.9% |
+| Chronos-Bolt | 4685 | 167 | 77% | 68% | +12.3% |
+| Seldon | 4641 | 167 | 75% | 68% | +2.8% |
+| Seldon laws | 4685 | 167 | 71% | 62% | +4.7% |
+| AutoETS | 4685 | 167 | 81% | 59% | +0.0% |
+| Ensemble | 4685 | 167 | 82% | 68% | +9.3% |
 
 **Radiant's closest calls:** Wikipedia views: Fusion power (said -1.2%, was -1.2% by 2026-11-29); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -4.1%, was -4.1% by 2026-11-30); Daily high temperature in New York (deg C, Open-Meteo) (said -34.3%, was -34.3% by 2026-12-01); Interest in AI (Wikipedia) (said -7.2%, was -7.2% by 2026-12-01); Share of coverage about ceasefires and peace talks (said +20.5%, was +20.5% by 2026-11-30).
 
-**Biggest surprises:** Wikipedia views: Quantum computing (range -11.0% to +24.9%, was +547.6%, 14.6 range widths outside); Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Daily rain in Mexico City (mm, Open-Meteo) (range -96.0% to -14.6%, was +601.8%, 7.6 range widths outside); Average of the technology pageview series above, each scaled to its own mean (range +8.8% to +30.9%, was +104.3%, 3.3 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -238.8% to +953.8%, was +4700.0%, 3.1 range widths outside).
+**Biggest surprises:** Wikipedia views: Quantum computing (range -11.0% to +24.9%, was +547.6%, 14.6 range widths outside); Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Average of the technology pageview series above, each scaled to its own mean (range +8.8% to +30.9%, was +104.3%, 3.3 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -238.8% to +953.8%, was +4700.0%, 3.1 range widths outside); Daily rain in London (mm, Open-Meteo) (range -182.6% to +630.1%, was +2850.0%, 2.7 range widths outside).
 
 ## Radiant changed its mind, 2026-12-01 to 2026-12-02
 
