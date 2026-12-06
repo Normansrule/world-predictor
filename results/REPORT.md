@@ -1,6 +1,6 @@
 # World Predictor: Seldon scorecard
 
-_Generated 2026-12-05 with model `timesfm-2.5`. Skill = 1 - MAE(model) / MAE(naive random walk); positive is better than naive. Coverage80 should be close to 0.80 for an honest forecaster. Brier scores the probability of going up (0.25 = coin flip, lower is better). See docs/METHODOLOGY.md._
+_Generated 2026-12-06 with model `timesfm-2.5`. Skill = 1 - MAE(model) / MAE(naive random walk); positive is better than naive. Coverage80 should be close to 0.80 for an honest forecaster. Brier scores the probability of going up (0.25 = coin flip, lower is better). See docs/METHODOLOGY.md._
 
 ## In plain English
 
@@ -160,46 +160,46 @@ _Predictions are sealed with a date before the future happens and opened when it
 
 | domain   | model        |   series |   predictions |   median_skill |   direction |   coverage80 |   brier |
 |:---------|:-------------|---------:|--------------:|---------------:|------------:|-------------:|--------:|
-| markets  | auto-ets     |       68 |          4935 |         -0.000 |       0.478 |        0.758 |   0.253 |
-| markets  | chronos-bolt |       68 |          4935 |         -0.020 |       0.540 |        0.792 |   0.255 |
-| markets  | ensemble     |       68 |          4935 |          0.004 |       0.553 |        0.794 |   0.249 |
-| markets  | radiant      |       68 |          3403 |         -0.004 |       0.542 |        0.790 |   0.249 |
-| markets  | radiant-core |       68 |          3403 |          0.001 |       0.518 |        0.751 |   0.249 |
-| markets  | seldon       |       68 |          3403 |         -0.000 |       0.496 |        0.728 |   0.254 |
-| markets  | seldon-laws  |       68 |          4417 |         -0.010 |       0.412 |        0.742 |   0.260 |
-| markets  | timesfm-2.5  |       68 |          4935 |         -0.007 |       0.528 |        0.793 |   0.252 |
-| news     | auto-ets     |       19 |          2136 |          0.033 |       0.574 |        0.730 |   0.250 |
-| news     | chronos-bolt |       19 |          2136 |          0.187 |       0.680 |        0.665 |   0.198 |
-| news     | ensemble     |       19 |          2136 |          0.171 |       0.673 |        0.759 |   0.196 |
-| news     | radiant      |       19 |          1434 |          0.226 |       0.707 |        0.659 |   0.193 |
-| news     | radiant-core |       19 |          1434 |          0.006 |       0.635 |        0.631 |   0.243 |
-| news     | seldon       |       19 |          1434 |          0.205 |       0.721 |        0.696 |   0.187 |
-| news     | seldon-laws  |       19 |          1938 |          0.088 |       0.743 |        0.586 |   0.180 |
-| news     | timesfm-2.5  |       19 |          2136 |          0.192 |       0.707 |        0.660 |   0.193 |
-| politics | auto-ets     |       15 |           980 |         -0.000 |       0.668 |        0.790 |   0.205 |
-| politics | chronos-bolt |       15 |           980 |          0.372 |       0.795 |        0.700 |   0.145 |
-| politics | ensemble     |       15 |           980 |          0.201 |       0.757 |        0.733 |   0.157 |
-| politics | radiant      |       15 |           980 |          0.305 |       0.791 |        0.694 |   0.150 |
-| politics | radiant-core |       15 |           980 |          0.008 |       0.758 |        0.668 |   0.243 |
-| politics | seldon       |       15 |           980 |          0.372 |       0.791 |        0.687 |   0.143 |
-| politics | seldon-laws  |       15 |           980 |          0.135 |       0.759 |        0.566 |   0.181 |
-| politics | timesfm-2.5  |       15 |           980 |          0.305 |       0.792 |        0.707 |   0.149 |
-| tech     | auto-ets     |       33 |          4208 |          0.020 |       0.662 |        0.873 |   0.212 |
-| tech     | chronos-bolt |       33 |          4208 |          0.267 |       0.786 |        0.797 |   0.142 |
-| tech     | ensemble     |       33 |          4208 |          0.250 |       0.791 |        0.898 |   0.145 |
-| tech     | radiant      |       33 |          2864 |          0.324 |       0.812 |        0.795 |   0.125 |
-| tech     | radiant-core |       33 |          2864 |          0.010 |       0.737 |        0.660 |   0.241 |
-| tech     | seldon       |       33 |          2864 |          0.313 |       0.791 |        0.804 |   0.140 |
-| tech     | seldon-laws  |       33 |          3760 |          0.249 |       0.780 |        0.718 |   0.143 |
-| tech     | timesfm-2.5  |       33 |          4208 |          0.336 |       0.809 |        0.774 |   0.127 |
-| weather  | auto-ets     |       38 |          1803 |          0.014 |       0.696 |        0.876 |   0.240 |
-| weather  | chronos-bolt |       38 |          1803 |          0.226 |       0.768 |        0.801 |   0.219 |
-| weather  | ensemble     |       38 |          1803 |          0.154 |       0.780 |        0.876 |   0.212 |
-| weather  | radiant      |       38 |          1803 |          0.204 |       0.766 |        0.827 |   0.213 |
-| weather  | radiant-core |       38 |          1803 |          0.000 |       0.684 |        0.892 |   0.244 |
-| weather  | seldon       |       38 |          1803 |          0.227 |       0.767 |        0.804 |   0.219 |
-| weather  | seldon-laws  |       38 |          1803 |          0.062 |       0.701 |        0.733 |   0.255 |
-| weather  | timesfm-2.5  |       38 |          1803 |          0.201 |       0.765 |        0.826 |   0.213 |
+| markets  | auto-ets     |       68 |          4992 |         -0.000 |       0.479 |        0.752 |   0.253 |
+| markets  | chronos-bolt |       68 |          4992 |         -0.012 |       0.543 |        0.788 |   0.252 |
+| markets  | ensemble     |       68 |          4992 |          0.009 |       0.556 |        0.788 |   0.248 |
+| markets  | radiant      |       68 |          3460 |         -0.004 |       0.545 |        0.784 |   0.249 |
+| markets  | radiant-core |       68 |          3460 |          0.001 |       0.522 |        0.743 |   0.249 |
+| markets  | seldon       |       68 |          3460 |          0.000 |       0.500 |        0.721 |   0.254 |
+| markets  | seldon-laws  |       68 |          4474 |         -0.009 |       0.412 |        0.733 |   0.259 |
+| markets  | timesfm-2.5  |       68 |          4992 |         -0.007 |       0.530 |        0.785 |   0.252 |
+| news     | auto-ets     |       19 |          2236 |          0.033 |       0.558 |        0.725 |   0.253 |
+| news     | chronos-bolt |       19 |          2236 |          0.170 |       0.671 |        0.653 |   0.200 |
+| news     | ensemble     |       19 |          2236 |          0.148 |       0.662 |        0.750 |   0.198 |
+| news     | radiant      |       19 |          1534 |          0.199 |       0.696 |        0.645 |   0.197 |
+| news     | radiant-core |       19 |          1534 |          0.004 |       0.632 |        0.613 |   0.243 |
+| news     | seldon       |       19 |          1534 |          0.184 |       0.709 |        0.669 |   0.190 |
+| news     | seldon-laws  |       19 |          2038 |          0.088 |       0.752 |        0.573 |   0.182 |
+| news     | timesfm-2.5  |       19 |          2236 |          0.192 |       0.698 |        0.649 |   0.196 |
+| politics | auto-ets     |       16 |          1138 |          0.004 |       0.654 |        0.795 |   0.225 |
+| politics | chronos-bolt |       16 |          1138 |          0.253 |       0.772 |        0.714 |   0.166 |
+| politics | ensemble     |       16 |          1138 |          0.143 |       0.724 |        0.732 |   0.179 |
+| politics | radiant      |       16 |          1138 |          0.267 |       0.768 |        0.696 |   0.173 |
+| politics | radiant-core |       16 |          1138 |          0.005 |       0.675 |        0.689 |   0.244 |
+| politics | seldon       |       16 |          1138 |          0.269 |       0.769 |        0.707 |   0.165 |
+| politics | seldon-laws  |       16 |          1138 |          0.091 |       0.734 |        0.578 |   0.198 |
+| politics | timesfm-2.5  |       16 |          1138 |          0.280 |       0.769 |        0.708 |   0.172 |
+| tech     | auto-ets     |       33 |          4480 |         -0.036 |       0.644 |        0.891 |   0.219 |
+| tech     | chronos-bolt |       33 |          4480 |          0.270 |       0.781 |        0.810 |   0.147 |
+| tech     | ensemble     |       33 |          4480 |          0.231 |       0.772 |        0.906 |   0.151 |
+| tech     | radiant      |       33 |          3136 |          0.277 |       0.796 |        0.801 |   0.135 |
+| tech     | radiant-core |       33 |          3136 |          0.011 |       0.731 |        0.679 |   0.241 |
+| tech     | seldon       |       33 |          3136 |          0.308 |       0.785 |        0.816 |   0.145 |
+| tech     | seldon-laws  |       33 |          4032 |          0.208 |       0.760 |        0.738 |   0.154 |
+| tech     | timesfm-2.5  |       33 |          4480 |          0.268 |       0.794 |        0.781 |   0.137 |
+| weather  | auto-ets     |       38 |          2006 |          0.010 |       0.706 |        0.881 |   0.239 |
+| weather  | chronos-bolt |       38 |          2006 |          0.193 |       0.770 |        0.793 |   0.223 |
+| weather  | ensemble     |       38 |          2006 |          0.171 |       0.771 |        0.878 |   0.213 |
+| weather  | radiant      |       38 |          2006 |          0.206 |       0.758 |        0.816 |   0.215 |
+| weather  | radiant-core |       38 |          2006 |          0.000 |       0.686 |        0.889 |   0.243 |
+| weather  | seldon       |       38 |          2006 |          0.245 |       0.769 |        0.796 |   0.223 |
+| weather  | seldon-laws  |       38 |          2006 |          0.057 |       0.706 |        0.747 |   0.256 |
+| weather  | timesfm-2.5  |       38 |          2006 |          0.206 |       0.757 |        0.815 |   0.215 |
 
 ## 5. How far ahead can it see?
 
@@ -441,25 +441,27 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 
 | series          |   last | target date   | median   | chance higher   | range (10%-90%)   |
 |:----------------|-------:|:--------------|:---------|:----------------|:------------------|
-| news_ai         |  3.45  | 2026-12-29    | -13.4%   | 25%             | -34.6% to +15.2%  |
+| news_ai         |  5.86  | 2027-01-01    | -41.2%   | 5%              | -55.6% to -17.6%  |
 | news_climate    |  0.681 | 2026-12-30    | +13.4%   | 70%             | -18.1% to +62.4%  |
-| news_composite  |  0.975 | 2026-12-28    | -11.4%   | 19%             | -22.3% to +6.5%   |
-| news_cyber      |  0.354 | 2026-12-30    | -80.4%   | 5%              | -90.2% to -50.6%  |
-| news_drought    |  0.479 | 2026-12-29    | +3.6%    | 57%             | -19.4% to +36.8%  |
-| news_earthquake |  0.909 | 2026-12-29    | -33.5%   | 19%             | -54.6% to +27.1%  |
-| news_election   |  8.529 | 2026-12-28    | -44.4%   | 5%              | -57.2% to -16.4%  |
-| news_energy     |  0.233 | 2026-12-29    | +11.6%   | 61%             | -33.1% to +95.0%  |
-| news_floods     |  2.075 | 2026-12-29    | -30.8%   | 13%             | -48.2% to +4.5%   |
-| news_heatwave   |  0.056 | 2026-12-28    | -26.3%   | 32%             | -74.9% to +105.1% |
-| news_housing    |  0.209 | 2026-12-29    | -5.8%    | 43%             | -40.8% to +48.3%  |
-| news_inflation  |  2.358 | 2026-12-29    | -7.5%    | 35%             | -30.4% to +21.2%  |
-| news_jobs       |  0.783 | 2026-12-28    | -5.3%    | 38%             | -26.0% to +23.3%  |
-| news_pandemic   |  2.147 | 2026-12-28    | -27.0%   | 5%              | -39.8% to -9.1%   |
-| news_protest    |  1.572 | 2026-12-29    | +12.2%   | 72%             | -11.9% to +63.7%  |
-| news_shortage   |  1.805 | 2026-12-28    | -9.3%    | 25%             | -24.5% to +9.5%   |
-| news_space      |  0.196 | 2026-12-29    | -1.8%    | 48%             | -36.2% to +80.3%  |
-| news_war        |  0.368 | 2026-12-29    | +7.3%    | 60%             | -25.5% to +66.9%  |
-| news_wildfire   |  0.602 | 2026-12-29    | -8.2%    | 33%             | -27.7% to +22.1%  |
+| news_composite  |  0.8   | 2026-12-30    | +5.1%    | 69%             | -7.8% to +26.0%   |
+| news_cyber      |  0.26  | 2026-12-30    | -73.9%   | 5%              | -86.8% to -36.6%  |
+| news_drought    |  0.899 | 2026-12-31    | -44.7%   | 5%              | -58.2% to -22.6%  |
+| news_earthquake |  0.856 | 2027-01-03    | -31.4%   | 19%             | -52.5% to +25.7%  |
+| news_election   | 14.384 | 2027-01-03    | -70.8%   | 5%              | -77.1% to -57.1%  |
+| news_energy     |  0.366 | 2027-01-01    | -27.5%   | 22%             | -57.2% to +26.6%  |
+| news_famine     |  0.257 | 2027-01-03    | -46.9%   | 11%             | -68.6% to +1.9%   |
+| news_floods     |  2.064 | 2027-01-01    | -31.4%   | 13%             | -48.8% to +4.9%   |
+| news_heatwave   |  0.086 | 2027-01-03    | -48.8%   | 20%             | -77.1% to +55.6%  |
+| news_housing    |  0.203 | 2027-01-01    | -20.4%   | 28%             | -54.3% to +29.8%  |
+| news_inflation  |  4.966 | 2027-01-03    | -62.2%   | 5%              | -72.1% to -46.0%  |
+| news_jobs       |  2.654 | 2027-01-03    | -70.5%   | 5%              | -76.3% to -60.0%  |
+| news_outbreak   |  0.599 | 2027-01-03    | -76.5%   | 5%              | -86.1% to -54.0%  |
+| news_pandemic   |  2.617 | 2027-01-01    | -38.3%   | 5%              | -49.7% to -19.3%  |
+| news_protest    |  5.993 | 2027-01-03    | -68.7%   | 5%              | -77.2% to -46.6%  |
+| news_shortage   |  1.876 | 2026-12-31    | -3.4%    | 38%             | -17.7% to +12.7%  |
+| news_space      |  0.176 | 2026-12-30    | +12.1%   | 62%             | -27.4% to +106.0% |
+| news_war        |  0.294 | 2026-12-30    | +19.9%   | 72%             | -20.0% to +92.6%  |
+| news_wildfire   |  1.012 | 2026-12-31    | -44.9%   | 5%              | -58.3% to -19.2%  |
 
 ![news_ai](plots/news_ai.png)
 ![news_climate](plots/news_climate.png)
@@ -469,11 +471,13 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![news_earthquake](plots/news_earthquake.png)
 ![news_election](plots/news_election.png)
 ![news_energy](plots/news_energy.png)
+![news_famine](plots/news_famine.png)
 ![news_floods](plots/news_floods.png)
 ![news_heatwave](plots/news_heatwave.png)
 ![news_housing](plots/news_housing.png)
 ![news_inflation](plots/news_inflation.png)
 ![news_jobs](plots/news_jobs.png)
+![news_outbreak](plots/news_outbreak.png)
 ![news_pandemic](plots/news_pandemic.png)
 ![news_protest](plots/news_protest.png)
 ![news_shortage](plots/news_shortage.png)
@@ -483,26 +487,28 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 
 ### Political events
 
-| series               |   last | target date   | median   | chance higher   | range (10%-90%)   |
-|:---------------------|-------:|:--------------|:---------|:----------------|:------------------|
-| politics_ceasefire   |  0.436 | 2026-12-28    | -6.0%    | 45%             | -50.3% to +96.3%  |
-| politics_composite   |  1.106 | 2026-12-28    | -19.8%   | 22%             | -38.6% to +19.8%  |
-| politics_corruption  |  1.188 | 2026-12-30    | +11.6%   | 73%             | -11.3% to +47.8%  |
-| politics_coup        |  0.319 | 2026-12-29    | -0.2%    | 50%             | -27.2% to +66.4%  |
-| politics_debt        |  0.157 | 2026-12-28    | -19.8%   | 31%             | -54.4% to +56.0%  |
-| politics_hostage     |  0.514 | 2026-12-30    | -51.1%   | 5%              | -70.0% to -11.4%  |
-| politics_immigration |  1.501 | 2026-12-30    | -7.1%    | 39%             | -31.7% to +38.1%  |
-| politics_impeachment |  0.54  | 2026-12-28    | -58.5%   | 5%              | -73.4% to -22.3%  |
-| politics_nato        |  1.494 | 2026-12-30    | -44.5%   | 12%             | -65.5% to +4.9%   |
-| politics_nuclear     |  0.224 | 2026-12-28    | -11.9%   | 40%             | -53.7% to +106.5% |
-| politics_referendum  |  0.282 | 2026-12-29    | +4.4%    | 55%             | -28.9% to +90.7%  |
-| politics_resign      |  1.142 | 2026-12-29    | -16.6%   | 29%             | -38.9% to +37.6%  |
-| politics_sanctions   |  1.088 | 2026-12-28    | +0.8%    | 51%             | -26.8% to +48.5%  |
-| politics_strikes     |  0.13  | 2026-12-28    | -30.7%   | 29%             | -70.3% to +64.7%  |
-| politics_summits     |  0.098 | 2026-12-29    | -76.7%   | 19%             | -112.8% to +48.5% |
-| politics_tariffs     |  1.166 | 2026-12-29    | -19.7%   | 27%             | -44.9% to +37.8%  |
-| politics_un          |  1.022 | 2026-12-30    | -14.7%   | 30%             | -38.5% to +33.3%  |
+| series               |   last | target date   | median   | chance higher   | range (10%-90%)    |
+|:---------------------|-------:|:--------------|:---------|:----------------|:-------------------|
+| politics_border      |  0     | 2027-01-03    | +inf%    | 95%             | +inf% to +inf%     |
+| politics_ceasefire   |  0.45  | 2026-12-31    | -11.1%   | 41%             | -56.3% to +97.4%   |
+| politics_composite   |  0.772 | 2026-12-31    | +7.2%    | 62%             | -17.3% to +57.4%   |
+| politics_corruption  |  2.825 | 2027-01-03    | -48.7%   | 5%              | -58.4% to -31.1%   |
+| politics_coup        |  0.942 | 2027-01-03    | -69.8%   | 5%              | -78.5% to -45.2%   |
+| politics_debt        |  0.157 | 2026-12-28    | -19.8%   | 31%             | -54.4% to +56.0%   |
+| politics_hostage     |  2.483 | 2027-01-03    | -89.2%   | 5%              | -92.6% to -77.4%   |
+| politics_immigration |  1.342 | 2026-12-30    | +2.0%    | 53%             | -25.0% to +51.8%   |
+| politics_impeachment |  0.593 | 2027-01-01    | -61.7%   | 5%              | -75.4% to -28.6%   |
+| politics_nato        |  0.96  | 2026-12-31    | -17.1%   | 33%             | -47.3% to +50.0%   |
+| politics_nuclear     |  0.13  | 2026-12-31    | +36.5%   | 73%             | -27.7% to +219.8%  |
+| politics_referendum  |  0.685 | 2027-01-03    | -58.9%   | 5%              | -74.4% to -19.3%   |
+| politics_resign      |  2.14  | 2027-01-03    | -58.3%   | 5%              | -69.3% to -28.5%   |
+| politics_sanctions   |  1.764 | 2027-01-01    | -38.4%   | 5%              | -55.5% to -7.8%    |
+| politics_strikes     |  0.089 | 2027-01-01    | -18.0%   | 38%             | -66.1% to +103.2%  |
+| politics_summits     |  0.016 | 2027-01-01    | +67.9%   | 60%             | -169.1% to +779.2% |
+| politics_tariffs     |  1.268 | 2027-01-01    | -19.9%   | 26%             | -42.6% to +31.7%   |
+| politics_un          |  0.908 | 2026-12-31    | -5.6%    | 41%             | -31.1% to +46.1%   |
 
+![politics_border](plots/politics_border.png)
 ![politics_ceasefire](plots/politics_ceasefire.png)
 ![politics_composite](plots/politics_composite.png)
 ![politics_corruption](plots/politics_corruption.png)
@@ -523,81 +529,93 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 
 ### Stock and value markets
 
-| series     |      last | target date   | median   | chance higher   | range (10%-90%)   |
-|:-----------|----------:|:--------------|:---------|:----------------|:------------------|
-| aapl       |   351.19  | 2026-12-30    | +1.1%    | 59%             | -6.0% to +6.3%    |
-| adbe       |   223.14  | 2026-12-30    | +1.1%    | 54%             | -15.0% to +17.7%  |
-| amd        |   463.7   | 2026-12-30    | -3.8%    | 43%             | -26.8% to +30.6%  |
-| amzn       |   262.48  | 2026-12-30    | -1.3%    | 42%             | -10.6% to +7.5%   |
-| audusd     |     0.663 | 2026-12-31    | +0.0%    | 50%             | -2.9% to +3.4%    |
-| avgo       |   341.86  | 2026-12-30    | -1.8%    | 44%             | -18.3% to +17.9%  |
-| ba         |   173.57  | 2026-12-30    | +0.9%    | 53%             | -14.0% to +16.6%  |
-| bitcoin    | 59868.4   | 2026-12-30    | -0.5%    | 48%             | -14.5% to +19.9%  |
-| brk        |   573.72  | 2026-12-30    | -0.4%    | 46%             | -6.4% to +7.1%    |
-| cattle     |   228.55  | 2026-12-30    | +0.8%    | 57%             | -5.2% to +6.6%    |
-| cocoa      |  5242     | 2026-12-30    | -2.0%    | 45%             | -19.4% to +18.8%  |
-| coffee     |   263.8   | 2026-12-30    | -0.6%    | 48%             | -13.7% to +16.3%  |
-| copper     |     5.601 | 2026-12-30    | -1.9%    | 41%             | -14.0% to +9.9%   |
-| corn       |   463.25  | 2026-12-30    | +0.9%    | 54%             | -8.6% to +13.5%   |
-| cost       |  1077.06  | 2026-12-30    | -0.4%    | 47%             | -7.3% to +7.4%    |
-| cotton     |    88.3   | 2026-12-30    | -1.4%    | 45%             | -13.5% to +13.4%  |
-| crm        |   194.49  | 2026-12-30    | +0.7%    | 52%             | -16.0% to +21.2%  |
-| dax        | 25558.8   | 2026-12-30    | +1.3%    | 64%             | -3.3% to +5.5%    |
-| dis        |   130.98  | 2026-12-30    | -3.0%    | 34%             | -13.5% to +6.7%   |
-| ethereum   |  1665.84  | 2026-12-30    | +1.5%    | 53%             | -20.1% to +37.1%  |
-| eurusd     |     1.086 | 2026-12-31    | -0.3%    | 44%             | -2.8% to +2.8%    |
-| ftse       | 10785.4   | 2026-12-30    | +0.7%    | 61%             | -2.6% to +3.7%    |
-| gbpusd     |     1.302 | 2026-12-31    | -0.1%    | 48%             | -2.3% to +2.2%    |
-| gold       |  3612.4   | 2026-12-30    | -0.1%    | 49%             | -8.4% to +10.4%   |
-| googl      |   299.98  | 2026-12-30    | -4.3%    | 35%             | -17.7% to +9.5%   |
-| hsi        | 22544.1   | 2026-12-31    | -0.1%    | 50%             | -8.0% to +8.5%    |
-| intc       |    62.54  | 2026-12-30    | -0.0%    | 50%             | -32.0% to +53.6%  |
-| jpm        |   324.11  | 2026-12-30    | +0.9%    | 57%             | -6.6% to +7.7%    |
-| ko         |    93.98  | 2026-12-30    | -0.8%    | 44%             | -7.5% to +6.7%    |
-| lly        |  1376.94  | 2026-12-30    | -0.1%    | 50%             | -11.3% to +11.5%  |
-| mcd        |   271.82  | 2026-12-30    | -0.0%    | 50%             | -8.5% to +7.9%    |
-| meta       |   647.97  | 2026-12-30    | +0.1%    | 50%             | -14.8% to +15.2%  |
-| msci_world |   200.02  | 2026-12-30    | +2.2%    | 74%             | -2.8% to +6.0%    |
-| msft       |   475.46  | 2026-12-30    | -1.0%    | 45%             | -13.0% to +9.8%   |
-| nasdaq100  | 27523.8   | 2026-12-30    | +2.0%    | 62%             | -8.1% to +10.0%   |
-| natgas     |     3.524 | 2026-12-30    | +1.5%    | 54%             | -17.3% to +31.0%  |
-| nflx       |    61.02  | 2026-12-30    | -1.5%    | 44%             | -15.6% to +15.4%  |
-| nikkei     | 60917     | 2026-12-31    | +1.3%    | 57%             | -9.2% to +12.7%   |
-| nke        |    35.36  | 2026-12-30    | -3.1%    | 40%             | -17.8% to +12.1%  |
-| nvda       |   156.67  | 2026-12-30    | +2.6%    | 55%             | -23.3% to +25.7%  |
-| oil_brent  |    92.49  | 2026-12-30    | -0.9%    | 47%             | -15.3% to +15.3%  |
-| oil_wti    |    86.71  | 2026-12-30    | -2.6%    | 40%             | -15.6% to +13.7%  |
-| orcl       |   109.23  | 2026-12-30    | -2.3%    | 44%             | -20.8% to +20.6%  |
-| palladium  |   884.5   | 2026-12-30    | +0.1%    | 50%             | -12.8% to +15.2%  |
-| pfe        |    28.27  | 2026-12-30    | +0.3%    | 53%             | -7.0% to +8.1%    |
-| platinum   |  1287.2   | 2026-12-30    | -1.2%    | 44%             | -11.9% to +11.9%  |
-| silver     |    42.93  | 2026-12-30    | -0.5%    | 48%             | -13.4% to +15.8%  |
-| solana     |    72.52  | 2026-12-30    | +3.3%    | 56%             | -18.3% to +33.6%  |
-| soybeans   |  1279.5   | 2026-12-30    | +0.2%    | 52%             | -6.5% to +7.8%    |
-| sp500      |  7404.2   | 2026-12-30    | +2.0%    | 69%             | -3.7% to +5.9%    |
-| sugar      |    18.27  | 2026-12-30    | -1.1%    | 45%             | -11.9% to +13.4%  |
-| tlt        |    79.88  | 2026-12-30    | +1.7%    | 75%             | -1.7% to +4.8%    |
-| tsla       |   424.46  | 2026-12-30    | -1.8%    | 44%             | -17.7% to +15.1%  |
-| unh        |   350.6   | 2026-12-30    | +2.8%    | 59%             | -12.8% to +20.3%  |
-| us10y      |     5.054 | 2026-12-30    | -0.2%    | 48%             | -6.4% to +7.1%    |
-| usdbrl     |     5.586 | 2026-12-31    | -0.7%    | 44%             | -6.2% to +7.2%    |
-| usdcad     |     1.427 | 2026-12-31    | -0.2%    | 44%             | -2.0% to +1.8%    |
-| usdchf     |     0.847 | 2026-12-31    | +0.2%    | 55%             | -2.6% to +2.8%    |
-| usdinr     |    92.832 | 2026-12-31    | -0.4%    | 39%             | -2.4% to +1.6%    |
-| usdjpy     |   160.717 | 2026-12-31    | +0.2%    | 56%             | -1.9% to +1.8%    |
-| usdkrw     |  1326.58  | 2026-12-31    | +0.3%    | 55%             | -2.4% to +3.3%    |
-| usdmxn     |    19.693 | 2026-12-31    | -0.1%    | 49%             | -4.4% to +4.9%    |
-| visa       |   424.97  | 2026-12-30    | -0.0%    | 50%             | -6.8% to +6.3%    |
-| vix        |    19.26  | 2026-12-30    | -7.1%    | 36%             | -24.9% to +27.5%  |
-| wheat      |   597.5   | 2026-12-30    | +0.5%    | 53%             | -8.3% to +13.2%   |
-| wmt        |   127.35  | 2026-12-30    | +0.7%    | 54%             | -8.5% to +9.3%    |
-| xom        |   162.11  | 2026-12-30    | +0.0%    | 50%             | -9.6% to +10.8%   |
-| xrp        |     0.946 | 2026-12-30    | -2.6%    | 41%             | -16.1% to +25.4%  |
+| series       |      last | target date   | median   | chance higher   | range (10%-90%)   |
+|:-------------|----------:|:--------------|:---------|:----------------|:------------------|
+| aapl         |   345.87  | 2027-01-04    | +1.4%    | 61%             | -6.2% to +6.7%    |
+| adbe         |   218.6   | 2027-01-04    | +1.8%    | 57%             | -14.7% to +18.6%  |
+| amd          |   451.14  | 2027-01-04    | -3.1%    | 43%             | -24.6% to +28.4%  |
+| amzn         |   254.52  | 2027-01-04    | -0.1%    | 50%             | -9.3% to +8.6%    |
+| asml         |  1323.35  | 2027-01-04    | -1.6%    | 45%             | -17.0% to +17.8%  |
+| audusd       |     0.658 | 2027-01-04    | +0.2%    | 53%             | -2.8% to +3.7%    |
+| avgo         |   317.18  | 2027-01-04    | -0.2%    | 50%             | -17.6% to +20.6%  |
+| ba           |   169.49  | 2027-01-04    | +0.8%    | 53%             | -13.7% to +16.7%  |
+| bitcoin      | 46717.4   | 2027-01-03    | +3.7%    | 55%             | -28.4% to +39.6%  |
+| brk          |   581.95  | 2027-01-04    | -0.1%    | 49%             | -6.2% to +7.7%    |
+| cattle       |   221.175 | 2027-01-04    | +1.3%    | 62%             | -4.5% to +6.9%    |
+| cocoa        |  5305     | 2027-01-04    | -0.5%    | 49%             | -17.8% to +21.0%  |
+| coffee       |   275     | 2027-01-04    | -1.0%    | 47%             | -13.6% to +16.0%  |
+| copper       |     5.655 | 2027-01-04    | -0.5%    | 47%             | -12.1% to +10.7%  |
+| corn         |   460.25  | 2027-01-04    | +1.3%    | 58%             | -7.1% to +12.2%   |
+| cost         |  1105.04  | 2027-01-04    | -0.5%    | 46%             | -7.0% to +6.9%    |
+| cotton       |    87.1   | 2027-01-04    | -0.1%    | 50%             | -11.0% to +12.0%  |
+| crm          |   180.23  | 2027-01-04    | +0.9%    | 53%             | -17.2% to +21.5%  |
+| cvx          |   212.31  | 2027-01-04    | -0.3%    | 48%             | -9.9% to +7.5%    |
+| dax          | 25917.1   | 2027-01-04    | +0.8%    | 60%             | -3.4% to +4.9%    |
+| dis          |   130.03  | 2027-01-04    | -2.8%    | 32%             | -12.8% to +5.0%   |
+| ethereum     |  1451.74  | 2027-01-03    | +0.7%    | 51%             | -28.3% to +46.3%  |
+| eurusd       |     1.082 | 2027-01-04    | -0.4%    | 43%             | -2.7% to +2.7%    |
+| ftse         | 10976.3   | 2027-01-04    | +0.3%    | 55%             | -3.0% to +3.4%    |
+| gbpusd       |     1.298 | 2027-01-04    | +0.0%    | 51%             | -2.1% to +2.2%    |
+| gold         |  3783.3   | 2027-01-04    | -0.2%    | 49%             | -8.4% to +10.4%   |
+| googl        |   285.39  | 2027-01-04    | +0.3%    | 51%             | -14.2% to +15.5%  |
+| hd           |   356.79  | 2027-01-04    | -0.1%    | 49%             | -9.2% to +9.0%    |
+| hsi          | 22272.5   | 2027-01-04    | -0.6%    | 46%             | -8.7% to +8.2%    |
+| intc         |    58.51  | 2027-01-04    | -4.4%    | 43%             | -30.8% to +43.6%  |
+| jpm          |   317.85  | 2027-01-04    | +1.3%    | 59%             | -6.7% to +9.0%    |
+| ko           |    95.72  | 2027-01-04    | -0.2%    | 48%             | -6.3% to +6.5%    |
+| lly          |  1424.07  | 2027-01-04    | +0.3%    | 51%             | -9.8% to +10.0%   |
+| ma           |   668.06  | 2027-01-04    | -0.4%    | 46%             | -6.7% to +5.2%    |
+| mcd          |   284.64  | 2027-01-04    | +0.5%    | 54%             | -6.9% to +7.9%    |
+| meta         |   625.7   | 2027-01-04    | +0.9%    | 53%             | -14.1% to +15.6%  |
+| msci_world   |   198.25  | 2027-01-04    | +2.3%    | 73%             | -3.1% to +6.3%    |
+| msft         |   450     | 2027-01-04    | -3.3%    | 37%             | -18.4% to +9.4%   |
+| nasdaq100    | 26895.4   | 2027-01-04    | +2.8%    | 65%             | -7.4% to +11.0%   |
+| natgas       |     3.584 | 2027-01-04    | +1.3%    | 53%             | -17.2% to +28.7%  |
+| nflx         |    57.98  | 2027-01-04    | -3.4%    | 38%             | -18.4% to +13.5%  |
+| nikkei       | 59944.7   | 2027-01-04    | +1.1%    | 55%             | -9.6% to +12.3%   |
+| nke          |    34.74  | 2027-01-04    | -1.6%    | 45%             | -16.0% to +12.9%  |
+| nvda         |   138.81  | 2027-01-04    | +1.0%    | 52%             | -28.5% to +30.6%  |
+| oats         |   380.25  | 2027-01-04    | -3.5%    | 36%             | -15.4% to +9.7%   |
+| oil_brent    |    91.63  | 2027-01-04    | -0.0%    | 50%             | -14.3% to +15.7%  |
+| oil_wti      |    83.15  | 2027-01-04    | -0.9%    | 47%             | -13.7% to +14.8%  |
+| orange_juice |   132.1   | 2027-01-04    | +1.0%    | 55%             | -10.9% to +18.2%  |
+| orcl         |    97.52  | 2027-01-04    | -0.4%    | 49%             | -22.5% to +25.5%  |
+| palladium    |   967     | 2027-01-04    | -1.4%    | 45%             | -14.7% to +14.6%  |
+| pep          |   138.17  | 2027-01-04    | -0.1%    | 49%             | -7.3% to +7.4%    |
+| pfe          |    28.86  | 2027-01-04    | +0.3%    | 53%             | -6.6% to +8.0%    |
+| pg           |   175.88  | 2027-01-04    | -0.8%    | 41%             | -7.4% to +4.2%    |
+| platinum     |  1349.6   | 2027-01-04    | -0.9%    | 46%             | -11.4% to +12.5%  |
+| silver       |    46.123 | 2027-01-04    | -0.6%    | 48%             | -13.6% to +16.5%  |
+| solana       |    62.18  | 2027-01-03    | +1.6%    | 52%             | -26.4% to +37.8%  |
+| soybeans     |  1258     | 2027-01-04    | +0.1%    | 51%             | -6.4% to +7.4%    |
+| sp500        |  7297.07  | 2027-01-04    | +2.4%    | 71%             | -3.9% to +6.9%    |
+| sugar        |    18.04  | 2027-01-04    | -0.5%    | 48%             | -11.2% to +13.7%  |
+| tlt          |    80.51  | 2027-01-04    | +1.3%    | 69%             | -2.0% to +4.4%    |
+| tsla         |   410.65  | 2027-01-04    | -0.8%    | 47%             | -15.9% to +13.8%  |
+| tsm          |   358.41  | 2027-01-04    | +3.2%    | 60%             | -12.1% to +20.6%  |
+| unh          |   362.16  | 2027-01-04    | +2.4%    | 59%             | -11.5% to +18.6%  |
+| us10y        |     5.022 | 2027-01-04    | -0.1%    | 49%             | -6.3% to +6.6%    |
+| usdbrl       |     5.685 | 2027-01-04    | -0.6%    | 45%             | -6.2% to +7.3%    |
+| usdcad       |     1.423 | 2027-01-04    | -0.2%    | 45%             | -1.9% to +1.8%    |
+| usdchf       |     0.853 | 2027-01-04    | +0.4%    | 58%             | -2.6% to +3.0%    |
+| usdinr       |    92.96  | 2027-01-04    | -0.5%    | 36%             | -2.4% to +1.5%    |
+| usdjpy       |   160.935 | 2027-01-04    | +0.3%    | 60%             | -1.9% to +1.8%    |
+| usdkrw       |  1318.08  | 2027-01-04    | +0.1%    | 51%             | -2.6% to +3.1%    |
+| usdmxn       |    19.73  | 2027-01-04    | -0.1%    | 49%             | -4.3% to +4.6%    |
+| usdtry       |    50.968 | 2027-01-04    | +1.7%    | 95%             | +1.1% to +2.1%    |
+| usdzar       |    17.419 | 2027-01-04    | -0.4%    | 44%             | -4.0% to +3.4%    |
+| visa         |   430.97  | 2027-01-04    | +0.3%    | 53%             | -6.0% to +6.1%    |
+| vix          |    21.67  | 2027-01-04    | -14.7%   | 25%             | -32.3% to +19.2%  |
+| wheat        |   584.5   | 2027-01-04    | +1.0%    | 56%             | -6.9% to +12.8%   |
+| wmt          |   126.76  | 2027-01-04    | +1.1%    | 57%             | -7.4% to +9.3%    |
+| xom          |   162.3   | 2027-01-04    | -0.1%    | 49%             | -9.5% to +10.0%   |
+| xrp          |     0.778 | 2027-01-03    | -1.9%    | 46%             | -22.9% to +38.9%  |
 
 ![aapl](plots/aapl.png)
 ![adbe](plots/adbe.png)
 ![amd](plots/amd.png)
 ![amzn](plots/amzn.png)
+![asml](plots/asml.png)
 ![audusd](plots/audusd.png)
 ![avgo](plots/avgo.png)
 ![ba](plots/ba.png)
@@ -611,6 +629,7 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![cost](plots/cost.png)
 ![cotton](plots/cotton.png)
 ![crm](plots/crm.png)
+![cvx](plots/cvx.png)
 ![dax](plots/dax.png)
 ![dis](plots/dis.png)
 ![ethereum](plots/ethereum.png)
@@ -619,11 +638,13 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![gbpusd](plots/gbpusd.png)
 ![gold](plots/gold.png)
 ![googl](plots/googl.png)
+![hd](plots/hd.png)
 ![hsi](plots/hsi.png)
 ![intc](plots/intc.png)
 ![jpm](plots/jpm.png)
 ![ko](plots/ko.png)
 ![lly](plots/lly.png)
+![ma](plots/ma.png)
 ![mcd](plots/mcd.png)
 ![meta](plots/meta.png)
 ![msci_world](plots/msci_world.png)
@@ -634,11 +655,15 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![nikkei](plots/nikkei.png)
 ![nke](plots/nke.png)
 ![nvda](plots/nvda.png)
+![oats](plots/oats.png)
 ![oil_brent](plots/oil_brent.png)
 ![oil_wti](plots/oil_wti.png)
+![orange_juice](plots/orange_juice.png)
 ![orcl](plots/orcl.png)
 ![palladium](plots/palladium.png)
+![pep](plots/pep.png)
 ![pfe](plots/pfe.png)
+![pg](plots/pg.png)
 ![platinum](plots/platinum.png)
 ![silver](plots/silver.png)
 ![solana](plots/solana.png)
@@ -647,6 +672,7 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![sugar](plots/sugar.png)
 ![tlt](plots/tlt.png)
 ![tsla](plots/tsla.png)
+![tsm](plots/tsm.png)
 ![unh](plots/unh.png)
 ![us10y](plots/us10y.png)
 ![usdbrl](plots/usdbrl.png)
@@ -656,6 +682,8 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![usdjpy](plots/usdjpy.png)
 ![usdkrw](plots/usdkrw.png)
 ![usdmxn](plots/usdmxn.png)
+![usdtry](plots/usdtry.png)
+![usdzar](plots/usdzar.png)
 ![visa](plots/visa.png)
 ![vix](plots/vix.png)
 ![wheat](plots/wheat.png)
@@ -672,39 +700,42 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 | adoption_solar           |     8.745 | 2028-01-01    | +49.5%   | 95%             | +15.3% to +94.2%  |
 | adoption_wind            |     8.539 | 2028-01-01    | +6.9%    | 73%             | -9.3% to +22.4%   |
 | space_launches           |  4510     | 2028-01-01    | -37.8%   | 11%             | -68.1% to +1.7%   |
-| tech_composite           |     0.867 | 2026-12-29    | -33.5%   | 5%              | -44.2% to -18.5%  |
-| wiki_6g                  |   472     | 2026-12-29    | +4.2%    | 61%             | -13.8% to +39.6%  |
-| wiki_agi                 |  1317     | 2026-12-29    | +2.4%    | 55%             | -18.4% to +38.8%  |
-| wiki_ai                  | 15196     | 2026-12-29    | -28.8%   | 5%              | -44.4% to -8.4%   |
-| wiki_ar                  |   442     | 2026-12-29    | -25.5%   | 5%              | -40.6% to -6.4%   |
-| wiki_battery             |   329     | 2026-12-29    | -8.1%    | 37%             | -33.4% to +42.6%  |
-| wiki_carbon_capture      |   193     | 2026-12-29    | -46.8%   | 5%              | -70.8% to -19.4%  |
-| wiki_crispr              |   624     | 2026-12-29    | -38.0%   | 5%              | -54.8% to -17.2%  |
-| wiki_cultured_meat       |   318     | 2026-12-29    | -7.3%    | 36%             | -28.8% to +32.2%  |
-| wiki_desalination        |   215     | 2026-12-29    | +3.6%    | 57%             | -22.8% to +46.5%  |
-| wiki_drones              |   810     | 2026-12-29    | -1.6%    | 43%             | -17.2% to +19.9%  |
-| wiki_ev                  |   361     | 2026-12-29    | -11.7%   | 21%             | -27.2% to +8.3%   |
-| wiki_exoskeleton         |   100     | 2026-12-29    | +9.1%    | 69%             | -10.8% to +36.1%  |
-| wiki_fusion              |   593     | 2026-12-29    | -4.3%    | 39%             | -23.3% to +25.2%  |
-| wiki_gene_therapy        |   125     | 2026-12-29    | -17.8%   | 20%             | -38.4% to +11.7%  |
-| wiki_heat_pump           |   558     | 2026-12-29    | -5.5%    | 39%             | -26.3% to +35.6%  |
-| wiki_humanoid            |   301     | 2026-12-29    | -21.2%   | 17%             | -38.5% to +8.8%   |
-| wiki_hydrogen            |   151     | 2026-12-29    | -18.4%   | 19%             | -37.6% to +11.6%  |
-| wiki_llm                 |  3492     | 2026-12-29    | -36.5%   | 5%              | -50.0% to -21.0%  |
-| wiki_microplastics       |   210     | 2026-12-29    | +0.8%    | 52%             | -22.0% to +36.3%  |
-| wiki_mrna                |   163     | 2026-12-29    | +10.9%   | 67%             | -17.8% to +64.8%  |
-| wiki_neuralink           |   991     | 2026-12-29    | -6.0%    | 39%             | -27.7% to +53.9%  |
-| wiki_perovskite          |   126     | 2026-12-29    | -2.1%    | 46%             | -32.3% to +42.9%  |
-| wiki_quantum             |  4163     | 2026-12-29    | -57.6%   | 5%              | -66.0% to -35.3%  |
-| wiki_self_driving        |   401     | 2026-12-29    | -23.1%   | 11%             | -41.8% to +0.6%   |
-| wiki_semaglutide         |  1166     | 2026-12-29    | -2.0%    | 41%             | -21.7% to +28.3%  |
-| wiki_smr                 |   348     | 2026-12-29    | -21.4%   | 18%             | -44.7% to +9.7%   |
-| wiki_solid_state_battery |   329     | 2026-12-29    | -8.1%    | 37%             | -33.4% to +42.6%  |
-| wiki_space_tourism       |   144     | 2026-12-29    | -25.9%   | 12%             | -45.4% to +2.4%   |
-| wiki_starship            |  1560     | 2026-12-29    | -0.4%    | 49%             | -21.3% to +80.0%  |
-| wiki_synthetic_diamond   |   280     | 2026-12-29    | -0.2%    | 50%             | -20.8% to +33.9%  |
-| wiki_vertical_farming    |   120     | 2026-12-29    | -14.9%   | 23%             | -36.6% to +13.6%  |
-| wiki_vr                  |   530     | 2026-12-29    | -25.4%   | 5%              | -39.5% to -8.1%   |
+| tech_composite           |     0.75  | 2027-01-02    | -31.5%   | 5%              | -42.8% to -11.4%  |
+| wiki_6g                  |   394     | 2027-01-02    | +2.3%    | 57%             | -12.0% to +35.3%  |
+| wiki_agi                 |  1229     | 2027-01-02    | -7.4%    | 35%             | -23.0% to +30.6%  |
+| wiki_ai                  | 11230     | 2027-01-02    | -14.0%   | 19%             | -28.9% to +10.1%  |
+| wiki_ar                  |   331     | 2027-01-02    | -10.6%   | 25%             | -27.9% to +13.7%  |
+| wiki_battery             |   202     | 2027-01-02    | +14.8%   | 69%             | -16.4% to +88.1%  |
+| wiki_carbon_capture      |   138     | 2027-01-02    | -26.1%   | 18%             | -53.7% to +13.9%  |
+| wiki_crispr              |   413     | 2027-01-02    | -14.0%   | 21%             | -32.9% to +11.5%  |
+| wiki_cultured_meat       |   312     | 2027-01-02    | -13.9%   | 28%             | -32.1% to +27.2%  |
+| wiki_desalination        |   201     | 2027-01-02    | -13.2%   | 28%             | -34.2% to +28.5%  |
+| wiki_digital_twin        |   219     | 2027-01-02    | -34.7%   | 5%              | -53.7% to -14.8%  |
+| wiki_drones              |   824     | 2027-01-02    | -13.0%   | 19%             | -26.8% to +9.4%   |
+| wiki_ev                  |   256     | 2027-01-02    | +11.7%   | 77%             | -8.4% to +39.5%   |
+| wiki_exoskeleton         |   126     | 2027-01-02    | -13.1%   | 20%             | -29.5% to +8.5%   |
+| wiki_fusion              |   472     | 2027-01-02    | -2.1%    | 46%             | -23.4% to +36.4%  |
+| wiki_gene_therapy        |   136     | 2027-01-02    | -27.8%   | 5%              | -44.0% to -2.1%   |
+| wiki_geothermal          |   158     | 2027-01-02    | -17.2%   | 19%             | -38.2% to +9.6%   |
+| wiki_heat_pump           |   480     | 2027-01-02    | -6.5%    | 38%             | -27.4% to +40.9%  |
+| wiki_humanoid            |   247     | 2027-01-02    | -12.5%   | 28%             | -31.5% to +24.2%  |
+| wiki_hydrogen            |    93     | 2027-01-02    | +14.1%   | 70%             | -14.5% to +59.7%  |
+| wiki_lidar               |   635     | 2027-01-02    | -12.9%   | 21%             | -29.0% to +10.5%  |
+| wiki_llm                 |  2523     | 2027-01-02    | -13.2%   | 16%             | -26.4% to +4.9%   |
+| wiki_microplastics       |   187     | 2027-01-02    | -9.4%    | 30%             | -28.9% to +23.1%  |
+| wiki_mrna                |   164     | 2027-01-02    | -3.6%    | 41%             | -25.4% to +45.9%  |
+| wiki_neuralink           |   763     | 2027-01-02    | +10.3%   | 66%             | -14.4% to +84.0%  |
+| wiki_perovskite          |   180     | 2027-01-02    | -41.5%   | 5%              | -59.3% to -8.5%   |
+| wiki_quantum             |  5123     | 2027-01-02    | -70.5%   | 5%              | -77.7% to -47.2%  |
+| wiki_self_driving        |   335     | 2027-01-02    | -22.2%   | 15%             | -41.5% to +5.4%   |
+| wiki_semaglutide         |   997     | 2027-01-02    | -1.8%    | 40%             | -19.1% to +29.7%  |
+| wiki_smr                 |   277     | 2027-01-02    | -10.2%   | 31%             | -32.8% to +27.4%  |
+| wiki_solid_state_battery |   202     | 2027-01-02    | +14.8%   | 69%             | -16.4% to +88.1%  |
+| wiki_space_tourism       |    89     | 2027-01-02    | +3.9%    | 57%             | -21.1% to +43.2%  |
+| wiki_starship            |  1422     | 2027-01-02    | +5.4%    | 60%             | -17.8% to +106.0% |
+| wiki_synthetic_diamond   |   323     | 2027-01-02    | -12.2%   | 27%             | -30.4% to +20.2%  |
+| wiki_vertical_farming    |    98     | 2027-01-02    | -5.8%    | 37%             | -29.2% to +27.1%  |
+| wiki_vr                  |   407     | 2027-01-02    | -10.0%   | 25%             | -27.8% to +12.2%  |
 
 ![adoption_ev](plots/adoption_ev.png)
 ![adoption_internet](plots/adoption_internet.png)
@@ -721,14 +752,17 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![wiki_crispr](plots/wiki_crispr.png)
 ![wiki_cultured_meat](plots/wiki_cultured_meat.png)
 ![wiki_desalination](plots/wiki_desalination.png)
+![wiki_digital_twin](plots/wiki_digital_twin.png)
 ![wiki_drones](plots/wiki_drones.png)
 ![wiki_ev](plots/wiki_ev.png)
 ![wiki_exoskeleton](plots/wiki_exoskeleton.png)
 ![wiki_fusion](plots/wiki_fusion.png)
 ![wiki_gene_therapy](plots/wiki_gene_therapy.png)
+![wiki_geothermal](plots/wiki_geothermal.png)
 ![wiki_heat_pump](plots/wiki_heat_pump.png)
 ![wiki_humanoid](plots/wiki_humanoid.png)
 ![wiki_hydrogen](plots/wiki_hydrogen.png)
+![wiki_lidar](plots/wiki_lidar.png)
 ![wiki_llm](plots/wiki_llm.png)
 ![wiki_microplastics](plots/wiki_microplastics.png)
 ![wiki_mrna](plots/wiki_mrna.png)
@@ -747,46 +781,49 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 
 ### Weather and the planet
 
-| series              |   last | target date   | median   | chance higher   | range (10%-90%)     |
-|:--------------------|-------:|:--------------|:---------|:----------------|:--------------------|
-| quakes_m45          |  9     | 2026-12-15    | +83.4%   | 95%             | +14.9% to +202.1%   |
-| rain_berlin         |  0     | 2026-12-15    | +inf%    | 55%             | -inf% to +inf%      |
-| rain_cape_town      |  0     | 2026-12-14    | +inf%    | 95%             | +inf% to +inf%      |
-| rain_dubai          |  0     | 2026-12-15    | +inf%    | 54%             | -inf% to +inf%      |
-| rain_lagos          |  4.4   | 2026-12-14    | -66.1%   | 19%             | -103.3% to +40.3%   |
-| rain_london         |  7.8   | 2026-12-15    | -94.9%   | 5%              | -110.0% to -22.4%   |
-| rain_los_angeles    | 55.5   | 2026-12-15    | -99.6%   | 5%              | -99.9% to -91.8%    |
-| rain_mexico_city    |  0     | 2026-12-14    | +inf%    | 95%             | +inf% to +inf%      |
-| rain_mumbai         |  0     | 2026-12-15    | -inf%    | 46%             | -inf% to +inf%      |
-| rain_new_delhi      |  0     | 2026-12-15    | +inf%    | 51%             | -inf% to +inf%      |
-| rain_new_york       |  0     | 2026-12-15    | +inf%    | 58%             | -inf% to +inf%      |
-| rain_paris          |  0.4   | 2026-12-15    | -63.2%   | 44%             | -155.7% to +1172.4% |
-| rain_sao_paulo      |  6.8   | 2026-12-15    | -17.4%   | 45%             | -118.2% to +216.8%  |
-| rain_seoul          |  0     | 2026-12-15    | +inf%    | 77%             | -inf% to +inf%      |
-| rain_singapore      |  8.6   | 2026-12-15    | -21.2%   | 43%             | -108.8% to +177.0%  |
-| rain_sydney         |  0     | 2026-12-15    | +inf%    | 60%             | -inf% to +inf%      |
-| rain_tokyo          |  0     | 2026-12-15    | +inf%    | 95%             | +inf% to +inf%      |
-| rain_toronto        |  0.3   | 2026-12-15    | -57.7%   | 45%             | -155.8% to +1436.9% |
-| weather_arctic_ice  |  9.8   | 2026-12-14    | +14.4%   | 95%             | +11.4% to +18.5%    |
-| weather_berlin      |  1.5   | 2026-12-14    | +126.9%  | 70%             | -159.2% to +481.6%  |
-| weather_cape_town   | 25.5   | 2026-12-14    | +0.2%    | 50%             | -15.8% to +25.3%    |
-| weather_dubai       | 30.7   | 2026-12-14    | -12.5%   | 5%              | -19.5% to -3.7%     |
-| weather_lagos       | 31.6   | 2026-12-14    | +0.9%    | 61%             | -3.2% to +4.5%      |
-| weather_london      | 12.7   | 2026-12-14    | -32.5%   | 11%             | -61.4% to +1.7%     |
-| weather_los_angeles | 19.1   | 2026-12-15    | +6.9%    | 65%             | -15.0% to +33.7%    |
-| weather_mexico_city | 18.9   | 2026-12-14    | +12.7%   | 82%             | -5.6% to +27.1%     |
-| weather_mumbai      | 33.5   | 2026-12-14    | +1.7%    | 62%             | -5.4% to +8.3%      |
-| weather_new_delhi   | 23.3   | 2026-12-14    | -9.6%    | 11%             | -22.7% to +0.3%     |
-| weather_new_york    | 15.4   | 2026-12-14    | -51.4%   | 5%              | -94.6% to -7.4%     |
-| weather_paris       |  6.4   | 2026-12-14    | +22.2%   | 67%             | -39.9% to +95.3%    |
-| weather_sao_paulo   | 26.3   | 2026-12-14    | +5.4%    | 64%             | -13.9% to +22.0%    |
-| weather_seoul       | 14     | 2026-12-14    | -72.5%   | 5%              | -117.2% to -30.9%   |
-| weather_singapore   | 30.6   | 2026-12-14    | +3.5%    | 76%             | -3.5% to +8.3%      |
-| weather_sydney      | 22.4   | 2026-12-14    | +17.1%   | 82%             | -5.4% to +49.1%     |
-| weather_tokyo       | 18.9   | 2026-12-15    | -36.7%   | 5%              | -61.7% to -11.9%    |
-| weather_toronto     |  5.4   | 2026-12-15    | -51.5%   | 26%             | -148.8% to +53.0%   |
-| weather_world_air   | 14.331 | 2026-12-09    | -3.5%    | 5%              | -5.9% to -1.9%      |
-| weather_world_sea   | 21.003 | 2026-11-28    | -0.1%    | 36%             | -0.3% to +0.2%      |
+| series              |   last | target date   | median   | chance higher   | range (10%-90%)      |
+|:--------------------|-------:|:--------------|:---------|:----------------|:---------------------|
+| quakes_m45          | 16     | 2026-12-19    | +3.6%    | 54%             | -33.1% to +69.6%     |
+| rain_berlin         |  0     | 2026-12-19    | +inf%    | 57%             | -inf% to +inf%       |
+| rain_cape_town      |  0     | 2026-12-19    | +inf%    | 53%             | -inf% to +inf%       |
+| rain_dubai          |  0     | 2026-12-19    | +inf%    | 56%             | -inf% to +inf%       |
+| rain_lagos          |  3.2   | 2026-12-17    | -49.0%   | 29%             | -101.4% to +97.1%    |
+| rain_london         |  0     | 2026-12-19    | +inf%    | 58%             | -inf% to +inf%       |
+| rain_los_angeles    |  0     | 2026-12-19    | +inf%    | 95%             | +inf% to +inf%       |
+| rain_madrid         |  0     | 2026-12-19    | +inf%    | 54%             | -inf% to +inf%       |
+| rain_mexico_city    |  0     | 2026-12-19    | +inf%    | 95%             | +inf% to +inf%       |
+| rain_mumbai         |  0     | 2026-12-19    | -inf%    | 49%             | -inf% to +inf%       |
+| rain_new_delhi      |  0     | 2026-12-19    | +inf%    | 71%             | -inf% to +inf%       |
+| rain_new_york       |  7.1   | 2026-12-19    | -96.7%   | 12%             | -106.1% to +13.1%    |
+| rain_paris          |  0.3   | 2026-12-19    | -48.1%   | 47%             | -179.1% to +1547.6%  |
+| rain_sao_paulo      |  6.3   | 2026-12-19    | -10.7%   | 47%             | -119.6% to +241.0%   |
+| rain_seoul          | 50.2   | 2026-12-19    | -99.8%   | 5%              | -99.9% to -91.1%     |
+| rain_singapore      |  5.3   | 2026-12-19    | +2.1%    | 51%             | -126.0% to +323.6%   |
+| rain_sydney         |  0.2   | 2026-12-19    | +118.7%  | 55%             | -453.7% to +3562.5%  |
+| rain_tokyo          |  1.2   | 2026-12-19    | -82.8%   | 31%             | -86.3% to +414.1%    |
+| rain_toronto        |  0     | 2026-12-17    | +inf%    | 56%             | -inf% to +inf%       |
+| weather_arctic_ice  | 10.105 | 2026-12-19    | +13.1%   | 95%             | +10.0% to +17.2%     |
+| weather_berlin      | -0.1   | 2026-12-19    | -2735.2% | 78%             | +1549.8% to -8052.8% |
+| weather_cairo       | 20     | 2026-12-19    | +5.7%    | 72%             | -6.6% to +21.7%      |
+| weather_cape_town   | 25     | 2026-12-19    | +2.1%    | 56%             | -13.8% to +26.9%     |
+| weather_dubai       | 26.9   | 2026-12-19    | -3.4%    | 33%             | -11.8% to +7.1%      |
+| weather_lagos       | 30.3   | 2026-12-19    | +4.1%    | 89%             | -0.1% to +8.0%       |
+| weather_london      |  9.7   | 2026-12-19    | -17.4%   | 29%             | -52.6% to +24.4%     |
+| weather_los_angeles | 17.1   | 2026-12-19    | +18.2%   | 81%             | -6.6% to +48.7%      |
+| weather_madrid      |  8.6   | 2026-12-19    | +12.5%   | 67%             | -24.3% to +53.1%     |
+| weather_mexico_city | 22.5   | 2026-12-19    | -3.0%    | 36%             | -17.6% to +7.9%      |
+| weather_mumbai      | 32     | 2026-12-19    | +5.0%    | 78%             | -3.1% to +12.8%      |
+| weather_new_delhi   | 23.1   | 2026-12-19    | -10.2%   | 11%             | -23.4% to +0.4%      |
+| weather_new_york    | 18.4   | 2026-12-19    | -63.9%   | 5%              | -101.3% to -26.0%    |
+| weather_paris       |  6.3   | 2026-12-19    | +14.2%   | 61%             | -46.2% to +88.9%     |
+| weather_sao_paulo   | 19.7   | 2026-12-19    | +38.4%   | 95%             | +12.0% to +60.9%     |
+| weather_seoul       |  8.5   | 2026-12-19    | -46.4%   | 16%             | -109.4% to +10.6%    |
+| weather_singapore   | 32.5   | 2026-12-19    | -1.4%    | 35%             | -8.0% to +2.7%       |
+| weather_sydney      | 26.4   | 2026-12-19    | +1.9%    | 54%             | -17.8% to +28.9%     |
+| weather_tokyo       | 16.8   | 2026-12-19    | -29.2%   | 5%              | -56.4% to -1.9%      |
+| weather_toronto     | 11.1   | 2026-12-19    | -77.4%   | 5%              | -130.3% to -24.0%    |
+| weather_world_air   | 14.222 | 2026-12-14    | -3.1%    | 5%              | -5.7% to -1.4%       |
+| weather_world_sea   | 21.003 | 2026-11-28    | -0.1%    | 36%             | -0.3% to +0.2%       |
 
 ![quakes_m45](plots/quakes_m45.png)
 ![rain_berlin](plots/rain_berlin.png)
@@ -795,6 +832,7 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![rain_lagos](plots/rain_lagos.png)
 ![rain_london](plots/rain_london.png)
 ![rain_los_angeles](plots/rain_los_angeles.png)
+![rain_madrid](plots/rain_madrid.png)
 ![rain_mexico_city](plots/rain_mexico_city.png)
 ![rain_mumbai](plots/rain_mumbai.png)
 ![rain_new_delhi](plots/rain_new_delhi.png)
@@ -808,11 +846,13 @@ Latest forecasts recorded in the ledger (made with data up to each series' last 
 ![rain_toronto](plots/rain_toronto.png)
 ![weather_arctic_ice](plots/weather_arctic_ice.png)
 ![weather_berlin](plots/weather_berlin.png)
+![weather_cairo](plots/weather_cairo.png)
 ![weather_cape_town](plots/weather_cape_town.png)
 ![weather_dubai](plots/weather_dubai.png)
 ![weather_lagos](plots/weather_lagos.png)
 ![weather_london](plots/weather_london.png)
 ![weather_los_angeles](plots/weather_los_angeles.png)
+![weather_madrid](plots/weather_madrid.png)
 ![weather_mexico_city](plots/weather_mexico_city.png)
 ![weather_mumbai](plots/weather_mumbai.png)
 ![weather_new_delhi](plots/weather_new_delhi.png)
@@ -833,25 +873,25 @@ Every sealed forecast that has come due, scored against what really happened. Un
 
 | Model | Forecasts | Weekly batches | Skill vs "no change" | In 80% range | Right direction | Brier |
 |---|---|---|---|---|---|---|
-| auto-ets | 14062 | 20 | -0.0% | 80% | 54% | 0.243 |
-| chronos-bolt | 14062 | 20 | +11.4% | 71% | 68% | 0.196 |
-| ensemble | 14062 | 20 | +8.6% | 79% | 65% | 0.200 |
-| radiant | 10484 | 14 | +7.0% | 72% | 69% | 0.191 |
-| radiant-core | 10484 | 14 | +0.2% | 69% | 65% | 0.240 |
-| seldon | 10484 | 14 | +2.6% | 71% | 69% | 0.195 |
-| seldon-laws | 12898 | 18 | +4.0% | 67% | 61% | 0.210 |
-| timesfm-2.5 | 14062 | 20 | +8.6% | 69% | 68% | 0.198 |
+| auto-ets | 14852 | 20 | -0.0% | 80% | 54% | 0.244 |
+| chronos-bolt | 14852 | 20 | +13.6% | 70% | 68% | 0.197 |
+| ensemble | 14852 | 20 | +8.6% | 79% | 65% | 0.200 |
+| radiant | 11274 | 14 | +5.8% | 72% | 70% | 0.192 |
+| radiant-core | 11274 | 14 | +0.3% | 68% | 65% | 0.240 |
+| seldon | 11274 | 14 | +3.2% | 71% | 69% | 0.197 |
+| seldon-laws | 13688 | 18 | +3.9% | 67% | 61% | 0.211 |
+| timesfm-2.5 | 14852 | 20 | +7.4% | 69% | 68% | 0.198 |
 
 **Is timesfm-2.5 really better than "no change"?** A Diebold-Mariano test on the weekly batches (Newey-West variance, as the batches' horizons overlap, with the Harvey-Leybourne-Newbold small-sample correction and Student's t):
 
 - All areas: better than no change (p = 0.00)
 - Stock and value markets: not distinguishable from no change (p = 0.39)
 - World events in the news: better than no change (p = 0.03)
-- Political events: better than no change (p = 0.02)
+- Political events: better than no change (p = 0.04)
 - New technologies: better than no change (p = 0.00)
 - Weather and the planet: better than no change (p = 0.01)
 
-**Drift alarms** (forecasts due in the last 13 weeks): 432 raised. Every forecaster is tested on every series at once, so alarms must pass a Benjamini-Hochberg false-discovery cut of 5%.
+**Drift alarms** (forecasts due in the last 13 weeks): 475 raised. Every forecaster is tested on every series at once, so alarms must pass a Benjamini-Hochberg false-discovery cut of 5%.
 - auto-ets on audusd: range too wide
 - auto-ets on brk: range too wide
 - auto-ets on coffee: edge lost
@@ -888,6 +928,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - auto-ets on wiki_ar: range too wide
 - auto-ets on wiki_cultured_meat: range too wide
 - auto-ets on wiki_heat_pump: range too wide
+- auto-ets on wiki_heat_pump: edge lost
 - auto-ets on wiki_neuralink: range too wide
 - auto-ets on wiki_semaglutide: range too wide
 - auto-ets on wiki_smr: range too wide
@@ -905,22 +946,20 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - chronos-bolt on news_floods: edge lost
 - chronos-bolt on nflx: edge lost
 - chronos-bolt on pfe: range too wide
-- chronos-bolt on rain_london: edge lost
+- chronos-bolt on politics_referendum: edge lost
 - chronos-bolt on rain_mumbai: range too wide
 - chronos-bolt on rain_new_delhi: range too wide
 - chronos-bolt on rain_singapore: range too wide
-- chronos-bolt on solana: edge lost
 - chronos-bolt on soybeans: range too wide
 - chronos-bolt on usdcad: range too wide
 - chronos-bolt on usdjpy: range too wide
 - chronos-bolt on visa: range too wide
 - chronos-bolt on weather_cape_town: range too wide
-- chronos-bolt on weather_london: edge lost
 - chronos-bolt on weather_mumbai: range too wide
 - chronos-bolt on weather_paris: range too wide
+- chronos-bolt on weather_sao_paulo: edge lost
 - chronos-bolt on weather_world_sea: edge lost
 - chronos-bolt on wiki_6g: range too wide
-- chronos-bolt on wiki_6g: edge lost
 - chronos-bolt on wiki_cultured_meat: range too wide
 - chronos-bolt on wiki_neuralink: range too wide
 - chronos-bolt on wiki_semaglutide: range too wide
@@ -938,6 +977,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - ensemble on news_floods: range too wide
 - ensemble on nflx: range too wide
 - ensemble on pfe: range too wide
+- ensemble on politics_referendum: edge lost
 - ensemble on politics_sanctions: edge lost
 - ensemble on rain_cape_town: range too wide
 - ensemble on rain_mexico_city: edge lost
@@ -953,7 +993,6 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - ensemble on weather_mumbai: range too wide
 - ensemble on weather_new_delhi: range too wide
 - ensemble on weather_paris: range too wide
-- ensemble on weather_sao_paulo: range too wide
 - ensemble on weather_world_sea: edge lost
 - ensemble on wiki_6g: range too wide
 - ensemble on wiki_ar: range too wide
@@ -982,19 +1021,16 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant on nflx: range too wide
 - radiant on nikkei: range too wide
 - radiant on pfe: range too wide
-- radiant on rain_london: edge lost
 - radiant on rain_mumbai: range too wide
 - radiant on rain_new_delhi: range too wide
 - radiant on soybeans: range too wide
 - radiant on usdcad: range too wide
 - radiant on weather_cape_town: range too wide
-- radiant on weather_mumbai: range too wide
 - radiant on weather_paris: range too wide
+- radiant on weather_sao_paulo: edge lost
 - radiant on weather_world_sea: edge lost
 - radiant on wiki_6g: range too wide
-- radiant on wiki_6g: edge lost
 - radiant on wiki_cultured_meat: range too wide
-- radiant on wiki_neuralink: range too wide
 - radiant on wiki_semaglutide: range too wide
 - radiant-core on audusd: range too wide
 - radiant-core on dax: range too wide
@@ -1020,12 +1056,11 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant-core on usdjpy: range too wide
 - radiant-core on weather_cape_town: range too wide
 - radiant-core on weather_mumbai: range too wide
-- radiant-core on weather_sao_paulo: range too wide
+- radiant-core on weather_sao_paulo: edge lost
 - radiant-core on wiki_6g: range too wide
 - radiant-core on wiki_crispr: edge lost
 - radiant-core on wiki_cultured_meat: range too wide
 - radiant-core on wiki_neuralink: range too wide
-- radiant-core on wiki_neuralink: edge lost
 - seldon on audusd: range too wide
 - seldon on dis: range too wide
 - seldon on gbpusd: range too wide
@@ -1036,7 +1071,6 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon on news_floods: edge lost
 - seldon on nflx: range too wide
 - seldon on pfe: range too wide
-- seldon on rain_london: edge lost
 - seldon on rain_mumbai: range too wide
 - seldon on rain_new_delhi: range too wide
 - seldon on rain_singapore: range too wide
@@ -1044,12 +1078,11 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon on usdcad: range too wide
 - seldon on usdjpy: range too wide
 - seldon on weather_cape_town: range too wide
-- seldon on weather_london: edge lost
 - seldon on weather_mumbai: range too wide
 - seldon on weather_paris: range too wide
+- seldon on weather_sao_paulo: edge lost
 - seldon on weather_world_sea: edge lost
 - seldon on wiki_6g: range too wide
-- seldon on wiki_6g: edge lost
 - seldon on wiki_crispr: edge lost
 - seldon on wiki_cultured_meat: range too wide
 - seldon on wiki_neuralink: range too wide
@@ -1105,20 +1138,17 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on nikkei: range too wide
 - timesfm-2.5 on pfe: range too wide
 - timesfm-2.5 on politics_sanctions: edge lost
-- timesfm-2.5 on rain_london: edge lost
 - timesfm-2.5 on rain_mumbai: range too wide
 - timesfm-2.5 on rain_new_delhi: range too wide
 - timesfm-2.5 on soybeans: range too wide
 - timesfm-2.5 on usdcad: range too wide
 - timesfm-2.5 on usdcad: edge lost
 - timesfm-2.5 on weather_cape_town: range too wide
-- timesfm-2.5 on weather_mumbai: range too wide
 - timesfm-2.5 on weather_paris: range too wide
+- timesfm-2.5 on weather_sao_paulo: edge lost
 - timesfm-2.5 on weather_world_sea: edge lost
 - timesfm-2.5 on wiki_6g: range too wide
-- timesfm-2.5 on wiki_6g: edge lost
 - timesfm-2.5 on wiki_cultured_meat: range too wide
-- timesfm-2.5 on wiki_neuralink: range too wide
 - timesfm-2.5 on wiki_semaglutide: range too wide
 - timesfm-2.5 on wmt: edge lost
 - auto-ets on aapl: range too wide
@@ -1127,15 +1157,18 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - auto-ets on ftse: range too narrow
 - auto-ets on gold: range too narrow
 - auto-ets on news_housing: range too narrow
-- auto-ets on news_protest: range too wide
 - auto-ets on nvda: range too narrow
 - auto-ets on politics_coup: range too wide
+- auto-ets on politics_referendum: range too wide
 - auto-ets on politics_tariffs: range too wide
 - auto-ets on quakes_m45: range too wide
 - auto-ets on rain_new_york: range too wide
+- auto-ets on rain_paris: range too wide
 - auto-ets on rain_sydney: range too wide
 - auto-ets on silver: range too narrow
 - auto-ets on vix: range too narrow
+- auto-ets on weather_paris: range too wide
+- auto-ets on weather_tokyo: range too wide
 - auto-ets on wiki_ai: range too wide
 - auto-ets on wiki_battery: range too wide
 - auto-ets on wiki_crispr: range too wide
@@ -1144,37 +1177,45 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - auto-ets on wiki_humanoid: range too wide
 - auto-ets on wiki_llm: range too wide
 - auto-ets on wiki_starship: range too wide
+- auto-ets on wiki_vr: range too narrow
 - chronos-bolt on aapl: range too wide
 - chronos-bolt on amzn: range too wide
 - chronos-bolt on bitcoin: range too narrow
-- chronos-bolt on gold: range too narrow
+- chronos-bolt on ftse: range too narrow
 - chronos-bolt on news_ai: range too narrow
 - chronos-bolt on news_climate: range too narrow
 - chronos-bolt on news_composite: range too narrow
 - chronos-bolt on news_election: range too narrow
 - chronos-bolt on news_inflation: range too narrow
+- chronos-bolt on news_jobs: range too narrow
 - chronos-bolt on news_pandemic: range too narrow
+- chronos-bolt on news_protest: range too narrow
 - chronos-bolt on nvda: range too narrow
 - chronos-bolt on politics_impeachment: range too narrow
 - chronos-bolt on politics_referendum: range too narrow
+- chronos-bolt on rain_sao_paulo: range too wide
 - chronos-bolt on silver: range too narrow
 - chronos-bolt on tech_composite: range too narrow
 - chronos-bolt on weather_new_delhi: range too wide
-- chronos-bolt on weather_new_york: range too wide
 - chronos-bolt on wiki_ar: range too wide
 - chronos-bolt on wiki_ev: range too narrow
 - chronos-bolt on wiki_gene_therapy: range too wide
+- chronos-bolt on wiki_mrna: range too narrow
 - chronos-bolt on wiki_quantum: range too narrow
+- chronos-bolt on wiki_self_driving: range too wide
+- chronos-bolt on wiki_smr: range too wide
 - chronos-bolt on wiki_vr: range too narrow
 - ensemble on aapl: range too wide
 - ensemble on amzn: range too wide
 - ensemble on bitcoin: range too narrow
+- ensemble on ftse: range too narrow
 - ensemble on gold: range too narrow
+- ensemble on news_jobs: range too narrow
 - ensemble on news_pandemic: range too narrow
-- ensemble on news_protest: range too wide
 - ensemble on nvda: range too narrow
 - ensemble on platinum: worse than no change
-- ensemble on politics_coup: range too wide
+- ensemble on rain_paris: range too wide
+- ensemble on rain_sao_paulo: range too wide
 - ensemble on rain_sydney: range too wide
 - ensemble on silver: range too narrow
 - ensemble on weather_new_york: range too wide
@@ -1184,6 +1225,7 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - ensemble on wiki_fusion: range too wide
 - ensemble on wiki_gene_therapy: range too wide
 - ensemble on wiki_humanoid: range too wide
+- ensemble on wiki_self_driving: range too wide
 - ensemble on wiki_starship: range too wide
 - ensemble on wiki_vr: range too narrow
 - radiant on bitcoin: range too narrow
@@ -1192,17 +1234,26 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant on natgas: range too wide
 - radiant on news_energy: worse than no change
 - radiant on news_inflation: range too narrow
+- radiant on news_jobs: range too narrow
 - radiant on news_pandemic: range too narrow
+- radiant on news_protest: range too narrow
 - radiant on politics_impeachment: range too narrow
 - radiant on politics_referendum: range too narrow
+- radiant on rain_cape_town: range too wide
 - radiant on rain_london: range too narrow
+- radiant on rain_paris: range too wide
+- radiant on rain_sao_paulo: range too wide
 - radiant on rain_sydney: range too wide
 - radiant on silver: range too narrow
-- radiant on weather_los_angeles: range too wide
 - radiant on weather_new_delhi: range too wide
-- radiant on weather_new_york: range too wide
+- radiant on weather_sao_paulo: worse than no change
 - radiant on wiki_ai: range too wide
+- radiant on wiki_ar: range too wide
 - radiant on wiki_ev: range too narrow
+- radiant on wiki_humanoid: range too wide
+- radiant on wiki_mrna: range too narrow
+- radiant on wiki_quantum: range too narrow
+- radiant on wiki_self_driving: range too wide
 - radiant on wiki_starship: range too wide
 - radiant on wiki_vr: range too narrow
 - radiant-core on aapl: range too wide
@@ -1214,14 +1265,19 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - radiant-core on news_composite: range too narrow
 - radiant-core on news_election: range too narrow
 - radiant-core on news_inflation: range too narrow
+- radiant-core on news_jobs: range too narrow
 - radiant-core on news_pandemic: range too narrow
 - radiant-core on nvda: range too narrow
+- radiant-core on politics_referendum: range too narrow
+- radiant-core on rain_paris: range too wide
 - radiant-core on silver: range too narrow
 - radiant-core on tech_composite: range too narrow
 - radiant-core on vix: range too narrow
+- radiant-core on weather_paris: range too wide
 - radiant-core on weather_sydney: range too narrow
 - radiant-core on wiki_ai: range too narrow
 - radiant-core on wiki_ev: range too narrow
+- radiant-core on wiki_llm: range too narrow
 - radiant-core on wiki_quantum: range too narrow
 - radiant-core on wiki_self_driving: range too narrow
 - radiant-core on wiki_vr: range too narrow
@@ -1230,18 +1286,25 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon on ftse: range too narrow
 - seldon on gold: range too narrow
 - seldon on hsi: worse than no change
+- seldon on news_election: range too narrow
 - seldon on news_inflation: range too narrow
+- seldon on news_jobs: range too narrow
 - seldon on news_pandemic: range too narrow
+- seldon on news_protest: range too narrow
 - seldon on nvda: range too narrow
 - seldon on politics_impeachment: range too narrow
 - seldon on politics_referendum: range too narrow
+- seldon on rain_sao_paulo: range too wide
 - seldon on silver: range too narrow
+- seldon on tech_composite: range too narrow
 - seldon on vix: range too narrow
 - seldon on weather_new_delhi: range too wide
-- seldon on weather_new_york: range too wide
 - seldon on wiki_ar: range too wide
 - seldon on wiki_humanoid: range too wide
+- seldon on wiki_mrna: range too narrow
 - seldon on wiki_quantum: range too narrow
+- seldon on wiki_self_driving: range too wide
+- seldon on wiki_smr: range too wide
 - seldon on wiki_vr: range too narrow
 - seldon-laws on aapl: range too wide
 - seldon-laws on amzn: range too wide
@@ -1249,19 +1312,29 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - seldon-laws on copper: range too narrow
 - seldon-laws on ftse: range too narrow
 - seldon-laws on gold: range too narrow
+- seldon-laws on hsi: worse than no change
 - seldon-laws on msft: worse than no change
+- seldon-laws on news_ai: range too narrow
 - seldon-laws on news_composite: range too narrow
 - seldon-laws on news_election: range too narrow
 - seldon-laws on news_inflation: range too narrow
+- seldon-laws on news_jobs: range too narrow
 - seldon-laws on news_pandemic: range too narrow
+- seldon-laws on news_protest: range too narrow
 - seldon-laws on nvda: range too narrow
 - seldon-laws on politics_impeachment: range too narrow
+- seldon-laws on politics_referendum: range too narrow
 - seldon-laws on politics_strikes: range too narrow
 - seldon-laws on silver: range too narrow
 - seldon-laws on vix: range too narrow
+- seldon-laws on weather_new_delhi: worse than no change
 - seldon-laws on wiki_ar: range too wide
 - seldon-laws on wiki_humanoid: range too wide
+- seldon-laws on wiki_quantum: range too narrow
+- seldon-laws on wiki_self_driving: range too wide
 - seldon-laws on wiki_vr: range too narrow
+- seldon-laws on xrp: range too narrow
+- seldon-laws on xrp: worse than no change
 - timesfm-2.5 on bitcoin: range too narrow
 - timesfm-2.5 on gold: range too narrow
 - timesfm-2.5 on hsi: worse than no change
@@ -1269,21 +1342,31 @@ Every sealed forecast that has come due, scored against what really happened. Un
 - timesfm-2.5 on news_composite: range too narrow
 - timesfm-2.5 on news_energy: worse than no change
 - timesfm-2.5 on news_inflation: range too narrow
+- timesfm-2.5 on news_jobs: range too narrow
 - timesfm-2.5 on news_pandemic: range too narrow
+- timesfm-2.5 on news_protest: range too narrow
+- timesfm-2.5 on politics_impeachment: range too narrow
 - timesfm-2.5 on politics_referendum: range too narrow
+- timesfm-2.5 on rain_cape_town: range too wide
 - timesfm-2.5 on rain_london: range too narrow
+- timesfm-2.5 on rain_paris: range too wide
+- timesfm-2.5 on rain_sao_paulo: range too wide
 - timesfm-2.5 on rain_sydney: range too wide
 - timesfm-2.5 on silver: range too narrow
 - timesfm-2.5 on tech_composite: range too narrow
 - timesfm-2.5 on tlt: range too narrow
 - timesfm-2.5 on weather_new_delhi: range too wide
-- timesfm-2.5 on weather_new_york: range too wide
+- timesfm-2.5 on weather_sao_paulo: worse than no change
 - timesfm-2.5 on wiki_ai: range too wide
+- timesfm-2.5 on wiki_ar: range too wide
 - timesfm-2.5 on wiki_crispr: range too narrow
 - timesfm-2.5 on wiki_ev: range too narrow
+- timesfm-2.5 on wiki_mrna: range too narrow
 - timesfm-2.5 on wiki_quantum: range too narrow
+- timesfm-2.5 on wiki_self_driving: range too wide
 - timesfm-2.5 on wiki_starship: range too wide
 - timesfm-2.5 on wiki_vr: range too narrow
+- timesfm-2.5 on xrp: range too narrow
 
 ## 10. Volatility forecasts
 

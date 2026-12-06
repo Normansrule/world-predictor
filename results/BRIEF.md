@@ -1,35 +1,35 @@
 # The brief
 
-## Came due, 2026-11-29 to 2026-12-05
+## Came due, 2026-11-30 to 2026-12-06
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 4685 | 167 | 77% | 69% | +8.7% |
-| Radiant | 4641 | 167 | 78% | 69% | +6.9% |
-| Chronos-Bolt | 4685 | 167 | 77% | 68% | +12.3% |
-| Seldon | 4641 | 167 | 75% | 68% | +2.8% |
-| Seldon laws | 4685 | 167 | 71% | 62% | +4.7% |
-| AutoETS | 4685 | 167 | 81% | 59% | +0.0% |
-| Ensemble | 4685 | 167 | 82% | 68% | +9.3% |
+| TimesFM | 5022 | 169 | 74% | 69% | +8.7% |
+| Radiant | 4988 | 169 | 75% | 69% | +6.9% |
+| Chronos-Bolt | 5022 | 169 | 75% | 69% | +14.5% |
+| Seldon | 4988 | 169 | 73% | 68% | +2.7% |
+| Seldon laws | 5022 | 169 | 70% | 62% | +4.2% |
+| AutoETS | 5022 | 169 | 81% | 58% | +0.0% |
+| Ensemble | 5022 | 169 | 81% | 68% | +9.1% |
 
-**Radiant's closest calls:** Wikipedia views: Fusion power (said -1.2%, was -1.2% by 2026-11-29); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -4.1%, was -4.1% by 2026-11-30); Daily high temperature in New York (deg C, Open-Meteo) (said -34.3%, was -34.3% by 2026-12-01); Interest in AI (Wikipedia) (said -7.2%, was -7.2% by 2026-12-01); Share of coverage about ceasefires and peace talks (said +20.5%, was +20.5% by 2026-11-30).
+**Radiant's closest calls:** Daily high temperature in New Delhi (deg C, Open-Meteo) (said -4.1%, was -4.1% by 2026-11-30); Daily high temperature in New York (deg C, Open-Meteo) (said -34.3%, was -34.3% by 2026-12-01); Interest in AI (Wikipedia) (said -7.2%, was -7.2% by 2026-12-01); Share of coverage about ceasefires and peace talks (said +20.5%, was +20.5% by 2026-11-30); Wikipedia views: Self-driving car (said +26.5%, was +26.5% by 2026-12-01).
 
-**Biggest surprises:** Wikipedia views: Quantum computing (range -11.0% to +24.9%, was +547.6%, 14.6 range widths outside); Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Average of the technology pageview series above, each scaled to its own mean (range +8.8% to +30.9%, was +104.3%, 3.3 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -238.8% to +953.8%, was +4700.0%, 3.1 range widths outside); Daily rain in London (mm, Open-Meteo) (range -182.6% to +630.1%, was +2850.0%, 2.7 range widths outside).
+**Biggest surprises:** Daily rain in Seoul (mm, Open-Meteo) (range -176.0% to +1201.2%, was +25000.0%, 17.3 range widths outside); Wikipedia views: Quantum computing (range -11.0% to +24.9%, was +547.6%, 14.6 range widths outside); Daily rain in Los Angeles (mm, Open-Meteo) (range -109.8% to -6.4%, was +1400.0%, 13.6 range widths outside); Share of world news coverage about hostages and prisoner swaps (range -0.8% to +203.7%, was +1921.9%, 8.4 range widths outside); Share of world news about layoffs and unemployment (GDELT) (range -23.8% to +18.8%, was +238.9%, 5.2 range widths outside).
 
-## Radiant changed its mind, 2026-12-01 to 2026-12-02
+## Radiant changed its mind, 2026-12-02 to 2026-12-06
 
-Chance of ending above today's level on the farthest date both batches cover. 10 of 170 series flipped side.
+Chance of ending above today's level on the farthest date both batches cover. 11 of 171 series flipped side.
 
 | Series | Target | Before | Now | Shift | Series moved |
 |---|---|---:|---:|---:|---:|
-| Cotton futures (New York, front month) | 2026-12-29 | 16% | 47% | +31 pts | +7.7% |
-| iShares 20+ Year Treasury Bond ETF | 2026-12-29 | 82% | 62% | -19 pts | -2.0% |
-| Share of world news coverage about corruption and bribery | 2026-12-28 | 88% | 69% | -19 pts | -57.8% |
-| US dollar in Indian rupees | 2026-12-30 | 27% | 44% | +17 pts | +0.8% |
-| US 10-year Treasury yield (%) | 2026-12-29 | 33% | 50% | +17 pts | +2.7% |
-| Live cattle futures (Chicago, front month) (flip) | 2026-12-29 | 38% | 54% | +16 pts | +2.3% |
-| McDonald's Corporation | 2026-12-29 | 63% | 50% | -13 pts | -2.4% |
-| The Coca-Cola Company (flip) | 2026-12-29 | 61% | 47% | -13 pts | -2.0% |
+| Bitcoin (USD) | 2026-12-30 | 95% | 51% | -44 pts | -22.0% |
+| XRP in USD | 2026-12-30 | 84% | 50% | -34 pts | -17.7% |
+| Solana in USD | 2026-12-30 | 78% | 49% | -29 pts | -14.3% |
+| McDonald's Corporation | 2026-12-30 | 25% | 52% | +27 pts | +4.7% |
+| Gold (USD/oz) (flip) | 2026-12-30 | 29% | 55% | +26 pts | +4.7% |
+| Ether in USD | 2026-12-30 | 74% | 49% | -26 pts | -12.8% |
+| FTSE 100 (London stocks) (flip) | 2026-12-30 | 33% | 57% | +24 pts | +1.8% |
+| Silver (USD/oz) (flip) | 2026-12-30 | 30% | 53% | +23 pts | +7.4% |
 
 ## Streaks (TimesFM, next-step calls, one per sealed batch)
 

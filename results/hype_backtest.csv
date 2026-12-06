@@ -155,6 +155,7 @@ wiki_ai,2026-05-08,plateau,0.5062,0.0458,flat,flat,flat,-0.1683,down
 wiki_ai,2026-06-07,trough,0.4899,-0.0221,flat,flat,flat,-0.1347,down
 wiki_ai,2026-07-07,sliding,0.4522,-0.1365,down,down,flat,0.2342,up
 wiki_ai,2026-08-06,sliding,0.4278,-0.1683,down,down,flat,0.4486,up
+wiki_ai,2026-09-05,sliding,0.4281,-0.1347,down,down,flat,0.5069,up
 wiki_quantum,2016-06-29,rising,0.9735,0.4842,up,up,down,-0.4345,down
 wiki_quantum,2016-07-29,sliding,0.6732,-0.2854,down,down,flat,-0.0051,flat
 wiki_quantum,2016-08-28,sliding,0.5914,-0.5229,down,down,up,0.1042,up
@@ -279,6 +280,7 @@ wiki_quantum,2026-05-08,recovering,0.4404,0.2016,up,up,flat,-0.2535,down
 wiki_quantum,2026-06-07,recovering,0.4642,0.3387,up,up,down,-0.4263,down
 wiki_quantum,2026-07-07,recovering,0.4458,0.2266,up,up,flat,-0.4375,down
 wiki_quantum,2026-08-06,sliding,0.3418,-0.2535,down,down,flat,-0.1695,down
+wiki_quantum,2026-09-05,sliding,0.3031,-0.4263,down,down,up,0.0707,flat
 wiki_crispr,2016-06-29,peak,0.869,-0.1127,down,down,flat,0.0753,flat
 wiki_crispr,2016-07-29,peak,0.8054,-0.1585,down,down,flat,0.2711,up
 wiki_crispr,2016-08-28,peak,0.9058,0.0258,down,flat,flat,0.177,up
@@ -403,6 +405,7 @@ wiki_crispr,2026-05-08,trough,0.1431,-0.0751,flat,flat,flat,-0.1886,down
 wiki_crispr,2026-06-07,trough,0.1389,-0.0456,flat,flat,flat,-0.2477,down
 wiki_crispr,2026-07-07,trough,0.1328,-0.0829,flat,flat,flat,-0.0898,flat
 wiki_crispr,2026-08-06,sliding,0.1185,-0.1886,down,down,flat,0.0787,flat
+wiki_crispr,2026-09-05,sliding,0.1084,-0.2477,down,down,flat,0.1347,up
 wiki_ev,2016-06-29,peak,0.9819,0.0352,down,flat,flat,-0.0488,flat
 wiki_ev,2016-07-29,peak,0.9284,-0.0645,down,flat,flat,0.095,flat
 wiki_ev,2016-08-28,peak,0.9025,-0.0983,down,flat,flat,0.204,up
@@ -527,6 +530,7 @@ wiki_ev,2026-05-08,trough,0.3422,-0.0572,flat,flat,flat,-0.13,down
 wiki_ev,2026-06-07,trough,0.3488,0.041,flat,flat,flat,-0.2291,down
 wiki_ev,2026-07-07,trough,0.3234,-0.0719,flat,flat,flat,-0.1754,down
 wiki_ev,2026-08-06,sliding,0.3005,-0.13,down,down,flat,-0.0916,flat
+wiki_ev,2026-09-05,sliding,0.2774,-0.2291,down,down,flat,-0.0342,flat
 wiki_battery,2016-06-29,rising,0.9575,0.3269,up,up,down,-0.2779,down
 wiki_battery,2016-07-29,peak,0.812,-0.0207,down,flat,flat,-0.0018,flat
 wiki_battery,2016-08-28,sliding,0.6998,-0.3382,down,down,flat,0.1053,up
@@ -651,6 +655,7 @@ wiki_battery,2026-05-08,sliding,0.4354,-0.3566,down,down,flat,-0.4525,down
 wiki_battery,2026-06-07,sliding,0.3695,-0.576,down,down,up,-0.393,down
 wiki_battery,2026-07-07,sliding,0.3173,-0.6756,down,down,up,-0.3267,down
 wiki_battery,2026-08-06,sliding,0.2769,-0.4525,down,down,up,-0.2612,down
+wiki_battery,2026-09-05,sliding,0.2494,-0.393,down,down,up,-0.2513,down
 wiki_fusion,2016-06-29,sliding,0.676,-0.2179,down,down,flat,-0.1066,down
 wiki_fusion,2016-07-29,sliding,0.6267,-0.2575,down,down,flat,0.0875,flat
 wiki_fusion,2016-08-28,sliding,0.5928,-0.1711,down,down,flat,0.2007,up
@@ -775,6 +780,7 @@ wiki_fusion,2026-05-08,sliding,0.3175,-0.1445,down,down,flat,-0.2298,down
 wiki_fusion,2026-06-07,sliding,0.3082,-0.1514,down,down,flat,-0.2644,down
 wiki_fusion,2026-07-07,sliding,0.2854,-0.1013,down,down,flat,-0.1717,down
 wiki_fusion,2026-08-06,sliding,0.2524,-0.2298,down,down,flat,-0.0712,flat
+wiki_fusion,2026-09-05,sliding,0.2366,-0.2644,down,down,flat,-0.0354,flat
 wiki_humanoid,2016-06-29,peak,0.8692,-0.1261,down,down,flat,-0.0311,flat
 wiki_humanoid,2016-07-29,peak,0.8152,-0.195,down,down,flat,0.1267,up
 wiki_humanoid,2016-08-28,sliding,0.7999,-0.1378,down,down,flat,0.2122,up
@@ -899,6 +905,7 @@ wiki_humanoid,2026-05-08,sliding,0.5492,-0.1017,down,down,flat,-0.154,down
 wiki_humanoid,2026-06-07,plateau,0.5402,-0.0748,flat,flat,flat,-0.1411,down
 wiki_humanoid,2026-07-07,plateau,0.5325,-0.0581,flat,flat,flat,-0.099,flat
 wiki_humanoid,2026-08-06,sliding,0.4708,-0.154,down,down,flat,0.0086,flat
+wiki_humanoid,2026-09-05,sliding,0.4691,-0.1411,down,down,flat,-0.0881,flat
 wiki_gene_therapy,2016-06-29,peak,0.9184,-0.0146,down,flat,flat,-0.3335,down
 wiki_gene_therapy,2016-07-29,sliding,0.7792,-0.2357,down,down,flat,-0.041,flat
 wiki_gene_therapy,2016-08-28,sliding,0.6678,-0.3947,down,down,up,0.2512,up
@@ -1023,6 +1030,7 @@ wiki_gene_therapy,2026-05-08,sliding,0.155,-0.1843,down,down,flat,-0.2303,down
 wiki_gene_therapy,2026-06-07,trough,0.1492,-0.094,flat,flat,flat,-0.2388,down
 wiki_gene_therapy,2026-07-07,sliding,0.1398,-0.1048,down,down,flat,-0.1917,down
 wiki_gene_therapy,2026-08-06,sliding,0.1231,-0.2303,down,down,flat,-0.1028,down
+wiki_gene_therapy,2026-09-05,sliding,0.1175,-0.2388,down,down,flat,-0.1324,down
 wiki_self_driving,2016-06-29,sliding,0.4177,-0.3105,down,down,flat,0.1795,up
 wiki_self_driving,2016-07-29,sliding,0.4509,-0.1146,down,down,flat,0.1021,up
 wiki_self_driving,2016-08-28,trough,0.4419,-0.0677,flat,flat,flat,0.1435,up
@@ -1147,6 +1155,7 @@ wiki_self_driving,2026-05-08,sliding,0.2614,-0.2077,down,down,flat,-0.2124,down
 wiki_self_driving,2026-06-07,sliding,0.2507,-0.1602,down,down,flat,-0.2436,down
 wiki_self_driving,2026-07-07,sliding,0.2403,-0.1306,down,down,flat,-0.1988,down
 wiki_self_driving,2026-08-06,sliding,0.2114,-0.2124,down,down,flat,-0.0446,flat
+wiki_self_driving,2026-09-05,sliding,0.1965,-0.2436,down,down,flat,0.0444,flat
 wiki_starship,2019-11-27,rising,1.0,3.8564,up,up,down,-0.1225,down
 wiki_starship,2019-12-27,rising,0.9381,1.3634,up,up,down,-0.0969,flat
 wiki_starship,2020-01-26,recovering,0.794,0.164,up,up,flat,0.0395,flat
