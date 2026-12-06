@@ -95,7 +95,30 @@
       <p>What is most likely to make a real move by ${esc(day ? new Date(day + "T12:00:00Z").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "next week")}, and what is most likely to stay put.</p></div></header>
       <div class="mv-grid"><div><h3>Most likely to move</h3><ol class="mv-list">${top.map((c) => row(c, false)).join("")}</ol></div>
         <div><h3>Most likely to stay put</h3><ol class="mv-list">${calm.map((c) => row(c, true)).join("")}</ol></div></div>
+      ${moversRecord(R && R.movers)}
       <p class="note">A real move means more than half of that series' typical week, so each one is measured against its own normal.${R && R.n ? ` Across every settled call so far, the likeliest of the three happened ${pct(R.share)} of the time, where a blind pick gets about 33%.` : ""}</p></section>`;
+  }
+
+  // How the two lists did in past weeks, picked by the same rule from the calls made then.
+  function moversRecord(M) {
+    if (!M || !M.weeks) return "";
+    const [m, mn] = M.move, [st, sn] = M.stay;
+    const ahead = (a, b) => (a > b + 0.02 ? "better than" : a < b - 0.02 ? "worse than" : "about the same as");
+    return `<p class="mv-rec"><b>How these lists have done</b> over ${M.weeks} settled week${M.weeks === 1 ? "" : "s"}: of the series named most likely to move, <b>${m} of ${mn}</b> made a real move (${pct(m / mn)}), ${ahead(m / mn, M.base_move)} the ${pct(M.base_move)} of all series that did; of those named most likely to stay put, <b>${st} of ${sn}</b> stayed about the same (${pct(st / sn)}), ${ahead(st / sn, M.base_stay)} the ${pct(M.base_stay)} of all series.</p>`;
+  }
+
+  // One series' newest settled three-way calls: what it said (three slices) and what happened (marked).
+  function history(D, id, kind) {
+    const R = D && D.tally && D.tally.three, rows = R && R.recent && R.recent[id];
+    if (!rows || !rows.length) return "";
+    const w = words(kind), when = (d) => new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" });
+    const li = rows.map(([d, h, sm, l, was]) => {
+      const t = { higher: h, same: sm, lower: l }, top = KEYS.reduce((a, k) => (t[k] > t[a] ? k : a), "higher"), ok = top === was, i = KEYS.indexOf(was);
+      return `<li class="${ok ? "ok" : "no"}"><span class="th-hd">${esc(when(d))}</span><span class="th-hbar" aria-hidden="true">${KEYS.map((k) => `<i class="th-${k}${k === was ? " was" : ""}" style="flex-grow:${Math.max(t[k], 1)}"></i>`).join("")}</span>
+        <span class="th-hw">${ok ? "✓" : "✗"} ${esc(w[i])} <small>(it gave ${t[was]}%)</small></span></li>`;
+    }).join("");
+    return `<details class="th-hist"><summary>Its last ${rows.length} three-way calls, and what happened</summary><ol>${li}</ol>
+      <p class="dim">Each bar is what it said (higher, about the same, lower); the outlined slice is what happened. A ✓ means the likeliest one happened.</p></details>`;
   }
 
   // One series' own three-way record, as a sentence for its page.
@@ -106,5 +129,5 @@
     return `<p class="th-mine">Its three-way calls here: the likeliest happened <b>${r[1]} of ${r[0]}</b> times (${pct(s)}).${r[0] < 5 ? " Too few to judge yet." : s > 0.4 ? " Better than a blind pick (about 33%)." : " No better than a blind pick so far, so read these chances lightly."}</p>`;
   }
 
-  window.WPThree = { bar, record, within, words, movers, mine };
+  window.WPThree = { bar, record, within, words, movers, mine, history };
 })();

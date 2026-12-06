@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 
 from . import catalog, radiant, seldon
-from .models import Forecast, Forecaster
+from .models import Forecast, Forecaster, anchor_market
 
 log = logging.getLogger(__name__)
 
@@ -55,6 +55,14 @@ def eligible(spec: catalog.SeriesSpec) -> bool:
 
 def _sig(x) -> float | None:
     return None if x is None or not np.isfinite(x) else float(f"{float(x):.6g}")
+
+
+BAND_YEARS = 3  # the spread is kept for the newest three years: the file stays small, the default views have it
+
+
+def _band(x) -> float | None:
+    """A spread edge needs fewer digits than the middle: four significant figures keep the file small."""
+    return None if x is None or not np.isfinite(x) else float(f"{float(x):.4g}")
 
 
 # ---------- the kept TimesFM windows ----------
@@ -207,7 +215,7 @@ def windows(series: dict[str, pd.Series], cache: pd.DataFrame, max_context: int 
         c = s.to_numpy(float)[max(0, p + 1 - max_context): p + 1]
         q = [g[x].to_numpy(float) for x in ("q10", "q50", "q90")]
         jobs.append((c, h))
-        out.append({"spec": replace(specs[sid], horizon=h), "sid": sid, "origin": o, "end": s.index[p + h],
+        out.append({"spec": replace(specs[sid], horizon=h), "sid": sid, "context": c, "origin": o, "end": s.index[p + h],
                     "dates": s.index[p + 1: p + 1 + h], "actual": actual, "f": {"model": Forecast(q[1], _deciles(*q))},
                     "area": radiant.area(specs[sid])})
     for w, f in zip(out, _map(jobs, n_workers)):
@@ -255,22 +263,25 @@ def replay(wins: list[dict]) -> pd.DataFrame:
             logits = np.log(radiant.prior(False)) - radiant.ETA * rad[k]
             wt = np.exp(logits - logits.max())
             wt = radiant.present(wt / wt.sum(), x)
-            mixed = radiant.widen(radiant.mix(x, wt), scales[k])
+            mixed = anchor_market(radiant.NAME, radiant.widen(radiant.mix(x, wt), scales[k]), w["context"], area)
             logits = -seldon.OWN_ETA * own[k]
             ow = np.exp(logits - logits.max())
             sel, _ = seldon.own_mix({e: w["f"][e] for e in seldon.OWN if e in w["f"]}, ow / ow.sum())
+            sel = anchor_market(seldon.NAME, sel, w["context"], area)
             for name, fc in ((radiant.NAME, mixed), (seldon.NAME, sel)):
-                q50 = fc.q(0.5)
+                q10, q50, q90 = fc.q(0.1), fc.q(0.5), fc.q(0.9)
                 rows += [{"series_id": w["sid"], "model": name, "origin": f"{w['origin'].date()}", "date": f"{d.date()}",
-                          "step": j + 1, "q50": float(q50[j]), "actual": float(w["actual"][j])} for j, d in enumerate(w["dates"])]
-    return pd.DataFrame(rows, columns=["series_id", "model", "origin", "date", "step", "q50", "actual"])
+                          "step": j + 1, "q10": float(q10[j]), "q50": float(q50[j]), "q90": float(q90[j]),
+                          "actual": float(w["actual"][j])} for j, d in enumerate(w["dates"])]
+    return pd.DataFrame(rows, columns=["series_id", "model", "origin", "date", "step", "q10", "q50", "q90", "actual"])
 
 
 def paths(series: dict[str, pd.Series], cache: pd.DataFrame) -> pd.DataFrame:
     """TimesFM's kept windows and Radiant's and Seldon's replays, as one table of middle paths."""
-    tfm = cache.assign(model=MODEL)[["series_id", "model", "origin", "date", "step", "q50", "actual"]]
+    keep = ["series_id", "model", "origin", "date", "step", "q10", "q50", "q90", "actual"]
+    tfm = cache.assign(model=MODEL).reindex(columns=keep)
     out = pd.concat([tfm, replay(windows(series, cache))], ignore_index=True)
-    return dedupe(out.astype({"q50": float, "actual": float, "step": int}))
+    return dedupe(out.astype({"q10": float, "q50": float, "q90": float, "actual": float, "step": int}))
 
 
 def dedupe(p: pd.DataFrame) -> pd.DataFrame:
@@ -291,8 +302,8 @@ def sealed(scored: pd.DataFrame | None, show=SHOW) -> pd.DataFrame:
         c = tally.standing(scored, m) if scored is not None else pd.DataFrame()
         if "q50" in c and len(c):
             out.append(pd.DataFrame({"series_id": c["series_id"], "model": m, "date": c["target_date"].dt.strftime("%Y-%m-%d"),
-                                     "q50": c["q50"], "actual": c["actual"], "right": c["right"]}))
-    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["series_id", "model", "date", "q50", "actual", "right"])
+                                     "q10": c["q10"], "q50": c["q50"], "q90": c["q90"], "actual": c["actual"], "right": c["right"]}))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["series_id", "model", "date", "q10", "q50", "q90", "actual", "right"])
 
 
 def _score(g: pd.DataFrame) -> dict | None:
@@ -350,10 +361,17 @@ def series_payload(sid: str, replayed: pd.DataFrame, live: pd.DataFrame, models=
     act = both.groupby("date")["actual"].last().reindex(dates)
     out = {"id": sid, "dates": dates, "actual": [_sig(v) for v in act], "live_from": live_from, "m": {},
            "origins": sorted(r["origin"].unique().tolist()) if "origin" in r and len(r) else []}
+    cut = f"{pd.Timestamp(dates[-1]) - pd.DateOffset(years=BAND_YEARS):%Y-%m-%d}" if dates else ""
+    out["band_from"] = int(np.searchsorted(np.array(dates), cut)) if dates else 0  # lo / hi start at this day
     for m in models:
         v = both[both["model"] == m].groupby("date")["q50"].last().reindex(dates)
         if v.notna().any():
             out["m"][m] = [_sig(x) for x in v]
+            for col, key in (("q10", "lo"), ("q90", "hi")):  # each forecaster's 80% spread, for the last BAND_YEARS
+                if col in both:
+                    b = both[both["model"] == m].groupby("date")[col].last().reindex(dates).iloc[out["band_from"]:]
+                    if b.notna().any():
+                        out.setdefault(key, {})[m] = [_band(x) for x in b]
     out["past"] = summary(r, models)
     out["now"] = summary(s, models)
     if len(s) and "right" in s:

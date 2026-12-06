@@ -1,0 +1,151 @@
+// Stocks desk: one screen for stocks and stock indexes only. For each one it shows the call every method
+// makes for tomorrow, next week, next month and next year (up or down), with that method's measured chance
+// of being right on that stock at that distance, and a scoreboard of every method across all stocks.
+// Reads data/stocks.json (written by `psychohistory stocks`), loaded when the tab first opens.
+// Every number is from walk-forward tests: each call used only prices known on its own day.
+(function () {
+  "use strict";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (x, d = 0) => (x == null || !isFinite(x) ? "–" : `${(x * 100).toFixed(d)}%`);
+  const MODELS = new Set(["timesfm-2.5", "seldon", "radiant"]);
+  const COLOR = { "timesfm-2.5": "var(--tfm)", seldon: "var(--seldon)", radiant: "var(--radiant)", up: "var(--ink-2)", crowd: "var(--you)", combined: "var(--markets)" };
+  const BLURB = {
+    up: "Always says up. Stocks have risen more often than not, so this is the bar to beat.",
+    drift: "A random walk with drift: up if the stock rose on average over the past year.",
+    momentum: "Up if the last 12 months (skipping the latest month) went up. Winners keep winning, sometimes.",
+    reversion: "Bets that the last month's move undoes itself. Losers bounce, sometimes.",
+    crossover: "Up when the 50-day average is above the 200-day average.",
+    arima: "A small ARIMA(1,0,1)-style fit on daily returns from the last two years.",
+    garch: "GARCH volatility timing: up when today's estimated risk is below normal.",
+    crowd: "Behavioral finance: fear and greed (VIX), herding (how many stocks move together) and overreaction.",
+    combined: "Learns how much to trust each rule, refitted each year on calls already settled.",
+    "timesfm-2.5": "Google's TimesFM, scored on its replayed race windows.",
+    seldon: "Our own forecaster, now anchored to each stock's long-run drift.",
+    radiant: "Our second forecaster, also anchored to the long-run drift.",
+  };
+  const state = { id: null, frame: "month" };
+  let cache = null;
+
+  function load() {
+    if (!cache) cache = fetch("data/stocks.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    return cache;
+  }
+
+  function spark(vals) {
+    if (!vals || vals.length < 2) return "";
+    const lo = Math.min(...vals), hi = Math.max(...vals), w = 160, h = 40;
+    const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * w).toFixed(1)},${(h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6)).toFixed(1)}`).join(" ");
+    const up = vals[vals.length - 1] >= vals[0];
+    return `<svg class="st-spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" style="stroke:var(--${up ? "up" : "down"})"/></svg>`;
+  }
+
+  // The scoreboard: every method's hit rate over all stocks at one distance, with "always up" as the bar.
+  function board(p) {
+    const b = p.board[state.frame] || {};
+    const upBar = b.up ? b.up[0] / b.up[1] : null, raceBar = b.up_race ? b.up_race[0] / b.up_race[1] : null;
+    const rows = p.order.filter((m) => b[m] && b[m][1]).map((m) => ({ m, hit: b[m][0] / b[m][1], n: b[m][1] }));
+    rows.sort((a, b2) => b2.hit - a.hit);
+    const lo = 0.4, hi = Math.max(0.62, ...rows.map((r) => r.hit)) + 0.02;
+    const x = (v) => (((v - lo) / (hi - lo)) * 100).toFixed(1);
+    const line = (v, cls, label) => (v == null ? "" : `<i class="st-mark ${cls}" style="left:${x(v)}%" title="${esc(label)}"></i>`);
+    return `<div class="st-board" role="table" aria-label="Every method across all stocks">
+      ${rows.map((r) => {
+        const bar = MODELS.has(r.m) ? raceBar : upBar;
+        const beat = bar == null ? "" : r.hit > bar + 0.002 ? "beat" : r.hit < bar - 0.002 ? "miss" : "tie";
+        return `<div class="st-row ${beat}" role="row"><span role="cell" class="st-nm">${esc(p.names[r.m] || r.m)}${MODELS.has(r.m) ? " <small>AI</small>" : ""}</span>
+          <span role="cell" class="st-track"><b style="width:${x(r.hit)}%;background:${COLOR[r.m] || "var(--ink-3)"}"></b>${line(bar, MODELS.has(r.m) ? "race" : "up", "Always up")}</span>
+          <span role="cell" class="st-v">${pct(r.hit, 1)}<small>${r.n.toLocaleString()} calls</small></span></div>`;
+      }).join("")}
+    </div>
+    <p class="st-k"><i class="st-mark up"></i> Always up, all days · <i class="st-mark race"></i> Always up on the days the AI models were tested (they were tested on fewer days, so they get their own fair bar).</p>`;
+  }
+
+  function verdict(p) {
+    const b = p.board[state.frame] || {};
+    if (!b.up) return "";
+    const up = b.up[0] / b.up[1];
+    const better = p.order.filter((m) => !MODELS.has(m) && m !== "up" && b[m] && b[m][0] / b[m][1] > up + 0.002);
+    const fr = (p.frames.find((f) => f[0] === state.frame) || [])[1] || state.frame;
+    return better.length
+      ? `<p class="st-verdict">${esc(fr)}: ${better.map((m) => `<b>${esc(p.names[m])}</b>`).join(", ")} beat always up across all stocks since ${esc(p.since.slice(0, 4))}.</p>`
+      : `<p class="st-verdict">${esc(fr)}: <b>nothing beat "always up"</b> across all stocks since ${esc(p.since.slice(0, 4))}. That is the honest result: stocks drift upward, and no rule here reliably calls the wiggles around that drift.</p>`;
+  }
+
+  function grid(p, s) {
+    const cols = p.frames;
+    const rows = p.order.filter((m) => cols.some(([f]) => s.cells[f] && s.cells[f][m]));
+    const best = {};
+    for (const [f] of cols) {
+      const c = s.cells[f] || {};
+      best[f] = Math.max(...Object.values(c).map((v) => v[1] ?? 0));
+    }
+    const cell = (f, m) => {
+      const v = (s.cells[f] || {})[m];
+      if (!v) return `<td class="st-na" title="Not tested at this distance">·</td>`;
+      const [call, chance, n, hit] = v;
+      const arrow = call > 0 ? "▲" : call < 0 ? "▼" : "–";
+      const top = chance >= best[f] - 1e-9 ? " top" : "";
+      return `<td class="st-c ${call > 0 ? "u" : "d"}${top}" title="${esc(p.names[m])}: ${call > 0 ? "up" : "down"}. Right ${hit} of ${n} past calls on this stock at this distance; shrunk toward its all-stocks record.">
+        <span class="st-a">${arrow}</span> ${pct(chance)}<small>${n.toLocaleString()}</small></td>`;
+    };
+    return `<table class="st-grid"><thead><tr><th>Method</th>${cols.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((m) => `<tr><th><span class="st-dot" style="background:${COLOR[m] || "var(--ink-3)"}"></span>${esc(p.names[m] || m)}<small>${esc(BLURB[m] || "")}</small></th>${cols.map(([f]) => cell(f, m)).join("")}</tr>`).join("")}
+    </tbody></table>`;
+  }
+
+  // The plain answer for one stock: what most methods say, weighted by how often each has been right.
+  function consensus(p, s, f) {
+    const c = s.cells[f] || {};
+    let up = 0, down = 0;
+    for (const [, v] of Object.entries(c)) {
+      const w = Math.max(0, (v[1] ?? 0.5) - 0.5);
+      if (v[0] > 0) up += w; else if (v[0] < 0) down += w;
+    }
+    if (up + down === 0) return { dir: 0, share: 0.5 };
+    return { dir: up >= down ? 1 : -1, share: Math.max(up, down) / (up + down) };
+  }
+
+  function detail(p) {
+    const s = p.markets.find((m) => m.id === state.id) || p.markets[0];
+    if (!s) return "";
+    state.id = s.id;
+    const heads = p.frames.map(([f, t]) => {
+      const c = consensus(p, s, f);
+      return `<div class="st-h ${c.dir > 0 ? "u" : c.dir < 0 ? "d" : ""}"><span>${esc(t)}</span><b>${c.dir > 0 ? "▲ Up" : c.dir < 0 ? "▼ Down" : "–"}</b><small>${pct(c.share)} of the trusted vote</small></div>`;
+    }).join("");
+    return `<div class="st-detail"><header><div><h3>${esc(s.title)}</h3><p>${Number(s.last).toLocaleString(undefined, { maximumFractionDigits: 2 })} on ${esc(s.date)}</p></div>${spark(s.spark)}</header>
+      <div class="st-heads">${heads}</div>
+      <div class="st-scroll">${grid(p, s)}</div>
+      <p class="st-n">Each cell is the method's call (▲ up, ▼ down) and its chance of being right: how often that method was right on this stock at that distance since ${esc(p.since.slice(0, 4))}, pulled toward its all-stocks record when it has few calls. The small number is how many past calls that rests on. Bold cells are the best record in each column. The AI models were replayed on fewer days and have no one-year test yet.</p></div>`;
+  }
+
+  function render(root) {
+    root.innerHTML = `<header class="ph"><h2 id="stocks-h">Stocks desk</h2><span class="pm">Up or down, tomorrow to a year out, with every method's measured record</span></header><div class="st-body"><p class="st-load">Loading the stocks desk…</p></div>`;
+    load().then((p) => {
+      const body = root.querySelector(".st-body");
+      if (!p || !p.markets || !p.markets.length) {
+        body.innerHTML = `<div class="empty"><b>No stocks file yet.</b>It is written by <code>psychohistory stocks</code> on the next workflow run.</div>`;
+        return;
+      }
+      const upOf = (f) => { const u = (p.board[f] || {}).up; return u ? u[0] / u[1] : null; };
+      const draw = () => {
+        body.innerHTML = `
+          <section class="st-sec"><div class="st-tabs" role="tablist">${p.frames.map(([f, t]) => `<button role="tab" data-f="${f}" aria-selected="${f === state.frame}">${esc(t)}</button>`).join("")}</div>
+            ${verdict(p)}${board(p)}</section>
+          <section class="st-sec"><label class="st-pick">Stock <select>${p.markets.map((m) => `<option value="${esc(m.id)}"${m.id === state.id ? " selected" : ""}>${esc(m.title)}</option>`).join("")}</select></label>
+            ${detail(p)}</section>
+          <section class="st-sec st-notes"><h3>How to read this</h3>
+            <p><b>Always up is the bar.</b> Stocks rose on ${pct(upOf("day"))} of days and ${pct(upOf("year"))} of years since ${esc(p.since.slice(0, 4))}. A method only knows something if it beats that.</p>
+            <p><b>The well-known quant rules</b> (momentum, mean reversion, moving-average crossover, ARIMA, GARCH, random walk) are textbook versions, each run day by day with no peeking at later prices.</p>
+            <p><b>Crowd psychology is behavioral finance, nothing more.</b> It reads fear and greed from the VIX, herding from how many stocks move together, and overreaction from sharp recent moves. There is no "quantum psychology" in it; that is not an established science, so the app makes no such claim.</p>
+            <p><b>Seldon and Radiant changed this round.</b> Their market calls are now anchored to each stock's long-run drift. Before, they were right less often than always up; now they are close to it. They still do not beat it.</p>
+            <p>None of this is investment advice.</p></section>`;
+        body.querySelectorAll(".st-tabs button").forEach((b) => b.addEventListener("click", () => { state.frame = b.dataset.f; draw(); }));
+        body.querySelector(".st-pick select").addEventListener("change", (e) => { state.id = e.target.value; draw(); });
+      };
+      draw();
+    });
+  }
+
+  window.WPStocks = { render, load, consensus };
+})();

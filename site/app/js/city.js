@@ -13,14 +13,14 @@
   // no forecast yet. Anything else starts on the first city.
   const ZONES = {
     "Europe/London": "london", "Europe/Dublin": "london", "Europe/Lisbon": "london",
-    "Europe/Paris": "paris", "Europe/Brussels": "paris", "Europe/Madrid": "paris", "Europe/Amsterdam": "paris", "Europe/Zurich": "paris", "Europe/Rome": "paris",
+    "Europe/Paris": "paris", "Europe/Brussels": "paris", "Europe/Madrid": "madrid|paris", "Europe/Amsterdam": "paris", "Europe/Zurich": "paris", "Europe/Rome": "paris",
     "Europe/Berlin": "berlin|paris", "Europe/Vienna": "berlin|paris", "Europe/Prague": "berlin|paris", "Europe/Warsaw": "berlin|paris", "Europe/Copenhagen": "berlin|paris", "Europe/Stockholm": "berlin|paris", "Europe/Oslo": "berlin|paris",
     "America/New_York": "new_york", "America/Detroit": "new_york", "America/Chicago": "new_york", "America/Toronto": "toronto|new_york", "America/Montreal": "toronto|new_york",
     "America/Los_Angeles": "los_angeles", "America/Vancouver": "los_angeles", "America/Phoenix": "los_angeles", "America/Denver": "los_angeles",
     "America/Mexico_City": "mexico_city", "America/Sao_Paulo": "sao_paulo", "America/Argentina/Buenos_Aires": "sao_paulo",
     "Asia/Tokyo": "tokyo", "Asia/Seoul": "seoul|tokyo", "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "singapore", "Asia/Jakarta": "singapore", "Asia/Bangkok": "singapore", "Asia/Dubai": "dubai|new_delhi", "Asia/Muscat": "dubai|new_delhi", "Asia/Riyadh": "dubai|new_delhi", "Asia/Qatar": "dubai|new_delhi",
     "Asia/Kolkata": "new_delhi", "Asia/Calcutta": "new_delhi", "Australia/Sydney": "sydney", "Australia/Melbourne": "sydney", "Australia/Brisbane": "sydney",
-    "Africa/Johannesburg": "cape_town", "Africa/Lagos": "lagos|cape_town", "Africa/Accra": "lagos|cape_town",
+    "Africa/Cairo": "cairo", "Africa/Johannesburg": "cape_town", "Africa/Lagos": "lagos|cape_town", "Africa/Accra": "lagos|cape_town",
   };
 
   // Every city with a temperature or rain call this week, from the plain calls the Track record keeps.

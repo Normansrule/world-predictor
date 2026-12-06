@@ -153,7 +153,7 @@
       }
     });
     // A soft gradient under the first solid line, fading to nothing at the floor (after bklit's area charts).
-    const lead = spec.area === false ? null : (spec.lines || []).find((s) => !s.dash && s.points.filter((p) => p[1] != null).length > 2);
+    const lead = spec.area === false ? null : (spec.lines || []).find((s) => !s.dash && !s.quiet && s.points.filter((p) => p[1] != null).length > 2);
     if (lead) {
       const pts = lead.points.filter((p) => p[1] !== null && p[1] !== undefined);
       const gid = "wp-area-" + (++uid);
@@ -200,7 +200,7 @@
     });
 
     // Hover readout along the first line (or the dots when there are no lines).
-    const hoverSrc = (spec.lines || []).concat(spec.dots || []).filter((s) => s.points.length);
+    const hoverSrc = (spec.lines || []).filter((s) => !s.silent).concat(spec.dots || []).filter((s) => s.points.length);
     const all = [];
     hoverSrc.forEach((s) => s.points.forEach((p) => { if (p[1] !== null && p[1] !== undefined) all.push({ x: X(p[0]), y: p[1], s }); }));
     const nearest = (ev) => {

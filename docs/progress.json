@@ -359,6 +359,46 @@
           "title": "180 series: UnitedHealth, Broadcom, cotton, the Korean won, drought and hostage news, solid-state batteries, lab-grown diamonds, Dubai weather and rain",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Movers and sleepers scored week by week, and each series' last three-way calls on its page",
+          "done": true,
+          "evidence": "src/psychohistory/three.py"
+        },
+        {
+          "title": "Race and volatility steps faster with identical output",
+          "done": true,
+          "evidence": "src/psychohistory/models.py"
+        },
+        {
+          "title": "190 series: PepsiCo, TSMC, orange juice, the South African rand, famine and border-dispute news, digital twins, geothermal energy, Madrid weather and rain",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Seldon and Radiant market calls anchored to the long-run drift, scored on years they never saw",
+          "done": true,
+          "evidence": "src/psychohistory/models.py"
+        },
+        {
+          "title": "The Stocks desk: tomorrow to a year, every method's call with its record, quant rules and a crowd-psychology model beside the AI",
+          "done": true,
+          "evidence": "src/psychohistory/quant.py"
+        },
+        {
+          "title": "Charts with each forecaster's 80% spread, and past calls beside the newest forecast",
+          "done": true,
+          "evidence": "site/app/js/race.js"
+        },
+        {
+          "title": "Call It as an arcade on the past only: Pip, stages, against-the-crowd bonus, history cards, honest ranks, ZzFX sound",
+          "done": true,
+          "evidence": "site/app/js/arcade.js"
+        },
+        {
+          "title": "200 series: Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the Turkish lira, oats, disease-outbreak news, lidar, Cairo weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },

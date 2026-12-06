@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import ask, backtest, bets, brief, catalog, fastlane, follow, health, hype, offline, dashboard, race, data, desk, events, ledger, monitor, radiant, report, seldon, simulate, spikes, story, tally, volatility, web, wire, yearbook
-from .models import BASELINES, LAWS, classical_available, load_model
+from .models import BASELINES, LAWS, classical_available, load_model, anchor_market
 
 log = logging.getLogger("psychohistory")
 
@@ -170,7 +170,7 @@ def radiant_builder(args, data: dict[str, pd.Series]):
             except Exception as exc:  # the rival is optional: Radiant mixes without it
                 log.warning("Radiant's rival %s failed on %s: %s", radiant.RIVAL, spec.id, exc)
         mixed = radiant.mix(experts, radiant.weights(windows, radiant.area(spec), rival="rival" in experts))
-        return radiant.widen(mixed, scales.get(radiant.area(spec), 1.0))
+        return anchor_market(radiant.NAME, radiant.widen(mixed, scales.get(radiant.area(spec), 1.0)), context, radiant.area(spec))
     return build
 
 
@@ -719,6 +719,29 @@ def cmd_race(args) -> None:
           f"Race for {n} series written to {args.out_dir / 'web' / 'race'}")
 
 
+def cmd_stocks(args) -> None:
+    """The Stocks desk: quant rules, the crowd-psychology model and our own models calling every market
+    up or down for tomorrow, next week, next month and next year, each scored walk-forward."""
+    import json
+    from . import quant
+    series = _load(quant.specs(), args.data_dir)
+    table = quant.backtest(series)
+    scores = quant.score(table) if len(table) else pd.DataFrame(columns=["series_id", "frame", "rule", "n", "hit", "share"])
+    cache = race.load_cache(args.out_dir / "race")
+    if len(cache):
+        mk = {s.id for s in quant.specs()}
+        cache = cache[cache["series_id"].isin(mk)]
+        scores = pd.concat([scores, quant.model_scores(race.paths({k: v for k, v in series.items() if k in mk}, cache), series)], ignore_index=True)
+    scores.to_csv(args.out_dir / "stocks_scores.csv", index=False)
+    led = pd.read_csv(args.ledger) if args.ledger.exists() else None
+    book = quant.payload(series, table, scores, led)
+    path = args.out_dir / "web" / "stocks.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(book, separators=(",", ":"), allow_nan=False))
+    print(quant.describe(scores))
+    print(f"\nStocks desk for {len(book['markets'])} stocks and indexes written to {path}")
+
+
 def cmd_export(args) -> None:
     """Write the web app's data file from local results (run after backtest/predict/score)."""
     payload = _payload(args, args.demo)
@@ -874,6 +897,10 @@ def main(argv: list[str] | None = None) -> None:
     common(p)
     p.add_argument("--test-from", default=fastlane.TEST_FROM, help=f"first held-out day (default {fastlane.TEST_FROM})")
     p.set_defaults(func=cmd_fastlane)
+
+    p = sub.add_parser("stocks", help="the Stocks desk: quant rules, crowd psychology and our models calling every market for a day, week, month and year, scored walk-forward")
+    common(p)
+    p.set_defaults(func=cmd_stocks)
 
     p = sub.add_parser("race", help="the race: TimesFM, Radiant and Seldon against what happened, replayed back up to ten years and sealed since")
     common(p)

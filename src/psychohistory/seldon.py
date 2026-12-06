@@ -499,8 +499,10 @@ def own_voters(context: np.ndarray, horizon: int, rival: Forecast | None = None,
 def own_forecast(context: np.ndarray, horizon: int, windows: Sequence, area: str, at=None,
                  rival: Forecast | None = None) -> tuple[Forecast, np.ndarray, Council]:
     """Seldon's forecast from its own council, the weights it used and the crowd laws' council."""
+    from .models import anchor_market
     laws, council = predict(context, horizon)
-    return (*own_mix(own_voters(context, horizon, rival, laws), own_weights(windows, area, at)), council)
+    mixed, used = own_mix(own_voters(context, horizon, rival, laws), own_weights(windows, area, at))
+    return anchor_market(NAME, mixed, context, area), used, council
 
 
 def own_council(council: Council, used: np.ndarray) -> dict:

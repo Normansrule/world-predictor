@@ -33,6 +33,15 @@ MIN_MOVES = 5  # settled weeks a series needs before it sets its own threshold
 ABSOLUTE = ("temp",)  # kinds whose moves are measured in their own units, not as a percentage
 
 
+RECENT = 8  # newest settled three-way calls kept per series
+MOVERS = 5  # series in each of Today's two lists
+
+
+def _name(series_id: str) -> str:
+    from .tally import NAMES
+    return NAMES.get(series_id, (series_id, "price"))[0]
+
+
 def _kind(series_id: str) -> str:
     from .tally import NAMES
     return NAMES.get(series_id, (series_id, "price"))[1]
@@ -187,7 +196,7 @@ def record(scored: pd.DataFrame | None, freqs: dict[str, str], model: str = "tim
             for x in past:
                 counts[outcome(x, t)] += 1
             habit = max(OUTCOMES, key=lambda k: counts[k])
-        rows.append({"series_id": r.series_id, "domain": r.domain, "top": top, "happened": happened, "hit": top == happened,
+        rows.append({"series_id": r.series_id, "made": key, "target": r.target_date.date().isoformat(), "domain": r.domain, "top": top, "happened": happened, "hit": top == happened,
                      "habit": None if habit is None else habit == happened, **{f"p_{k}": p[k] for k in OUTCOMES}})
     if not rows:
         return None
@@ -206,7 +215,57 @@ def record(scored: pd.DataFrame | None, freqs: dict[str, str], model: str = "tim
     out["half"] = HALF
     # Each series' own record, [settled calls, times the likeliest happened], for its own page.
     out["series"] = {sid: [int(len(g)), int(g["hit"].sum())] for sid, g in df.groupby("series_id")}
+    # Each series' newest settled three-way calls for its page: [date, higher, same, lower (whole
+    # percentages), what happened], newest first.
+    out["recent"] = {sid: [[t, *(percents({k: getattr(x, f"p_{k}") for k in OUTCOMES})[k] for k in OUTCOMES), x.happened]
+                           for t, x in zip(g["target"], g.itertuples())][::-1][:RECENT]
+                     for sid, g in df.sort_values("target").groupby("series_id")}
+    out["movers"] = movers_record(df)
     return out
+
+
+def pick_movers(week: pd.DataFrame, n: int = MOVERS) -> tuple[list[str], list[str]]:
+    """The series Today would have named most likely to move and most likely to stay put from one
+    batch of calls, by the same rule as the app: ranked by higher plus lower (or by about the same),
+    one per area first, then the rest, and nobody in both lists."""
+    def spread(order: pd.DataFrame, skip: set) -> list[str]:
+        out, seen = [], set()
+        for sid, dom in zip(order["series_id"], order["domain"]):
+            if len(out) < n and sid not in skip and dom not in seen:
+                out.append(sid)
+                seen.add(dom)
+        for sid in order["series_id"]:
+            if len(out) < n and sid not in skip and sid not in out:
+                out.append(sid)
+        return out
+    w = week.assign(move=week["p_higher"] + week["p_lower"], name=[_name(x) for x in week["series_id"]])
+    top = spread(w.sort_values(["move", "name"], ascending=[False, True], kind="mergesort"), set())
+    calm = spread(w.sort_values(["p_same", "name"], ascending=[False, True], kind="mergesort"), set(top))
+    return top, calm
+
+
+def movers_record(df: pd.DataFrame, n: int = MOVERS) -> dict | None:
+    """Movers and sleepers checked against what happened, week by week: of the series it would have
+    named most likely to move, how many made a real move; of those named most likely to stay put, how
+    many stayed about the same; each beside how often any series did that in the same weeks."""
+    moved = stayed = named_move = named_stay = weeks = 0
+    base_move = base_n = 0
+    for _, week in df.groupby("made"):
+        if len(week) < 2 * n:
+            continue
+        top, calm = pick_movers(week, n)
+        happened = dict(zip(week["series_id"], week["happened"]))
+        moved += sum(happened[x] != "same" for x in top)
+        stayed += sum(happened[x] == "same" for x in calm)
+        named_move += len(top)
+        named_stay += len(calm)
+        base_move += int((week["happened"] != "same").sum())
+        base_n += len(week)
+        weeks += 1
+    if not weeks:
+        return None
+    return {"weeks": weeks, "move": [moved, named_move], "stay": [stayed, named_stay],
+            "base_move": round(base_move / base_n, 4), "base_stay": round(1 - base_move / base_n, 4)}
 
 
 def describe(rec: dict | None) -> str:

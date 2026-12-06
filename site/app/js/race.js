@@ -11,7 +11,7 @@
   const month = window.WPDate ? window.WPDate({ month: "short", year: "numeric" }) : (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", year: "numeric" });
   const dayL = window.WPDate ? window.WPDate({ day: "numeric", month: "short", year: "numeric" }) : (s) => new Date(s + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   const num = (v) => { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(1) + "M" : a >= 1e4 ? (v / 1e3).toFixed(0) + "k" : a >= 100 ? v.toFixed(0) : a >= 1 ? v.toFixed(1) : v.toPrecision(2); };
-  const cache = {}, state = { range: "1y" };
+  const cache = {}, state = { range: "1y", band: "timesfm-2.5" };
 
   function load(id) {
     if (!cache[id]) {
@@ -63,7 +63,8 @@
     const step = Math.max(1, Math.ceil(all.length / 700));
     const idx = all.filter((_, k) => k % step === 0 || k === all.length - 1);
     const fut = {};
-    for (const [m] of MODELS) { const f = o && FUTURE[m](o); if (f && f.length) fut[m] = f.map((r) => [r[0], r[2]]); }
+    const fan = {};
+    for (const [m] of MODELS) { const f = o && FUTURE[m](o); if (f && f.length) { fut[m] = f.map((r) => [r[0], r[2]]); fan[m] = f; } }
     const W = 1000, H = 330, G = 120, L = 54, R = 12, Tp = 14, B = 22;
     const last = J.dates[J.dates.length - 1];
     const futDays = Object.values(fut).flat().map((p) => p[0]);
@@ -71,12 +72,34 @@
     const ys = [];
     idx.forEach((i) => { if (J.actual[i] != null) ys.push(J.actual[i]); for (const [m] of MODELS) if (J.m[m] && J.m[m][i] != null) ys.push(J.m[m][i]); });
     Object.values(fut).flat().forEach((p) => ys.push(p[1]));
+    const bandOn = state.band !== "none" && J.lo && J.hi && J.lo[state.band] ? state.band : null;
+    const b0 = J.band_from || 0, edge = (k, i) => (i >= b0 ? J[k][bandOn][i - b0] : null);  // the spread starts at band_from
+    if (bandOn) idx.forEach((i) => { const a = edge("lo", i), b = edge("hi", i); if (a != null) ys.push(a); if (b != null) ys.push(b); });
+    if (state.band !== "none" && fan[state.band]) fan[state.band].forEach((r) => ys.push(r[1], r[3]));
     ys.sort((a, b) => a - b);
     let y0 = ys[Math.floor(ys.length * 0.002)], y1 = ys[Math.ceil(ys.length * 0.998) - 1];  // a wild replay day must not flatten the rest
     const pad = (y1 - y0 || Math.abs(y1) || 1) * 0.06; y0 -= pad; y1 += pad;
     const X = (d) => L + ((t(d) - x0) / (x1 - x0 || 1)) * (W - L - R);
     const Y = (v) => Tp + (1 - (Math.min(Math.max(v, y0), y1) - y0) / (y1 - y0)) * (H - Tp - B);
     const line = (pts) => { let s = "", pen = false; for (const [d, v] of pts) { if (v == null || !Number.isFinite(v)) { pen = false; continue; } s += `${pen ? "L" : "M"}${X(d).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; } return s; };
+    // A spread as a filled area between its low and high edges; gaps (days without a forecast) break it.
+    const area = (rows) => {
+      let out = "", lo = [], hi = [];
+      const flush = () => { if (lo.length > 1) out += `M${lo.join("L")}L${hi.reverse().join("L")}Z`; lo = []; hi = []; };
+      for (const [d, a, b] of rows) {
+        if (a == null || b == null || !Number.isFinite(a) || !Number.isFinite(b)) { flush(); continue; }
+        lo.push(`${X(d).toFixed(1)},${Y(a).toFixed(1)}`); hi.push(`${X(d).toFixed(1)},${Y(b).toFixed(1)}`);
+      }
+      flush(); return out;
+    };
+    const colorOf = (m) => (MODELS.find((x) => x[0] === m) || [])[2];
+    const lastAct = J.actual[J.actual.length - 1];
+    const bands = (bandOn ? `<path d="${area(idx.map((i) => [J.dates[i], edge("lo", i), edge("hi", i)]))}" fill="${colorOf(bandOn)}" opacity=".16" class="rc-band"/>` : "") +
+      Object.keys(fan).map((m) => {
+        const rows = [[last, lastAct, lastAct], ...fan[m].map((r) => [r[0], r[1], r[3]])];
+        return m === state.band ? `<path d="${area(rows)}" fill="${colorOf(m)}" opacity=".2" class="rc-band"/>`
+          : `<path d="${area(rows)}" fill="none" stroke="${colorOf(m)}" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>`;
+      }).join("");
     const xt = []; const span = (x1 - x0) / 864e5;
     for (let k = 0; k <= 4; k++) xt.push(new Date(x0 + ((x1 - x0) * k) / 4).toISOString().slice(0, 10));
     const ticks = [y0 + pad, (y0 + y1) / 2, y1 - pad];
@@ -87,9 +110,12 @@
       ${J.live_from && J.dates[idx[0]] < J.live_from ? `<text x="${L + 4}" y="${H - B - 6}" class="tr-ax">replayed</text>` : ""}
       <line x1="${X(last).toFixed(1)}" x2="${X(last).toFixed(1)}" y1="${Tp}" y2="${H - B}" class="tr-now-l"/>
       ${Object.keys(fut).length ? `<text x="${(X(last) + 4).toFixed(1)}" y="${Tp + 10}" class="tr-ax">forecast →</text>` : ""}
+      ${bands}
       ${MODELS.map(([m, , c]) => (J.m[m] ? `<path d="${line(idx.map((i) => [J.dates[i], J.m[m][i]]))}" fill="none" stroke="${c}" stroke-width="1.5" stroke-linejoin="round" opacity=".92"/>` : "")).join("")}
-      ${MODELS.map(([m, , c]) => (fut[m] ? `<path d="${line([[last, J.m[m] ? J.m[m][J.m[m].length - 1] : null], ...fut[m]].filter((p) => p[1] != null))}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/>` : "")).join("")}
-      <path d="${line(idx.map((i) => [J.dates[i], J.actual[i]]))}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>`;
+      ${MODELS.map(([m, , c]) => (fut[m] ? `<path d="${line([[last, lastAct], ...fut[m]].filter((p) => p[1] != null))}" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="5 4"/>` : "")).join("")}
+      <path d="${line(idx.map((i) => [J.dates[i], J.actual[i]]))}" fill="none" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round" opacity=".9"/>
+      <path d="${line(idx.map((i) => [J.dates[i], J.actual[i]]))}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" class="rc-actual"/>
+      ${lastAct != null ? `<circle cx="${X(last).toFixed(1)}" cy="${Y(lastAct).toFixed(1)}" r="4.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>` : ""}`;
     // The gap panel: how far each forecaster was from what happened, a running median.
     const win = Math.max(5, Math.round(20 / step));
     const gp = gaps(J, idx, win);
@@ -137,11 +163,17 @@
       const ok = reaches(J, k);
       return `<button class="chip" data-rc="${k}" aria-pressed="${state.range === k}"${ok ? "" : ` disabled title="The replay reaches back to ${esc(month(J.dates[0]))} so far; it adds a few years with every weekly run until ten years are in."`}>${l}</button>`;
     }).join("");
+    const spreads = [...MODELS.filter(([m]) => J.lo && J.lo[m]), ["none", "None"]].map(([k, l]) => `<button class="chip" data-rb="${k}" aria-pressed="${state.band === k}">${l}</button>`).join("");
     el.innerHTML = `<div class="rc-head"><div class="chips" role="group" aria-label="Time range">${buttons}</div>
-      <span class="tr-legend">${'<span><i style="background:var(--ink)"></i>What happened</span>' + MODELS.filter(([m]) => J.m[m]).map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}<span class="dim">dashes: forecast from now</span></span></div>
+      ${J.lo ? `<div class="chips rc-spread" role="group" aria-label="Which 80% spread to shade"><span class="dim">Spread</span>${spreads}</div>` : ""}
+      <span class="tr-legend">${'<span><i style="background:var(--ink)"></i>What happened</span>' + MODELS.filter(([m]) => J.m[m]).map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}<span class="dim">thick line: what happened · thin: each one's middle call · shading: 80% spread · dashes: forecast from now</span></span></div>
       <div class="rc-grid"><div class="rc-plot">${svg(J, D, from)}</div>${board(J, from)}</div>
       ${t(J.dates[0]) > t(cutoff(last, "10y")) + 60 * 864e5 ? `<p class="note">The replay reaches back to ${esc(dayL(J.dates[0]))} so far and grows with each weekly run until it covers ten years; days from now on are added as they settle.</p>` : ""}`;
-    el.onclick = (e) => { const b = e.target.closest("[data-rc]"); if (b && !b.disabled) { state.range = b.dataset.rc; document.querySelectorAll("[data-race]").forEach((x) => x._race && render(x, x._race, D)); } };
+    el.onclick = (e) => {
+      const b = e.target.closest("[data-rc]"), s2 = e.target.closest("[data-rb]");
+      if (b && !b.disabled) state.range = b.dataset.rc; else if (s2) state.band = s2.dataset.rb; else return;
+      document.querySelectorAll("[data-race]").forEach((x) => x._race && render(x, x._race, D));
+    };
   }
 
   // Fill every [data-race] placeholder under root; keep the fallback chart inside it if the race is missing.

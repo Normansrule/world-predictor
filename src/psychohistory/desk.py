@@ -29,7 +29,7 @@ from . import backtest, catalog, seldon, volatility
 from .catalog import SeriesSpec
 from .ledger import future_dates
 from .metrics import prob_above
-from .models import LAWS, Forecast, Forecaster
+from .models import LAWS, Forecast, Forecaster, anchor_market
 from .volatility import periods_per_year
 
 CHECKPOINTS = (1, 5, 10, 20, 60)  # steps the outlook table always shows, when within the horizon
@@ -143,6 +143,7 @@ def build(spec: SeriesSpec, series: pd.Series, model: Forecaster, others: list[F
     base = model.forecast([context], spec.horizon)[0]
     laws, _ = seldon.predict(context, spec.horizon)
     own, used = seldon.own_mix(seldon.own_voters(context, spec.horizon, None, laws), weights)
+    own = anchor_market(seldon.NAME, own, context, "markets" if spec.domain == "markets" else spec.domain)
     share = float(used[0])
     versions = {model.name: base, seldon.NAME: own, LAWS: laws}
     table = forecast_table(series, spec, versions)

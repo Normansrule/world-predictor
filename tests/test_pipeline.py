@@ -2706,3 +2706,224 @@ def test_movers_and_sleepers_rank_by_a_real_move_against_each_series_own_normal(
     assert "its three-way record: 4 of 6" in move and "43%" in out["html"] and "Rain" not in out["html"]
     assert "4 of 6" in out["mine"] and "Better than a blind pick" in out["mine"] and "Too few to judge" in out["few"]
     assert out["none"] == "" and out["short"] == ""
+
+
+def test_movers_lists_are_scored_week_by_week_and_each_series_shows_its_last_calls():
+    """Movers and sleepers checked against what happened: each week's lists are picked by the app's
+    rule (one per area first, nobody in both) from that week's calls, and scored beside how often any
+    series moved; a series page lists its last three-way calls with what happened."""
+    import json
+    import shutil
+    import subprocess
+    from psychohistory import three
+    rows = []
+    for week in ("2026-11-02", "2026-11-09"):
+        for k in range(12):
+            move = 0.95 - 0.07 * k
+            rows.append({"series_id": f"s{k}", "made": pd.Timestamp(week), "domain": "markets" if k % 2 else "news",
+                         "p_higher": move / 2, "p_lower": move / 2, "p_same": 1 - move,
+                         "happened": "higher" if k < 4 else "same" if k > 8 else "lower"})
+    df = pd.DataFrame(rows)
+    top, calm = three.pick_movers(df[df["made"] == pd.Timestamp("2026-11-02")])
+    assert top[:2] == ["s0", "s1"] and len(top) == 5 and not set(top) & set(calm) and calm[:2] == ["s11", "s10"]
+    rec = three.movers_record(df)
+    assert rec["weeks"] == 2 and rec["move"] == [10, 10] and rec["stay"] == [6, 10] and rec["base_move"] == pytest.approx(18 / 24)
+    assert three.movers_record(df.head(5)) is None  # too few calls in a week to fill both lists
+    root = Path(__file__).resolve().parents[1]
+    assert "WPThree.history(data, id, c.kind)" in (root / "site" / "app" / "js" / "record.js").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    D = {"tally": {"now": [], "three": {"movers": {"weeks": 2, "move": [10, 10], "stay": [6, 10], "base_move": 0.75, "base_stay": 0.25},
+                                         "recent": {"sp500": [["2026-11-27", 60, 5, 35, "higher"], ["2026-11-20", 49, 9, 42, "lower"]]}}}}
+    js = (f"global.window={{}};require({json.dumps(str(root / 'site' / 'app' / 'js' / 'three.js'))});const T=window.WPThree,D={json.dumps(D)};"
+          "console.log(JSON.stringify({h:T.history(D,'sp500','price'),none:T.history(D,'x','price')}))")
+    out = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    assert "last 2 three-way calls" in out["h"] and out["h"].count('class="ok"') == 1 and out["h"].count('class="no"') == 1
+    assert "✗ Lower" in out["h"] and "(it gave 42%)" in out["h"] and out["none"] == ""
+
+
+def test_faster_race_and_volatility_summaries_give_exactly_the_same_numbers():
+    """The naive stand-in's change deciles for every step at once equal one np.quantile per step,
+    ties, short series and huge or tiny values included; and the volatility summary's per-week
+    means equal pandas' groupby means, NaNs and all, in the same order."""
+    import numpy as np
+    from psychohistory import models, volatility
+    rng = np.random.default_rng(5)
+    for trial in range(300):
+        n, h = int(rng.integers(1, 300)), int(rng.integers(1, 30))
+        y = np.cumsum(rng.normal(0, 1, n)) * rng.choice([1.0, 1e-7, 1e7])
+        if trial % 5 == 0:
+            y = np.round(y)
+        slow = np.array([np.quantile(y[k:] - y[:-k] if n > k else np.array([0.0]), models.QUANTILES) for k in range(1, h + 1)])
+        assert np.array_equal(models._change_quantiles(y, h), slow)
+    keys = rng.choice(["2026-01-05", "2026-01-12", "2025-12-29", "2026-02-02"], 400)
+    diff = rng.normal(0, 1, 400) * 1e3
+    diff[rng.random(400) < 0.05] = np.nan
+    frame = pd.DataFrame({"k": keys, "d": diff})
+    expected = frame.groupby("k").apply(lambda g: g["d"].mean(), include_groups=False).to_numpy()
+    assert np.array_equal(volatility._batch_means(keys, diff), expected, equal_nan=True)
+
+
+def test_drift_anchor_pulls_seldon_and_radiant_market_calls_toward_the_long_run_drift():
+    """Seldon's and Radiant's market calls are pulled toward each market's own long-run drift (keep
+    0.5 and 0.25 of their own change); the range moves with the middle and keeps its order, and nothing
+    else is touched: other areas, other models, short or non-positive history."""
+    from psychohistory.models import MARKET_ANCHOR, anchor_market, drift_anchor
+    rng = np.random.default_rng(3)
+    context = 100 * np.exp(np.cumsum(rng.normal(0.001, 0.01, 400)))  # rises on average
+    h = 21
+    mid = np.full(h, context[-1] * 0.9)  # the model says: down 10%, flat after
+    q = np.column_stack([mid * (1 + k) for k in np.linspace(-0.1, 0.1, 9)])
+    f = Forecast(mid.copy(), q)
+    drift = float(np.mean(np.diff(np.log(context))))
+    for name, keep in MARKET_ANCHOR.items():
+        g = anchor_market(name, f, context, "markets")
+        want = np.exp(drift * np.arange(1, h + 1) + keep * (np.log(0.9) - drift * np.arange(1, h + 1)))
+        assert np.allclose(g.q(0.5) / context[-1], want, rtol=1e-9)
+        assert np.all(np.diff(g.quantiles, axis=1) >= 0)                       # the range keeps its order
+        assert np.allclose(g.quantiles / g.quantiles[:, [4]], q / q[:, [4]])   # and its width, in ratio terms
+    assert anchor_market("seldon", f, context, "news") is f and anchor_market("timesfm-2.5", f, context, "markets") is f
+    assert drift_anchor(f, context, 1.0) is f and drift_anchor(f, context[:20], 0.5) is f and drift_anchor(f, -context, 0.5) is f
+
+
+def test_quant_rules_see_no_later_prices_and_the_combined_call_learns_only_from_settled_answers():
+    """Momentum, mean reversion, the moving-average crossover, ARIMA, GARCH timing, the random walk
+    with drift and crowd psychology each call a date from prices up to that date: appending a wild
+    future changes no earlier call. The combined call is refitted each year only on rows whose answer
+    was known before that year began, and the scores and the Stocks desk payload add up."""
+    from psychohistory import quant
+    rng = np.random.default_rng(11)
+    idx = pd.bdate_range("2014-01-01", periods=1700)
+    y = pd.Series(100 * np.exp(np.cumsum(rng.normal(0.0004, 0.012, len(idx)))), index=idx)
+    vix = pd.Series(18 + 6 * np.abs(np.sin(np.arange(len(idx)) / 40)), index=idx)
+    full = quant.rules(y, 21, vix, None)
+    cut = 1200
+    wild = y.copy(); wild.iloc[cut:] *= np.exp(np.linspace(0, 3, len(idx) - cut))
+    vix_w = vix.copy(); vix_w.iloc[cut:] = 80
+    early = quant.rules(wild, 21, vix_w, None)
+    assert full.iloc[:cut].equals(early.iloc[:cut])                     # nothing after a date moves its call
+    assert set(quant.FEATURES) <= set(full.columns) and (full["up"] == 1).all()
+    assert full["momentum"].iloc[:252].isna().all() and full["momentum"].iloc[300:].notna().all()
+    # combined: a planted rule that is right before 2019 and wrong after must not leak the later flip
+    n = 4000
+    t = pd.DataFrame({"date": pd.Timestamp("2016-01-01") + pd.to_timedelta(np.arange(n) // 2, "D"), "kind": "stock", "series_id": "sp500"})
+    t["target"] = t["date"] + pd.Timedelta(days=30)
+    sig = np.where(rng.random(n) < 0.5, 1.0, -1.0)
+    later = (t["date"] >= "2019-01-01").to_numpy()
+    t["went_up"] = np.where(later, (sig < 0), (sig > 0)).astype(float)
+    for f in quant.FEATURES:
+        t[f] = sig if f == "momentum" else np.where(rng.random(n) < 0.5, 1.0, -1.0)
+    c = quant.combined(t)
+    y19 = (t["date"].dt.year == 2019).to_numpy()  # fitted on 2016-2018 (answers known before 2019): still follows momentum
+    assert (c[y19] == sig[y19]).mean() > 0.95
+    t2 = t.copy()  # scramble every answer not yet known on 1 Jan 2019: no call up to the end of 2019 may change
+    late = (t2["target"] >= "2019-01-01").to_numpy()
+    t2.loc[late, "went_up"] = rng.integers(0, 2, late.sum()).astype(float)
+    c2 = quant.combined(t2)
+    upto = (t["date"] < "2020-01-01").to_numpy()
+    assert c[upto].equals(c2[upto]) and c[upto].notna().sum() > 500
+    table = pd.DataFrame({"series_id": "sp500", "kind": "stock", "frame": "day", "date": idx[-300:], "target": idx[-300:],
+                          "went_up": [1.0, 0.0, 1.0] * 100, **{r: 1.0 for r, _ in quant.RULES}})
+    sc = quant.score(table, since=idx[-300])
+    up = sc[(sc["series_id"] == "sp500") & (sc["rule"] == "up")].iloc[0]
+    assert (up["n"], up["hit"]) == (300, 200) and ((sc["series_id"] == "all:stock") & (sc["rule"] == "up")).any()
+    assert quant.chance(0, 0, 0.55) == pytest.approx(0.55) and quant.chance(60, 60, 0.5) == pytest.approx(0.75)
+
+
+def test_stocks_desk_shows_every_method_with_its_record_and_says_so_plainly():
+    """The Stocks tab is wired into the app, the shell and the workflow, reads data/stocks.json lazily,
+    calls the crowd-psychology model behavioral finance (and nothing quantum), and its plain answer for
+    a stock weighs each method by how far its record is above a coin flip."""
+    import json
+    import shutil
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    html, sw, app = ((root / "site" / p).read_text() for p in ("app/index.html", "sw.js", "app/js/app.js"))
+    js = (root / "site" / "app" / "js" / "stocks.js").read_text()
+    assert 'href="#stocks"' in html and 'id="stocks-root"' in html and 'src="js/stocks.js"' in html and '"app/js/stocks.js"' in sw
+    assert '"stocks"' in app and "WPStocks.render" in app and 'fetch("data/stocks.json"' in js
+    assert "behavioral finance" in js.lower() and "not an established science" in js
+    assert "psychohistory stocks" in (root / ".github" / "workflows" / "predict.yml").read_text()
+    assert "stocks.json" in (root / ".github" / "workflows" / "pages.yml").read_text()
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    s = {"cells": {"day": {"up": [1, 0.55, 100, 55], "reversion": [-1, 0.48, 100, 48], "arima": [-1, 0.60, 100, 60]}}}
+    script = "global.window = {}; require(process.argv[1]); const C = window.WPStocks.consensus; console.log(JSON.stringify([C({}, JSON.parse(process.argv[2]), 'day'), C({}, {cells: {}}, 'day')]));"
+    out = json.loads(subprocess.run(["node", "-e", script, str(root / "site" / "app" / "js" / "stocks.js"), json.dumps(s)], capture_output=True, text=True, check=True).stdout)
+    assert out[0]["dir"] == -1 and out[0]["share"] == pytest.approx(0.10 / 0.15)  # a 48% rule gets no vote
+    assert out[1] == {"dir": 0, "share": 0.5}
+
+
+def test_charts_carry_each_forecasters_spread_and_the_forecast_shows_their_past_calls():
+    """The race file keeps each forecaster's 80% spread (10th to 90th percentile) beside its middle,
+    for the newest three years, and the charts draw it: the race chart shades a chosen spread and the
+    future fans, and the newest forecast on a series page shows every forecaster's past calls."""
+    from psychohistory import race
+    dates = [f"{d:%Y-%m-%d}" for d in pd.bdate_range("2020-01-01", periods=1200)]
+    rows = []
+    for m in race.SHOW:
+        for i, d in enumerate(dates):
+            rows.append({"series_id": "gold", "model": m, "origin": dates[max(0, i - 3)], "date": d, "step": 3,
+                         "q10": 90.0 + i, "q50": 100.0 + i, "q90": 110.0 + i, "actual": 101.0 + i})
+    book = race.build(pd.DataFrame(rows), None)
+    g = book["gold"]
+    b0 = g["band_from"]
+    assert dates[b0] >= f"{pd.Timestamp(dates[-1]) - pd.DateOffset(years=3):%Y-%m-%d}" and b0 > 0
+    for m in race.SHOW:
+        assert len(g["lo"][m]) == len(g["hi"][m]) == len(dates) - b0
+        assert g["lo"][m][0] == 90.0 + b0 and g["hi"][m][-1] == 110.0 + len(dates) - 1 and g["m"][m][b0] == 100.0 + b0
+    root = Path(__file__).resolve().parents[1] / "site" / "app" / "js"
+    rjs, sjs = (root / "race.js").read_text(), (root / "series.js").read_text()
+    assert "band_from" in rjs and 'data-rb' in rjs and "rc-actual" in rjs
+    assert "WPRace.load(id)" in sjs and "past calls" in sjs
+
+
+def test_call_it_is_past_only_with_pip_stages_crowd_bonus_history_cards_and_honest_ranks():
+    """Call It deals only stretches of the past and reveals them at once (the old calls on the real
+    future are gone, and old saved ones are dropped). Pip is drawn in plain SVG; history cards match
+    real events by date and topic; "coin flippers beaten" is the exact binomial share; podium places
+    share ties; split-decision rounds are the ones where the machines disagreed."""
+    import json
+    import shutil
+    import subprocess
+    root = Path(__file__).resolve().parents[1] / "site"
+    play = (root / "app" / "js" / "play.js").read_text()
+    assert "data-live" not in play and "Call the real future" not in play and "callLive" not in play
+    assert "delete p.live" in play
+    html, sw = (root / "app" / "index.html").read_text(), (root / "sw.js").read_text()
+    for js in ("vendor/zzfx.js", "js/arcade.js"):
+        assert f"app/{js}" in sw and f'src="{js}"' in html
+    assert html.index('src="vendor/zzfx.js"') < html.index('src="js/arcade.js"') < html.index('src="js/play.js"')
+    assert "@license MIT" in (root / "app" / "vendor" / "zzfx.js").read_text()[:300]
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    J = {"id": "sp500", "dates": [f"d{i}" for i in range(10)], "actual": [100.0] * 10,
+         "m": {"timesfm-2.5": [None] * 9 + [105.0], "seldon": [None] * 9 + [95.0], "radiant": [None] * 9 + [101.0]}}
+    script = """
+global.window = {}; global.localStorage = { getItem: () => JSON.stringify({ live: [{ id: 'gold' }], badges: { live: '2026-01-01', first: '2026-01-01' } }), setItem() {} };
+global.document = { addEventListener() {} };
+require(process.argv[1] + '/app/vendor/zzfx.js'); require(process.argv[1] + '/app/js/arcade.js'); require(process.argv[1] + '/app/js/play.js');
+const A = window.WPArcade, T = window.WPPlay._test, J = JSON.parse(process.argv[2]);
+const covid = A.history({ id: 'sp500', domain: 'markets', from: '2020-02-10', to: '2020-03-20' }).map((e) => e.d);
+const quiet = A.history({ id: 'weather_paris', domain: 'weather', from: '2017-05-01', to: '2017-05-20' });
+const R = { from: '2021-01-01', last: 100, end: 130, typical: 10, ans: [['2021-01-02', 101], ['2021-01-03', 125], ['2021-01-04', 130]] };
+console.log(JSON.stringify({
+  coin: [A.coinBeat(5, 10), A.coinBeat(10, 10), A.coinBeat(0, 10), A.coinBeat(7, 10)],
+  pod: A.podium([['You', 7, 'a'], ['TimesFM', 7, 'b'], ['Seldon', 5, 'c'], ['Radiant', 8, 'd']]).map((r) => [r.name, r.place]),
+  self: [A.selfRank(500, [100, 500, 900, 200]), A.selfRank(1, [])],
+  covid, quiet: quiet.length, fact: A.stretchFact(R),
+  pip: ['idle', 'happy', 'wow', 'sad', 'think'].map((m) => A.pip(m).startsWith('<svg')),
+  split: [T.split(J, { li: 0, end: 9 }), T.split({ ...J, m: { 'timesfm-2.5': J.m['timesfm-2.5'], seldon: [None] * 10 } }, { li: 0, end: 9 })],
+  stages: T.STAGES.map((s) => [s.key, s.lvl]), combo: [0, 3, 5, 8].map(T.comboOf), zz: typeof window.zzfx,
+  lines: Object.values(A.LINES).flat().filter((l) => /don't lose|hurry back|last chance/i.test(l)).length,
+}));
+""".replace("None", "null")
+    out = json.loads(subprocess.run(["node", "-e", script, str(root), json.dumps(J)], capture_output=True, text=True, check=True).stdout)
+    assert out["coin"][0] == pytest.approx(0.5) and out["coin"][1] == pytest.approx(1 - 0.5 ** 11) and out["coin"][2] == pytest.approx(0.5 ** 11)
+    assert out["coin"][3] == pytest.approx(0.8281 + 0.1172 / 2, abs=1e-3)
+    assert out["pod"] == [["Radiant", 1], ["You", 2], ["TimesFM", 2], ["Seldon", 4]]
+    assert out["self"] == [0.625, None]
+    assert set(out["covid"]) <= {"2020-02-24", "2020-03-11", "2020-03-23"} and len(out["covid"]) == 2 and out["quiet"] == 0 and "3.0×" in out["fact"] and "2021-01-03" in out["fact"]
+    assert all(out["pip"]) and out["split"] == [True, False] and out["zz"] == "function" and out["lines"] == 0
+    assert out["stages"][0] == ["warm", 0] and [s for s, lvl in out["stages"] if lvl > 0] == ["split", "hard", "marathon"]
+    assert out["combo"] == [1, 1.5, 2, 3]

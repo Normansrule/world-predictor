@@ -32,6 +32,39 @@ class Forecast:
         return self.quantiles[:, QUANTILES.index(level)]
 
 
+# Market drift anchor (round 39). Week-to-month moves in markets are mostly noise, and a forecaster's
+# lean is a poor guide to direction: on ten years of walk-forward replays none of TimesFM, Seldon or
+# Radiant called up-or-down as often as "always up". So in the markets area Seldon's and Radiant's
+# middle path is pulled toward the market's own long-run drift (the mean daily log change of the
+# context, times the steps ahead), keeping LAMBDA of its own lean, and the whole range moves with it.
+# LAMBDA was picked on the 2016-2021 replays only and then checked on 2022-2026 (see README).
+MARKET_ANCHOR = {"seldon": 0.5, "radiant": 0.25}
+
+
+def drift_anchor(forecast: "Forecast", context: np.ndarray, keep: float) -> "Forecast":
+    """``forecast`` with its middle path's log change from the last value pulled toward the context's
+    long-run drift: change = drift + keep * (own change - drift); the range is shifted with it, so it
+    keeps its width. Unchanged when ``keep`` >= 1 or the context is too short or not all positive."""
+    c = _clean(context)
+    if keep >= 1 or len(c) < 30 or (c <= 0).any():
+        return forecast
+    q50 = forecast.q(0.5)
+    if not (np.isfinite(q50).all() and (q50 > 0).all()):
+        return forecast
+    last = c[-1]
+    drift = float(np.mean(np.diff(np.log(c)))) * np.arange(1, len(q50) + 1)
+    own = np.log(q50 / last)
+    shift = np.exp(drift + keep * (own - drift) - own)
+    return Forecast(np.asarray(forecast.point, float) * shift, np.asarray(forecast.quantiles, float) * shift[:, None])
+
+
+def anchor_market(name: str, forecast: "Forecast", context: np.ndarray, area: str | None) -> "Forecast":
+    """``drift_anchor`` for Seldon or Radiant (``name``) in the markets area; anything else as it is."""
+    if area != "markets" or name not in MARKET_ANCHOR:
+        return forecast
+    return drift_anchor(forecast, context, MARKET_ANCHOR[name])
+
+
 class Forecaster(Protocol):
     name: str
 
@@ -48,6 +81,41 @@ def _clean(context: np.ndarray) -> np.ndarray:
 # --------------------------------------------------------------------------------------------
 
 
+_Q = np.asarray(QUANTILES, dtype=np.float64)
+
+
+def _change_quantiles(y: np.ndarray, horizon: int) -> np.ndarray:
+    """For k = 1..horizon, the deciles of the k-step changes ``y[k:] - y[:-k]`` (just 0 when the
+    series is too short), as ``np.quantile`` gives them, for all k at once: the changes are sorted
+    in one call (padded with +inf) and the same linear interpolation is applied to every row, so
+    the numbers are identical to one ``np.quantile`` per k, only much faster."""
+    n = len(y)
+    ks = np.arange(1, horizon + 1)
+    counts = np.where(n > ks, n - ks, 1)
+    width = int(counts.max())
+    table = np.full((horizon, width), np.inf)
+    for k in range(1, horizon + 1):
+        table[k - 1, :counts[k - 1]] = y[k:] - y[:-k] if n > k else 0.0
+    if not np.isfinite(table[np.arange(width)[None, :] < counts[:, None]]).all():
+        return np.array([np.quantile(table[k, :counts[k]], QUANTILES) for k in range(horizon)])  # an overflow: let numpy decide
+    table.sort(axis=1)
+    # numpy's "linear" method: index (n - 1) * q, its floor and the next one, the top clamped to the last.
+    virtual = (counts[:, None] - 1) * _Q[None, :]
+    prev = np.floor(virtual)
+    gamma = virtual - prev
+    prev = prev.astype(np.intp)
+    nxt = prev + 1
+    top = virtual >= (counts[:, None] - 1)
+    last = np.broadcast_to(counts[:, None] - 1, virtual.shape)
+    prev = np.where(top, last, prev)
+    nxt = np.where(top, last, nxt)
+    rows = np.arange(horizon)[:, None]
+    a, b = table[rows, prev], table[rows, nxt]
+    diff = b - a
+    out = a + diff * gamma
+    return np.where(gamma >= 0.5, b - diff * (1 - gamma), out)
+
+
 class NaiveForecaster:
     """Random walk: tomorrow looks like today. Intervals come from the series' own history of
     k-step changes, so the baseline is calibrated rather than a strawman."""
@@ -60,10 +128,7 @@ class NaiveForecaster:
             y = _clean(context)
             last = y[-1]
             point = np.full(horizon, last)
-            quantiles = np.empty((horizon, len(QUANTILES)))
-            for k in range(1, horizon + 1):
-                diffs = y[k:] - y[:-k] if len(y) > k else np.array([0.0])
-                quantiles[k - 1] = last + np.quantile(diffs, QUANTILES)
+            quantiles = last + _change_quantiles(y, horizon)
             # Center the band on the random-walk point forecast.
             quantiles += (point - quantiles[:, QUANTILES.index(0.5)])[:, None]
             out.append(Forecast(point, np.sort(quantiles, axis=1)))

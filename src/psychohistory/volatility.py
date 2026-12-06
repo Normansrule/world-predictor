@@ -220,11 +220,31 @@ def _versus_naive(part: pd.DataFrame, key: str) -> pd.DataFrame:
 
 def _dm(paired: pd.DataFrame, key: str, lag: int) -> float:
     from .monitor import diebold_mariano  # the monitor's test, on the same kind of overlapping windows
-    d = paired.groupby(key).apply(lambda g: (g["qlike"] - g["naive_qlike"]).mean(), include_groups=False)
+    d = _batch_means(paired[key].to_numpy(), (paired["qlike"] - paired["naive_qlike"]).to_numpy(dtype=float))
     if len(d) < MIN_BATCHES:
         return float("nan")
-    _, p = diebold_mariano(d.to_numpy(), lag)
+    _, p = diebold_mariano(d, lag)
     return p
+
+
+def _batch_means(keys: np.ndarray, diff: np.ndarray) -> np.ndarray:
+    """The mean of ``diff`` within each key, keys in sorted order, rows kept in their order within a
+    key, each mean taken the way pandas takes a Series' mean (NaNs skipped: their sum over the rest,
+    divided by how many there are). The same numbers as a groupby-apply, without its overhead."""
+    if not len(keys):
+        return np.empty(0)
+    uniq, codes = np.unique(keys, return_inverse=True)
+    order = np.argsort(codes, kind="stable")
+    bounds = np.flatnonzero(np.diff(codes[order])) + 1
+    out = np.empty(len(uniq))
+    for i, idx in enumerate(np.split(order, bounds)):
+        v = diff[idx]
+        bad = np.isnan(v)
+        if bad.any():
+            v = np.where(bad, 0.0, v)
+        count = len(v) - int(bad.sum())
+        out[i] = v.sum() / count if count else np.nan
+    return out
 
 
 def summarize(rows: pd.DataFrame, key: str = "origin", every: int = EVERY) -> pd.DataFrame:

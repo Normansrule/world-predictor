@@ -237,19 +237,33 @@
           note.textContent = "The solid line is the real value, before and after the sealing day; the dashed lines and shaded range were written down before those days arrived. Dots mark the due days: green inside the 80% range, red outside.";
         } else {
           const last = o.history[o.history.length - 1], S = o.seldon && o.seldon.fan && o.seldon.fan.length ? o.seldon : null;
+          const Rf = o.radiant && o.radiant.length ? o.radiant : null;
+          const hist = o.history.slice(-90), from = hist[0][0];
+          // The past calls each forecaster made for the days already shown (replayed, then sealed), so the
+          // forecast reads against how each one did on the way here. Filled in once the race file loads.
+          const J = state.race && state.race.id === id ? state.race : null;
+          const PAST = [["timesfm-2.5", modelName, "var(--tfm)"], ["seldon", "Seldon", "var(--seldon)"], ["radiant", "Radiant", "var(--radiant)"]];
+          const past = J ? PAST.filter(([m]) => J.m[m]).map(([m, n, c]) => ({
+            points: J.dates.map((d, i) => [d, J.m[m][i]]).filter((p) => p[0] >= from && p[0] <= last[0] && p[1] != null), color: c, width: 1.3, name: `${n} called`, opacity: 0.75, quiet: true })).filter((l) => l.points.length > 1) : [];
           plot(host.querySelector("#sp-fan"), {
-            x: "date", height: 260, left: 56, right: 64, label: `${title}: newest sealed forecast`,
+            x: "date", height: 280, left: 56, right: 64, label: `${title}: newest sealed forecast, with each forecaster's past calls`,
             bands: [{ points: [[last[0], last[1], last[1]]].concat(o.fan.map((f) => [f[0], f[1], f[3]])) },
-              ...(S ? [{ points: [[last[0], last[1], last[1]]].concat(S.fan.map((f) => [f[0], f[1], f[3]])), color: "transparent", stroke: "var(--seldon)", hatch: false, edge: "2 3" }] : [])],
-            lines: [{ points: o.history.slice(-90), color: "var(--ink)", width: 1.6, name: "value" },
+              ...(S ? [{ points: [[last[0], last[1], last[1]]].concat(S.fan.map((f) => [f[0], f[1], f[3]])), color: "transparent", stroke: "var(--seldon)", hatch: false, edge: "2 3" }] : []),
+              ...(Rf ? [{ points: [[last[0], last[1], last[1]]].concat(Rf.map((f) => [f[0], f[1], f[3]])), color: "transparent", stroke: "var(--radiant)", hatch: false, edge: "1 3" }] : [])],
+            lines: [...past,
+              { points: hist, color: "var(--panel)", width: 6, quiet: true, silent: true },
+              { points: hist, color: "var(--ink)", width: 2.8, name: "What happened", label: "Actual" },
               { points: [[last[0], last[1]]].concat(o.fan.map((f) => [f[0], f[2]])), color: "var(--tfm)", width: 2, dash: "6 5", name: modelName, label: modelName },
-              ...(S ? [{ points: [[last[0], last[1]]].concat(S.fan.map((f) => [f[0], f[2]])), color: "var(--seldon)", width: 2, dash: "2 4", name: "Seldon", label: "Seldon" }] : [])],
-            refs: [{ x: last[0], label: "sealed" }],
+              ...(S ? [{ points: [[last[0], last[1]]].concat(S.fan.map((f) => [f[0], f[2]])), color: "var(--seldon)", width: 2, dash: "2 4", name: "Seldon", label: "Seldon" }] : []),
+              ...(Rf ? [{ points: [[last[0], last[1]]].concat(Rf.map((f) => [f[0], f[2]])), color: "var(--radiant)", width: 2, dash: "4 3", name: "Radiant", label: "Radiant" }] : [])],
+            refs: [{ x: last[0], label: "now" }],
           });
           const box = host.querySelector("#sp-fan-legend"); box.innerHTML = "";
-          legend(box, [{ name: "What really happened (up to sealing)", color: "var(--ink)" }, { name: `${modelName} middle forecast`, color: "var(--tfm)", kind: "dash" }, { name: `${modelName} 80% range`, color: "var(--tfm)", kind: "band" },
-            ...(S ? [{ name: "Seldon 80% range", color: "var(--seldon)", kind: "dash" }] : [])]);
+          legend(box, [{ name: "What really happened", color: "var(--ink)" }, ...(past.length ? [{ name: "Thin lines: each one's past calls for those days", color: "var(--ink-2)" }] : []),
+            { name: `${modelName} middle forecast`, color: "var(--tfm)", kind: "dash" }, { name: `${modelName} 80% range`, color: "var(--tfm)", kind: "band" },
+            ...(S ? [{ name: "Seldon middle and 80% range", color: "var(--seldon)", kind: "dash" }] : []), ...(Rf ? [{ name: "Radiant middle and 80% range", color: "var(--radiant)", kind: "dash" }] : [])]);
           pm.textContent = `sealed ${o.made_on} · opens ${o.target_date}`;
+          if (!J && window.WPRace) window.WPRace.load(id).then((r) => { if (r && r.m && host.isConnected && !state.week) { state.race = r; drawFan(); } });
           verdict.innerHTML = "";
           note.textContent = `A forecast, not a result: the middle guess is ${fmt.signedPct(o.change)} by ${o.target_date}, the 80% range ${fmt.signedPct(o.low)} to ${fmt.signedPct(o.high)}, and a ${fmt.pct(o.p_up)} chance it ends higher. Reality is judged when that day arrives${weeks.length ? "; pick an earlier week above to see how past forecasts did" : ""}.`;
         }

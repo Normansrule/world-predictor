@@ -719,6 +719,10 @@ def build_site(out: Path, data_js: Path | None = None, payload: dict | None = No
     race_src = (data_js.parent if data_js is not None else Path("results") / "web") / "race"
     if race_src.is_dir():  # the race chart's data, one file per series, loaded when a chart needs it
         shutil.copytree(race_src, out / "app" / "data" / "race", dirs_exist_ok=True)
+    stocks_src = race_src.parent / "stocks.json"
+    if stocks_src.exists():  # the Stocks tab's data, loaded when the tab opens
+        (out / "app" / "data").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(stocks_src, out / "app" / "data" / "stocks.json")
     fast_src = race_src.parent / "fastlane.json"
     if fast_src.is_file():  # the fast lane, loaded when the Markets page opens
         shutil.copy2(fast_src, out / "app" / "data" / "fastlane.json")

@@ -91,6 +91,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: psychohistory fastlane
+      - name: The Stocks desk (quant rules, crowd psychology and our models, each scored walk-forward)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: psychohistory stocks
       - name: Betting odds (Polymarket's prices on real-world questions, sealed, scored when they settle)
         continue-on-error: true
         timeout-minutes: 10

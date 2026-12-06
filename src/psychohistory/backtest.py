@@ -16,7 +16,7 @@ import pandas as pd
 from . import radiant, seldon
 from .catalog import SeriesSpec
 from .metrics import naive_scale, prob_above, score
-from .models import CHALLENGER, ENSEMBLE, LAWS, QUANTILES, Forecast, Forecaster, combine, load_model
+from .models import CHALLENGER, ENSEMBLE, LAWS, QUANTILES, Forecast, Forecaster, combine, load_model, anchor_market
 
 log = logging.getLogger(__name__)
 
@@ -128,6 +128,7 @@ def add_seldon(kept: list[dict], model: str, step_rows: list[dict] | None = None
     for k, x in voters:
         spec, series, t = k["spec"], k["series"], k["t"]
         mixed, used = seldon.own_mix(x, seldon.own_weights(windows, radiant.area(spec), series.index[t - 1]))
+        mixed = anchor_market(seldon.NAME, mixed, k["context"], radiant.area(spec))
         rows.append(score_window(spec, series, t, k["context"], seldon.NAME, mixed, step_rows,
                                  path_rows if seldon.NAME in paths_for else None) | {"share": float(used[0]), "own": 1.0})
     return pd.DataFrame(rows)
@@ -220,7 +221,7 @@ def add_radiant(kept: list[dict], model: str, step_rows: list[dict] | None = Non
         w = radiant.present(radiant.weights(windows, radiant.area(spec), series.index[t - 1], rival="rival" in x), x)
         at, where = series.index[t - 1], radiant.area(spec)
         scale = radiant.band_scale([r for a, end, r in misses if a == where and end <= at])
-        mixed = radiant.widen(radiant.mix(x, w), scale)
+        mixed = anchor_market(radiant.NAME, radiant.widen(radiant.mix(x, w), scale), k["context"], where)
         rows.append(score_window(spec, series, t, k["context"], radiant.NAME, mixed, step_rows,
                                  path_rows if radiant.NAME in paths_for else None)
                     | {"weight_model": float(w[0]), "weight_rival": float(w[-1])})

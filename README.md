@@ -122,7 +122,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 180 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain), every one fetched from free open data, forecast by the same
+  the weather and the planet: 200 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain, and PepsiCo, TSMC, orange juice, the dollar in South African rand, famine and border disputes in the news, digital twins, geothermal energy, and Madrid weather and rain; Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the dollar in Turkish lira, oats, disease outbreaks in the news, lidar, and Cairo weather on 2 December), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -672,6 +672,18 @@ In the rehearsal, now with 180 series, the export takes 55 seconds (65 at 170) a
 (25 at 170); the whole rehearsal is 460 seconds, as ten more series add time to the race and the
 volatility backtest.
 
+Round 38 went after those two. In the race, a third of the time went into the naive stand-in working
+out the spread of its past k-step changes with one `np.quantile` call per step. It now sorts the changes
+for every step at once and applies the same linear interpolation numpy uses, which gives the same
+numbers bit for bit (checked on thousands of random series, ties and tiny or huge values included) about
+seven times faster; the race's output files were compared with the old ones and are identical. In the
+volatility step, the summary spent 18 seconds in a pandas group-by for the Diebold-Mariano test; the
+same means are now taken directly (17.6 → 2.1 seconds, identical table). The GARCH fitting itself was
+left alone: it is plain arithmetic on a 1,400-point grid, and there is nothing left to cut there without
+changing the answers. In the rehearsal, now with 200 series, the race takes 136 seconds (it also
+keeps each forecaster's spread now), the volatility step 111, the new Stocks desk 47, and the whole
+rehearsal 465 seconds, every step well inside its budget.
+
 <img src="docs/assets/app-vol-outlook.png" alt="The Markets desk's volatility outlook for gold: GARCH, EWMA, TimesFM's range, Seldon's range and last month's volatility for the next week and month, each with its record on gold" width="100%">
 
 ### Event odds: spikes and lulls in world news and technology
@@ -1118,7 +1130,7 @@ page starts with its call and its last ten calls, right or wrong.
 
 ### Call It: the game
 
-<img src="docs/assets/app-play-round.png" alt="A Call It round after the reveal: a real chart of Tariffs in the news, the hidden four weeks now drawn in green over TimesFM, Seldon and Radiant's dashed forecasts, confetti and Right! +236, with each machine's call ticked below" width="100%">
+<img src="docs/assets/app-play-round.png" alt="A Call It round after the reveal: strikes and walkouts in the news, August to September 2024, the hidden four weeks drawn in green as a spike, Right! Streak ×1.5 +213, each machine's call ticked below, Pip the mascot cheering Combo! and a card about the stretch" width="100%">
 
 **Call It** (key <kbd>G</kbd>, first in the menu) turns the project's own question into a game: can you
 read where something is heading better than the machines? Each round is a real stretch of a real
@@ -1140,8 +1152,22 @@ beat.
 - **Quick run**: ten rounds, about three minutes, never the same window twice in your last 300.
 - **Daily five**: the same five rounds for everyone on a given day (seeded by the date), with a score
   you can share as a row of squares.
-- **Call the real future**: higher or lower for about a week ahead on a few live series. TimesFM's
-  sealed call is shown once you have made yours, and both are settled when the data arrives.
+- **Stages**: *Warm-up* (more chart, more time), *Classic*, then, as you level up, *Split decision*
+  (only stretches where the machines disagreed), *Hard mode* (a month of chart, nine seconds, three
+  bullseyes, points ×1.5) and *Marathon* (twenty split rounds).
+- **Against the crowd**: call it right when at least two of the three machines got it wrong and earn
+  +100 for each one that missed, or +250 when all three did. Uniqueness is rewarded against the
+  forecasters that really exist here, not against made-up players.
+- **History cards**: after every reveal, the dates appear with what was going on in the world around
+  them (the COVID crash, the 2022 rate hikes, the DeepSeek shock, Liberation Day tariffs and about forty
+  more well-documented events), or, if nothing famous happened, what the stretch itself did.
+- **Pip**: the game's own mascot, a small purple tile with an up-arrow antenna, drawn in SVG for this
+  project. Pip hops when you are right, gasps when you beat the machines and sighs when you miss, with
+  a short line each time. Pip never nags: no "don't lose your streak", no countdowns to come back.
+- **Honest ranks**: the end screen puts you on a podium with TimesFM, Seldon and Radiant on the same
+  rounds, says what share of pure coin flippers you beat (the exact binomial chance), and where the
+  score sits among your own earlier runs at that stage. The site is static, so there is no table of
+  other players, and it says so.
 - **Topics and no-timer play**: a quick run can stick to one area (markets, world news, politics,
   technology, or weather and Earth), and the countdown can be switched off for anyone who wants to take
   their time; without the clock there is no speed bonus.
@@ -1151,15 +1177,94 @@ beat.
   sees who won.
 - **Review every round**: the end screen lists each round with what you said, what really happened,
   each machine's call and the points, and every title opens that series' page.
-- **Your record**: levels from *Coin flipper* to *Seldon's heir*, twelve badges, your last runs, your
+- **Your record**: levels from *Coin flipper* to *Seldon's heir*, eighteen badges, your last runs, your
   lifetime hit rate next to TimesFM's and Seldon's on the same rounds, and **where you beat the
   machines**: your up-or-down record by area beside theirs. All of it stays in your browser.
 
-Sound is made on the spot with the Web Audio API (no files), and can be switched off. Keys: <kbd>←</kbd>
+Every round is the verifiable past, revealed the moment you call it: the old *call the real future*
+corner is gone (calls saved by older versions are dropped), there is nothing to bet and nothing to buy.
+Sound effects come from [ZzFX](https://github.com/KilledByAPixel/ZzFX) by Frank Force (MIT, shipped in
+`site/app/vendor/zzfx.js`), synthesised on the spot, and can be switched off. Keys: <kbd>←</kbd>
 lower, <kbd>→</kbd> higher, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> how sure, <kbd>Enter</kbd> next; on a
 phone, swipe up or down on the chart. Motion comes from [anime.js](https://animejs.com) (MIT), shipped
 in `site/app/vendor/`, and follows the reduced-motion setting and the new **Calm** switch in the
 shortcuts panel.
+
+### The Stocks desk: every method's call, with its record
+
+<img src="docs/assets/app-stocks.png" alt="The Stocks desk: a scoreboard of every method's hit rate across all stocks next month, Seldon, always up, the combined call and Radiant near 58%, mean reversion and GARCH timing near 50%, each against an always-up marker" width="100%">
+
+The **Stocks** tab (key <kbd>B</kbd>) is for stocks and stock indexes only. For each one it shows the
+call every method makes for **tomorrow, next week, next month and next year**, up or down, with that
+method's measured chance of being right on that stock at that distance, and a plain answer weighted by
+how far each method's record is above a coin flip. A scoreboard ranks every method across all stocks.
+
+The methods are TimesFM, Seldon and Radiant beside the well-known quant rules, each in its textbook
+form and run day by day with no peeking at later prices: **always up**, the **random walk with drift**,
+**momentum** (12 months skipping the latest), **mean reversion** (against the last 20 days), the
+**50/200-day moving-average crossover**, **ARIMA** (an AR(1) on two years of daily changes), **GARCH
+volatility timing** (up when risk is below normal) and a **combined call** that learns how much to trust
+each rule, refitted every January only on answers already known. The new **crowd psychology** model is
+behavioral finance: fear and greed from the VIX, herding from how many stocks move together, and
+overreaction from sharp recent moves. "Quantum psychology" is not an established science, so nothing
+here claims it.
+
+Measured on 35 stocks and indexes since 2018, about 75,000 calls per rule at each distance (the AI
+models on the 3,900 replayed race days, with "always up" on those same days as their fair bar):
+
+| Right on direction | Tomorrow | Next week | Next month | Next year |
+|---|---|---|---|---|
+| Always up | 52.5% | 55.3% | 58.1% | 72.1% |
+| Combined call | 52.4% | 55.1% | 58.0% | 69.5% |
+| Random walk with drift | 52.5% | 54.8% | 57.1% | 69.2% |
+| Crowd psychology | 51.9% | 53.1% | 54.9% | 61.2% |
+| ARIMA | 51.6% | 53.3% | 54.6% | 64.7% |
+| Momentum | 51.9% | 53.2% | 54.2% | 58.4% |
+| Moving-average crossover | 51.6% | 52.2% | 53.6% | 58.3% |
+| GARCH volatility timing | 50.2% | 49.8% | 50.3% | 48.2% |
+| Mean reversion | 49.7% | 48.8% | 49.4% | 45.3% |
+| Seldon (race days) | 53.0% | 55.5% | 58.1% | – |
+| Radiant (race days) | 53.2% | 55.3% | 58.0% | – |
+| TimesFM (race days) | 50.8% | 50.7% | 53.6% | – |
+| Always up, on the race days | 54.6% | 56.4% | 59.3% | – |
+
+The honest result: **nothing beats "always up" on stocks.** Stocks drift upward, and no rule here
+reliably calls the wiggles around that drift; the combined call learns, sensibly, to say up almost
+always. Crowd psychology helps a little over a coin flip but less than simply trusting the drift.
+Currencies sit near 50% for every rule. None of this is investment advice.
+
+### Seldon and Radiant, anchored to the drift
+
+Before this round, Seldon's and Radiant's market calls were right on direction *less often* than
+always up, and often less than a coin flip at a week and a month. Their middle paths leaned on recent
+swings, which in markets mostly fade. Now each market call is pulled toward that market's own long-run
+drift: the forecast's change from today becomes `drift + keep × (own change − drift)`, with the range
+moved alongside so it keeps its width. `keep` was chosen on 2016–2021 only (Seldon 0.5, Radiant 0.25)
+and is scored here on 2022–2026, which it never saw:
+
+| Stocks, 2022–2026, right on direction | Tomorrow | Next week | Next month |
+|---|---|---|---|
+| Seldon before | 51.7% | 47.6% | 49.2% |
+| Seldon after | 52.1% | 54.1% | 54.3% |
+| Radiant before | 50.0% | 49.1% | 50.2% |
+| Radiant after | 51.4% | 53.4% | 53.6% |
+| Always up, same days | 53.2% | 53.3% | 54.5% |
+
+Both improved by four to seven points at a week and a month, which brings them level with always up,
+not past it. Across every market (currencies, commodities and crypto too) the gain is smaller (Radiant
+50.2/49.4/51.1% → 51.4/51.3/51.7%, Seldon 51.7/49.3/49.0% → 50.6/51.6/52.3%), Seldon's next-day call got
+slightly worse there, and the typical miss rose a hair (Radiant 4.93% → 4.96%, Seldon 4.90% → 4.94%).
+The anchor applies only to markets; news, politics, technology and the weather are unchanged.
+
+### Charts: what happened, against every forecaster's middle and spread
+
+Every race chart now draws **what happened** as a thick line on top, each forecaster's **middle call**
+as a thin line, and a chosen forecaster's **80% spread** (10th to 90th percentile) shaded behind, for
+the replayed past and the sealed present alike; pick TimesFM, Seldon, Radiant or none. Past the last
+day, each forecaster's forecast continues as a dashed middle with its future spread. The newest
+forecast on a series page now shows the past too: the last ninety days of what happened with each
+forecaster's earlier calls for those days, then TimesFM's, Seldon's and Radiant's forecasts with their
+ranges. The race files keep the spread for the newest three years, so they stay small.
 
 ### The fast lane: does anything move before markets do?
 
@@ -1293,6 +1398,15 @@ record: 4 of 6"). Because "about the same" is half of each series' own typical w
 fair across very different things: a quiet currency only counts as a mover when its forecast range is
 wide *for a currency*. Every series page now also says how its own three-way calls have done, and says
 so plainly when they are no better than a blind pick.
+
+The lists are scored too. For every past week, the same rule picks the five most likely to move and
+the five most likely to stay put from the calls made that week, and checks them against what happened.
+On the 1 December data, over 6 settled weeks, 28 of the 30 series named most likely to move made a real
+move (93%), when 72% of all series did; and 13 of the 30 named most likely to stay put stayed about the
+same (43%), when 28% of all series did. Each series page also lists its last eight three-way calls: the
+three chances it gave, which one happened, and a tick when the likeliest one did.
+
+<img src="docs/assets/app-three-history.png" alt="The S&P 500 page: its three-way calls were right 3 of 5 times; the last five, from 30 November back to 16 November, each a bar of the three chances with what happened outlined: higher twice (ticks), lower twice (crosses, it gave 42% and 37%), about the same once (tick, 60%)" width="100%">
 
 ### Your city: will it be warmer, will it rain?
 
@@ -2293,7 +2407,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**103 of 105 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**111 of 113 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2333,7 +2447,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 40/40</summary>
+<details><summary><b>🚀 New technologies</b> · 48/48</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2375,6 +2489,14 @@ World Predictor is Apache-2.0).
 - [x] Movers and sleepers on Today, and each series' own three-way record on its page
 - [x] App data export about a third faster with byte-identical output
 - [x] 180 series: UnitedHealth, Broadcom, cotton, the Korean won, drought and hostage news, solid-state batteries, lab-grown diamonds, Dubai weather and rain
+- [x] Movers and sleepers scored week by week, and each series' last three-way calls on its page
+- [x] Race and volatility steps faster with identical output
+- [x] 190 series: PepsiCo, TSMC, orange juice, the South African rand, famine and border-dispute news, digital twins, geothermal energy, Madrid weather and rain
+- [x] Seldon and Radiant market calls anchored to the long-run drift, scored on years they never saw
+- [x] The Stocks desk: tomorrow to a year, every method's call with its record, quant rules and a crowd-psychology model beside the AI
+- [x] Charts with each forecaster's 80% spread, and past calls beside the newest forecast
+- [x] Call It as an arcade on the past only: Pip, stages, against-the-crowd bonus, history cards, honest ranks, ZzFX sound
+- [x] 200 series: Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the Turkish lira, oats, disease-outbreak news, lidar, Cairo weather
 
 </details>
 
@@ -2437,6 +2559,7 @@ bibliography, with every model, data source, theory and design reference, is in
 - Asimov, I. (1953). *Second Foundation*. Gnome Press.
 - Assimakopoulos, V., & Nikolopoulos, K. (2000). The theta model: A decomposition approach to forecasting. *International Journal of Forecasting, 16*(4), 521–530. https://doi.org/10.1016/S0169-2070(00)00066-2
 - Bailey, D. H., Borwein, J. M., López de Prado, M., & Zhu, Q. J. (2014). Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on out-of-sample performance. *Notices of the American Mathematical Society, 61*(5), 458–471. https://doi.org/10.1090/noti1105
+- Baker, M., & Wurgler, J. (2006). Investor sentiment and the cross-section of stock returns. *The Journal of Finance, 61*(4), 1645–1680. https://doi.org/10.1111/j.1540-6261.2006.00885.x
 - Barber, B. M., & Odean, T. (2008). All that glitters: The effect of attention and news on the buying behavior of individual and institutional investors. *The Review of Financial Studies, 21*(2), 785–818. https://doi.org/10.1093/rfs/hhm079
 - Bates, J. M., & Granger, C. W. J. (1969). The combination of forecasts. *Operational Research Quarterly, 20*(4), 451–468. https://doi.org/10.1057/jors.1969.103
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B (Methodological), 57*(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
@@ -2444,7 +2567,9 @@ bibliography, with every model, data source, theory and design reference, is in
 - bklit. (n.d.). *bklit-ui* [Computer software]. MIT License. https://github.com/bklit/bklit-ui
 - BlackRock. (n.d.). *iShares 20+ Year Treasury Bond ETF (TLT)* [Data set]. Retrieved November 2, 2026, from https://www.ishares.com/us/products/239454/
 - Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. *Journal of Econometrics, 31*(3), 307–327. https://doi.org/10.1016/0304-4076(86)90063-1
+- Box, G. E. P., & Jenkins, G. M. (1970). *Time series analysis: Forecasting and control*. Holden-Day.
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review, 78*(1), 1–3. https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2
+- Brock, W., Lakonishok, J., & LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *The Journal of Finance, 47*(5), 1731–1764. https://doi.org/10.1111/j.1540-6261.1992.tb04681.x
 - Cboe Global Markets. (n.d.-a). *Cboe 10-Year U.S. Treasury Note Yield Index (TNX)* [Data set]. Retrieved November 2, 2026, from https://www.cboe.com/
 - Cboe Global Markets. (n.d.-b). *Cboe Volatility Index (VIX)* [Data set]. Retrieved November 2, 2026, from https://www.cboe.com/tradable_products/vix/
 - Cesa-Bianchi, N., & Lugosi, G. (2006). *Prediction, learning, and games*. Cambridge University Press. https://doi.org/10.1017/CBO9780511546921
@@ -2463,6 +2588,7 @@ bibliography, with every model, data source, theory and design reference, is in
 - Fenn, J., & Raskino, M. (2008). *Mastering the hype cycle: How to choose the right innovation at the right time*. Harvard Business Press.
 - Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., & Windnagel, A. K. (2017). *Sea Ice Index* (Version 3) [Data set]. National Snow and Ice Data Center. https://doi.org/10.7265/N5K072F8
 - Fincept Corporation. (n.d.). *FinceptTerminal* [Computer software]. GitHub. https://github.com/Fincept-Corporation/FinceptTerminal
+- Force, F. (2019). *ZzFX: Zuper Zmall Zound Zynth* (Version 1.4.0) [Computer software]. MIT License. https://github.com/KilledByAPixel/ZzFX
 - Freund, Y., & Schapire, R. E. (1997). A decision-theoretic generalization of on-line learning and an application to boosting. *Journal of Computer and System Sciences, 55*(1), 119–139. https://doi.org/10.1006/jcss.1997.1504
 - Gardner, E. S., Jr., & McKenzie, E. (1985). Forecasting trends in time series. *Management Science, 31*(10), 1237–1246. https://doi.org/10.1287/mnsc.31.10.1237
 - Garnier, J. (2026). *anime.js* (Version 4.5.0) [Computer software]. MIT License. https://github.com/juliangarnier/anime
@@ -2550,6 +2676,7 @@ This project stands on other people's work. Full attribution, licences and terms
   **GSAP skills** by GreenSock (MIT) for the motion rules it follows; **bklit UI** (MIT) for the gradient areas and
   hover dots on the charts; **build-your-own-x** (CodeCrafters) for its game-loop tutorials. Ideas only from the
   last three, no code copied.
+- **ZzFX** by Frank Force (MIT), shipped in `site/app/vendor/zzfx.js` for Call It's sound effects.
 - **AutoHedge** (The Swarm Corporation, MIT) for the risk-first order of the fast lane, and **FinceptTerminal**
   (Fincept Corporation, AGPL-3.0) for the lead-lag (Granger) test idea. Ideas only, no code copied.
 - **Yahoo Finance** data via the **yfinance** library by Ran Aroussi.
