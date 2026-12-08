@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-06T21:34Z",
+ "fetched": "2026-12-08T16:23Z",
  "topics": {
   "news_outbreak": {
    "query": "(\"disease outbreak\" OR measles OR cholera OR \"bird flu\")",
@@ -47,7 +47,8 @@
      "seen": "2026-12-04T11:00Z"
     }
    ],
-   "fetched": "2026-12-06T21:28Z"
+   "fetched": "2026-12-06T21:28Z",
+   "stale": true
   },
   "wiki_carbon_capture": {
    "query": "\"carbon capture\"",
@@ -3377,8 +3378,11 @@
  },
  "failed": {
   "news_famine": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28famine+OR+%22food+crisis%22+OR+%22food+insecurity%22%29+sourcelang%3Aenglish&mode=ArtList&f",
-  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
-  "wiki_mrna": "Busy: GDELT still busy after 525s of back-off this run (budget 600s)",
+  "news_tourism": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28tourism+OR+tourists+OR+%22travel+boom%22+OR+overtourism%29+sourcelang%3Aenglish&mode=ArtLis",
+  "news_strikes": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
+  "politics_border": "skipped: the wire's time budget ran out",
+  "wiki_6g": "skipped: the wire's time budget ran out",
+  "wiki_mrna": "skipped: the wire's time budget ran out",
   "wiki_vertical_farming": "skipped: the wire's time budget ran out",
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
   "wiki_perovskite": "skipped: the wire's time budget ran out",
@@ -3390,6 +3394,8 @@
   "wiki_digital_twin": "skipped: the wire's time budget ran out",
   "wiki_geothermal": "skipped: the wire's time budget ran out",
   "wiki_lidar": "skipped: the wire's time budget ran out",
+  "wiki_starlink": "skipped: the wire's time budget ran out",
+  "wiki_ebike": "skipped: the wire's time budget ran out",
   "wiki_neuralink": "skipped: the wire's time budget ran out",
   "meta": "skipped: the wire's time budget ran out",
   "jpm": "skipped: the wire's time budget ran out",
@@ -3417,6 +3423,16 @@
   "asml": "skipped: the wire's time budget ran out",
   "pg": "skipped: the wire's time budget ran out",
   "cvx": "skipped: the wire's time budget ran out",
+  "ibm": "skipped: the wire's time budget ran out",
+  "cat": "skipped: the wire's time budget ran out",
+  "sbux": "skipped: the wire's time budget ran out",
+  "qcom": "skipped: the wire's time budget ran out",
+  "nvo": "skipped: the wire's time budget ran out",
+  "ge": "skipped: the wire's time budget ran out",
+  "shop": "skipped: the wire's time budget ran out",
+  "sony": "skipped: the wire's time budget ran out",
+  "ups": "skipped: the wire's time budget ran out",
+  "uber": "skipped: the wire's time budget ran out",
   "ko": "skipped: the wire's time budget ran out",
   "hsi": "skipped: the wire's time budget ran out",
   "brk": "skipped: the wire's time budget ran out",
@@ -3440,6 +3456,8 @@
   "usdkrw": "skipped: the wire's time budget ran out",
   "usdzar": "skipped: the wire's time budget ran out",
   "usdtry": "skipped: the wire's time budget ran out",
+  "usdsgd": "skipped: the wire's time budget ran out",
+  "usdsek": "skipped: the wire's time budget ran out",
   "platinum": "skipped: the wire's time budget ran out",
   "soybeans": "skipped: the wire's time budget ran out",
   "cocoa": "skipped: the wire's time budget ran out",
@@ -3451,6 +3469,8 @@
   "cotton": "skipped: the wire's time budget ran out",
   "orange_juice": "skipped: the wire's time budget ran out",
   "oats": "skipped: the wire's time budget ran out",
+  "rice": "skipped: the wire's time budget ran out",
+  "heating_oil": "skipped: the wire's time budget ran out",
   "xrp": "skipped: the wire's time budget ran out",
   "solana": "skipped: the wire's time budget ran out",
   "news_election": "skipped: the wire's time budget ran out",
@@ -3526,6 +3546,7 @@
   "wiki_heat_pump": "skipped: the wire's time budget ran out",
   "wiki_space_tourism": "skipped: the wire's time budget ran out",
   "wiki_agi": "skipped: the wire's time budget ran out",
-  "wiki_carbon_capture": "skipped: the wire's time budget ran out"
+  "wiki_carbon_capture": "skipped: the wire's time budget ran out",
+  "news_outbreak": "skipped: the wire's time budget ran out"
  }
 }
