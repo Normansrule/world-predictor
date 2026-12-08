@@ -122,7 +122,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 200 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain, and PepsiCo, TSMC, orange juice, the dollar in South African rand, famine and border disputes in the news, digital twins, geothermal energy, and Madrid weather and rain; Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the dollar in Turkish lira, oats, disease outbreaks in the news, lidar, and Cairo weather on 2 December), every one fetched from free open data, forecast by the same
+  the weather and the planet: 220 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain, and PepsiCo, TSMC, orange juice, the dollar in South African rand, famine and border disputes in the news, digital twins, geothermal energy, and Madrid weather and rain; Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the dollar in Turkish lira, oats, disease outbreaks in the news, lidar, and Cairo weather on 2 December; IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the dollar in Singapore dollars, rice, tourism in the news, Starlink, and Buenos Aires weather on 6 December; GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes and Nairobi weather on 8 December), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -1130,7 +1130,7 @@ page starts with its call and its last ten calls, right or wrong.
 
 ### Call It: the game
 
-<img src="docs/assets/app-play-round.png" alt="A Call It round after the reveal: strikes and walkouts in the news, August to September 2024, the hidden four weeks drawn in green as a spike, Right! Streak ×1.5 +213, each machine's call ticked below, Pip the mascot cheering Combo! and a card about the stretch" width="100%">
+<img src="docs/assets/app-play-round.png" alt="A Call It round after the reveal: heatwaves in the news, October to November 2021, the hidden four weeks drawn in red as it fell 37%, Right! +142, each machine's call ticked or crossed, and Pip the bunny smiling with both arrow ears pointing down, the way the chart went" width="100%">
 
 **Call It** (key <kbd>G</kbd>, first in the menu) turns the project's own question into a game: can you
 read where something is heading better than the machines? Each round is a real stretch of a real
@@ -1161,9 +1161,15 @@ beat.
 - **History cards**: after every reveal, the dates appear with what was going on in the world around
   them (the COVID crash, the 2022 rate hikes, the DeepSeek shock, Liberation Day tariffs and about forty
   more well-documented events), or, if nothing famous happened, what the stretch itself did.
-- **Pip**: the game's own mascot, a small purple tile with an up-arrow antenna, drawn in SVG for this
-  project. Pip hops when you are right, gasps when you beat the machines and sighs when you miss, with
-  a short line each time. Pip never nags: no "don't lose your streak", no countdowns to come back.
+- **Pip**: the game's own mascot, a round little bunny in a purple scarf, drawn in SVG for this
+  project. Pip's ears are the arrows: an ear standing up carries a green up-arrow, a floppy ear a red
+  down-arrow. Waiting for your call, one ear is up and one is down; after each reveal both ears point
+  the way the chart really went. Pip hops when you are right, gasps when you beat the machines and
+  sighs when you miss, with a short line each time. Pip never nags: no "don't lose your streak", no
+  countdowns to come back.
+- **Pip's wardrobe**: each level up unlocks something for Pip to wear (a flower crown, a party hat,
+  reading glasses, headphones, a bow tie and a golden crown). Pick one in the lobby and Pip wears it in
+  every round. It is only for fun: nothing to buy, and it never changes a score.
 - **Honest ranks**: the end screen puts you on a podium with TimesFM, Seldon and Radiant on the same
   rounds, says what share of pure coin flippers you beat (the exact binomial chance), and where the
   score sits among your own earlier runs at that stage. The site is static, so there is no table of
@@ -1197,7 +1203,11 @@ shortcuts panel.
 The **Stocks** tab (key <kbd>B</kbd>) is for stocks and stock indexes only. For each one it shows the
 call every method makes for **tomorrow, next week, next month and next year**, up or down, with that
 method's measured chance of being right on that stock at that distance, and a plain answer weighted by
-how far each method's record is above a coin flip. A scoreboard ranks every method across all stocks.
+how far each method's record is above a coin flip. A scoreboard ranks every method across all stocks,
+and **every stock at a glance** puts the plain answer for all of them in one table, with the best past
+hit rate behind each answer and how many methods agree, beside a small chart of what each stock
+really did over the past three months; pick a row to see every method. The tab
+remembers your stock and distance in this browser.
 
 The methods are TimesFM, Seldon and Radiant beside the well-known quant rules, each in its textbook
 form and run day by day with no peeking at later prices: **always up**, the **random walk with drift**,
@@ -2407,7 +2417,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**111 of 113 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**116 of 118 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2447,7 +2457,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 48/48</summary>
+<details><summary><b>🚀 New technologies</b> · 53/53</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2497,6 +2507,11 @@ World Predictor is Apache-2.0).
 - [x] Charts with each forecaster's 80% spread, and past calls beside the newest forecast
 - [x] Call It as an arcade on the past only: Pip, stages, against-the-crowd bonus, history cards, honest ranks, ZzFX sound
 - [x] 200 series: Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the Turkish lira, oats, disease-outbreak news, lidar, Cairo weather
+- [x] Pip redrawn as a bunny whose ears are the up and down arrows, and every stock at a glance on the Stocks desk
+- [x] 210 series: IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the Singapore dollar, rice, tourism news, Starlink, Buenos Aires weather
+- [x] Pip's wardrobe (outfits earned by levelling up), the past three months beside every stock, and a phone fix on Markets
+- [x] Sealed ledgers read back exactly as written, so an untouched batch can never read as "changed" (the cause of the failed 7 December run)
+- [x] 220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes, Nairobi weather
 
 </details>
 

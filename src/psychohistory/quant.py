@@ -53,9 +53,9 @@ START = pd.Timestamp("2018-01-01")  # the first scored call: every rule has a ye
 SHRINK = 60  # a market's own hit rate is pulled toward all markets' by this many calls
 GARCH = (0.08, 0.90)  # standard GARCH(1,1) alpha and beta (RiskMetrics-like persistence)
 ARIMA_WINDOW = 504  # two years of daily changes for the AR(1) fit
-FX = {"eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl", "usdkrw", "usdzar", "usdtry"}
+FX = {"eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl", "usdkrw", "usdzar", "usdtry", "usdsgd", "usdsek"}
 COMMODITIES = {"gold", "silver", "oil_wti", "oil_brent", "copper", "natgas", "wheat", "corn", "platinum", "soybeans", "cocoa",
-               "coffee", "sugar", "palladium", "cattle", "cotton", "orange_juice", "oats"}
+               "coffee", "sugar", "palladium", "cattle", "cotton", "orange_juice", "oats", "rice", "heating_oil"}
 CRYPTO = {"bitcoin", "ethereum", "xrp", "solana"}
 RATES = {"us10y", "tlt", "vix"}
 

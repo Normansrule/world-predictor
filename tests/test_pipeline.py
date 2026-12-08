@@ -946,6 +946,24 @@ def test_sealed_batches_are_fingerprinted_and_edits_are_caught(tmp_path):
     assert len(entries) == 5
 
 
+def test_ledger_reads_back_the_floats_it_wrote_so_an_untouched_batch_stays_ok(tmp_path):
+    """pandas' default float parser can land one unit in the last place off the digits in the file. On a
+    value sitting on a rounding edge of the fingerprint (2297.4365144999997 reads back as 2297.4365145)
+    that made Radiant's untouched 6 December batch read as "changed" and stopped the nightly run."""
+    spec = SeriesSpec("demo", "markets", "yahoo", freq="B", horizon=3)
+    rows = ledger.predict([spec], {"demo": synthetic(60, freq="B")}, NaiveForecaster(), made_on=date(2026, 12, 6))
+    rows["q50"] = rows["point"] = 2297.4365144999997
+    rows["q90"] = 30.315431594848636  # a value the default parser also nudges
+    path, seals = tmp_path / "ledger.csv", tmp_path / "seals.csv"
+    entries = ledger.append(rows, path)
+    ledger.write_seals(entries, seals, today="2026-12-06")
+    assert list(ledger.verify(ledger.load(path), seals)["status"]) == ["ok"]
+    before = path.read_text()
+    ledger.append(ledger.predict([spec], {"demo": synthetic(70, freq="B")}, NaiveForecaster(), made_on=date(2026, 12, 7)), path)
+    assert path.read_text().startswith(before)  # older rows are rewritten byte for byte, not nudged
+    assert list(ledger.verify(ledger.load(path), seals)["status"]) == ["ok"]
+
+
 def test_head_to_head_counts_series_won_on_the_same_windows():
     rows = []
     for k, (domain, edge) in enumerate([("news", 0.5), ("news", 0.8), ("markets", 1.2)]):
@@ -2851,6 +2869,7 @@ def test_stocks_desk_shows_every_method_with_its_record_and_says_so_plainly():
     script = "global.window = {}; require(process.argv[1]); const C = window.WPStocks.consensus; console.log(JSON.stringify([C({}, JSON.parse(process.argv[2]), 'day'), C({}, {cells: {}}, 'day')]));"
     out = json.loads(subprocess.run(["node", "-e", script, str(root / "site" / "app" / "js" / "stocks.js"), json.dumps(s)], capture_output=True, text=True, check=True).stdout)
     assert out[0]["dir"] == -1 and out[0]["share"] == pytest.approx(0.10 / 0.15)  # a 48% rule gets no vote
+    assert out[0]["best"] == pytest.approx(0.60) and (out[0]["agree"], out[0]["of"]) == (2, 3)
     assert out[1] == {"dir": 0, "share": 0.5}
 
 
@@ -2880,7 +2899,7 @@ def test_charts_carry_each_forecasters_spread_and_the_forecast_shows_their_past_
 
 def test_call_it_is_past_only_with_pip_stages_crowd_bonus_history_cards_and_honest_ranks():
     """Call It deals only stretches of the past and reveals them at once (the old calls on the real
-    future are gone, and old saved ones are dropped). Pip is drawn in plain SVG; history cards match
+    future are gone, and old saved ones are dropped). Pip, a bunny drawn in plain SVG, points both ears the way a chart went; history cards match
     real events by date and topic; "coin flippers beaten" is the exact binomial share; podium places
     share ties; split-decision rounds are the ones where the machines disagreed."""
     import json
@@ -2913,9 +2932,13 @@ console.log(JSON.stringify({
   self: [A.selfRank(500, [100, 500, 900, 200]), A.selfRank(1, [])],
   covid, quiet: quiet.length, fact: A.stretchFact(R),
   pip: ['idle', 'happy', 'wow', 'sad', 'think'].map((m) => A.pip(m).startsWith('<svg')),
+  ears: [A.pip('happy'), A.pip('sad'), A.pip('idle'), A.pip('sad', 96, 1)].map((svg) => (svg.match(/#2fcf8b/g) || []).length).map((n, i) => n),
   split: [T.split(J, { li: 0, end: 9 }), T.split({ ...J, m: { 'timesfm-2.5': J.m['timesfm-2.5'], seldon: [None] * 10 } }, { li: 0, end: 9 })],
   stages: T.STAGES.map((s) => [s.key, s.lvl]), combo: [0, 3, 5, 8].map(T.comboOf), zz: typeof window.zzfx,
   lines: Object.values(A.LINES).flat().filter((l) => /don't lose|hurry back|last chance/i.test(l)).length,
+  wear: A.OUTFITS.map((o) => [o.key, o.lvl, A.pip('happy', 96, 0, o.key).length > A.pip('happy', 96, 0, 'none').length]),
+  dressed: [A.dress('crown'), /crown/.test(A.pip('idle')), A.dress('nonsense'), /pp-crown/.test(A.pip('idle'))],
+  wearable: [T.wearable('crown', 0), T.wearable('flower', 0), T.wearable('flower', 120), T.wearable('none', 0)],
 }));
 """.replace("None", "null")
     out = json.loads(subprocess.run(["node", "-e", script, str(root), json.dumps(J)], capture_output=True, text=True, check=True).stdout)
@@ -2924,6 +2947,10 @@ console.log(JSON.stringify({
     assert out["pod"] == [["Radiant", 1], ["You", 2], ["TimesFM", 2], ["Seldon", 4]]
     assert out["self"] == [0.625, None]
     assert set(out["covid"]) <= {"2020-02-24", "2020-03-11", "2020-03-23"} and len(out["covid"]) == 2 and out["quiet"] == 0 and "3.0×" in out["fact"] and "2021-01-03" in out["fact"]
-    assert all(out["pip"]) and out["split"] == [True, False] and out["zz"] == "function" and out["lines"] == 0
+    assert all(out["pip"]) and out["ears"] == [2, 0, 1, 2] and out["split"] == [True, False] and out["zz"] == "function" and out["lines"] == 0
     assert out["stages"][0] == ["warm", 0] and [s for s, lvl in out["stages"] if lvl > 0] == ["split", "hard", "marathon"]
     assert out["combo"] == [1, 1.5, 2, 3]
+    # Pip's wardrobe: each outfit draws something, unlocks in level order, and only what you've earned
+    assert out["wear"][0] == ["none", 0, False] and all(w[2] for w in out["wear"][1:])
+    assert [w[1] for w in out["wear"]] == sorted(w[1] for w in out["wear"])
+    assert out["dressed"] == ["crown", True, "none", False] and out["wearable"] == [False, False, True, True]

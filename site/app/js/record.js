@@ -10,9 +10,9 @@
     "chronos-bolt": "Chronos-Bolt", "auto-ets": "AutoETS", ensemble: "Ensemble" };
   const dayShort = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ day: "numeric", month: "short" }), dayLong = (window.WPDate || ((o) => (s) => new Date(String(s).slice(0, 10) + "T12:00:00Z").toLocaleDateString(undefined, o)))({ weekday: "short", day: "numeric", month: "short", year: "numeric" });
   const day = (s, long) => (long ? dayLong(s) : dayShort(s));
-  const move = (c) => (c >= 0 ? "+" : "−") + Math.abs(c * 100).toFixed(Math.abs(c) < 0.1 ? 1 : 0) + "%";
+  const move = (c) => c == null ? "" : (c >= 0 ? "+" : "−") + Math.abs(c * 100).toFixed(Math.abs(c) < 0.1 ? 1 : 0) + "%";
   // Temperatures change by degrees, not percent; everything else by percent.
-  const change = (c) => (c[9] === "temp" ? (c[10] >= 0 ? "+" : "−") + Math.abs(c[10]).toFixed(1) + "°C"
+  const change = (c) => (c[9] === "temp" || c[9] === "rain") && c[10] == null ? "" : (c[9] === "temp" ? (c[10] >= 0 ? "+" : "−") + Math.abs(c[10]).toFixed(1) + "°C"
     : c[9] === "rain" ? c[10].toFixed(1) + " mm" : move(c[5]));
   // The three forecasters drawn against what happened, each in its own colour, every time.
   // A level in its own units, precise enough to check: 5,812 not 6k; °C and mm where they apply.

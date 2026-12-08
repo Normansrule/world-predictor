@@ -55,7 +55,7 @@ QUERIES = {
     "wiki_solid_state_battery": '"solid-state battery"', "wiki_synthetic_diamond": '("lab-grown diamond" OR "lab-grown diamonds")',
     "pep": "PepsiCo", "tsm": '(TSMC OR "Taiwan Semiconductor")', "usdzar": '("South African rand" OR "South African Reserve Bank")', "orange_juice": '"orange juice prices"',
     "hd": '"Home Depot"', "ma": "Mastercard", "asml": "ASML", "pg": '"Procter & Gamble"', "cvx": "Chevron", "usdtry": '("Turkish lira" OR "Turkey central bank")', "oats": '"oat prices"',
-    "wiki_lidar": "lidar",
+    "wiki_lidar": "lidar", "ibm": "IBM", "cat": "Caterpillar", "sbux": "Starbucks", "qcom": "Qualcomm", "nvo": "Novo Nordisk", "ge": "GE Aerospace", "shop": "Shopify", "sony": "Sony", "ups": "UPS", "uber": "Uber", "usdsgd": '"Singapore dollar"', "usdsek": '"Swedish krona"', "rice": '"rice prices"', "heating_oil": '"heating oil"', "wiki_starlink": "Starlink", "wiki_ebike": '"e-bike"',
     "wiki_digital_twin": '"digital twin"', "wiki_geothermal": '"geothermal"',
 }
 FIRST = ("news", "politics", "tech")  # the world event predictor's topics come before markets

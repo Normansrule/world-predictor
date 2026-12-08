@@ -51,6 +51,9 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (e) {} }
   let P = load();
   const level = (xp) => { let n = 0, need = 120; while (xp >= need && n < LEVELS.length - 1) { xp -= need; n++; need = Math.round(need * 1.45); } return { n, name: LEVELS[n], into: xp, need }; };
+  // Pip's outfit: only one you have unlocked, so a level lost (a cleared browser) falls back to plain Pip.
+  const wearable = (k) => { const o = A().OUTFITS.find((x) => x.key === k); return !!o && level(P.xp).n >= o.lvl; };
+  const putOn = () => A().dress(wearable(P.outfit) ? P.outfit : "none");
 
   // ---------- sound: a few synthesised notes, no files ----------
   const Sound = {
@@ -246,7 +249,7 @@
     const hidden = o.reveal ? "" : `<g class="q"><rect x="${zx}" y="${T - 6}" width="${zw}" height="${H - T - B + 6}" rx="10" class="hz"/>
       <text x="${zx + zw / 2}" y="${(H - B + T) / 2 + 16}" class="qm">?</text><text x="${zx + zw / 2}" y="${H - B - 10}" class="ql">hidden</text></g>`;
     const eye = o.eye != null ? `<line x1="${zx}" x2="${X(n - 1) + 8}" y1="${Y(o.eye)}" y2="${Y(o.eye)}" class="yl"/><circle cx="${X(n - 1)}" cy="${Y(o.eye)}" r="10" class="yd grab"/><text x="${X(n - 1) - 14}" y="${Y(o.eye) - 14}" class="yt" text-anchor="end">${num(o.eye)}</text>` : "";
-    const dir = o.dir ? `<path d="M${zx + 18},${nowY} l${zw * 0.55},${-o.dir * Math.min(70, (H - T - B) * 0.25)}" class="arrow" marker-end="url(#pl-ah)"/>` : "";
+    const dir = o.dir ? `<path d="M${zx + 18},${nowY} L${zx + 18 + zw * 0.55},${Math.min(H - B - 8, Math.max(T + 8, nowY - o.dir * Math.min(70, (H - T - B) * 0.25)))}" class="arrow" marker-end="url(#pl-ah)"/>` : "";  // kept inside the plot
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(R.title)}: the last ${R.ctx.length} values, ending hidden" class="pl-svg">
       <defs><linearGradient id="pl-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--you)" stop-opacity=".34"/><stop offset="1" stop-color="var(--you)" stop-opacity="0"/></linearGradient>
       <pattern id="pl-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" class="ht"/></pattern>
@@ -254,7 +257,7 @@
       ${grid}<path d="${area}" fill="url(#pl-area)" class="ar"/><path d="${ctxD}" class="cl"/>
       ${hidden}<line x1="${zx}" x2="${zx}" y1="${T - 6}" y2="${H - B}" class="now"/>${dir}${answer}${eye}
       <circle cx="${zx}" cy="${nowY}" r="5" class="nd"/><circle cx="${zx}" cy="${nowY}" r="5" class="np"/>
-      <text x="${zx - 8}" y="${H - 8}" text-anchor="end" class="xl">now · ${num(R.last)}</text>${W < 560 ? "" : `<text x="${X(n - 1)}" y="${H - 8}" text-anchor="end" class="xl">${R.days >= 10 ? `about ${Math.round(R.days / 7)} weeks later` : `${R.days} days later`}</text>`}</svg>`;
+      <text x="${zx - 8}" y="${H - 8}" text-anchor="end" class="xl">now · ${num(R.last)}</text>${W < 560 || zw < 170 ? "" : `<text x="${X(n - 1)}" y="${H - 8}" text-anchor="end" class="xl">${R.days >= 10 ? `about ${Math.round(R.days / 7)} weeks later` : `${R.days} days later`}</text>`}</svg>`;
   }
   function domainOf(R, withAnswer) {
     const v = R.ctx.map((p) => p[1]);
@@ -381,7 +384,7 @@
   }
 
   const comboOf = (k) => (k >= 8 ? 3 : k >= 5 ? 2 : k >= 3 ? 1.5 : 1);
-  const A = () => window.WPArcade || { pip: () => "", say: () => "", card: () => "", coinBeat: () => 0.5, selfRank: () => null, podium: (r) => r.map((x, i) => ({ name: x[0], right: x[1], place: i + 1, key: x[2] })), rankName: () => "" };
+  const A = () => window.WPArcade || { pip: () => "", OUTFITS: [], dress: () => "none", say: () => "", card: () => "", coinBeat: () => 0.5, selfRank: () => null, podium: (r) => r.map((x, i) => ({ name: x[0], right: x[1], place: i + 1, key: x[2] })), rankName: () => "" };
   function next() {
     if (G.phase !== "reveal") return;
     Sound.click();
@@ -474,7 +477,7 @@
     const sub = R.kind === "eye" ? `You said ${num(G.eye)}; it was ${num(R.end)}.` : v.timeout ? "No call made." : `You said ${G.dir > 0 ? "higher" : "lower"}${v.conf > 1 ? `, ${CONF[v.conf - 1][1].toLowerCase()}` : ""}.`;
     return `<div class="pl-ctl rev"><div class="pl-verdict ${v.right ? "up" : "down"}${v.crowd ? " crowd" : ""}"><b>${title}</b><span>${v.pts >= 0 ? "+" : "−"}${Math.abs(v.pts)}</span>${v.bonus ? `<em class="pl-bonus">incl. +${v.bonus} against the crowd</em>` : ""}</div><p class="pl-sub">${esc(sub)}</p>
       <div class="pl-chips">${chips}</div>
-      <div class="pl-pip-row small"><div class="pl-pip">${A().pip(v.mood, 64)}</div><p class="pl-bubble">${esc(v.line)}</p></div>
+      <div class="pl-pip-row small"><div class="pl-pip">${A().pip(v.mood, 84, R.up)}</div><p class="pl-bubble">${esc(v.line)}</p></div>
       ${A().card(R, day)}
       <button class="pl-go" data-act="next">${G.i + 1 < G.rounds.length ? "Next round" : "See your score"} <kbd>Enter</kbd></button></div>`;
   }
@@ -516,6 +519,7 @@
           <h3 class="pl-h3">Up or down, right so far</h3>${life}${edge()}
           <h3 class="pl-h3">Your last runs</h3>${runs()}
           <p class="pl-note">Same windows, same blind spot: the models forecast each one from only the data before it.</p></section>
+        <section class="card pl-card pl-wide"><header class="ph"><h2>Pip's wardrobe</h2><span class="pm">new outfits as you level up · just for fun</span></header><div class="pl-wardrobe" role="group" aria-label="Pip's outfit">${wardrobe()}</div></section>
         <section class="card pl-card pl-wide"><header class="ph"><h2>Badges</h2><span class="pm">${Object.keys(P.badges).filter((k) => BADGES.some((b) => b[0] === k)).length} of ${BADGES.length}</span></header><div class="pl-badges">${badges}</div></section>
         <section class="card pl-card pl-wide"><header class="ph"><h2>How to play</h2></header><ol class="pl-how">
           <li><b>Read the chart.</b> Real days of a market, a news topic, a technology or the weather. The dates stay hidden until the reveal, so hindsight can't help.</li>
@@ -523,10 +527,16 @@
           <li><b>Build a combo.</b> Three right in a row is ×1.5, five is ×2, eight is ×3.</li>
           <li><b>Go against the crowd.</b> Right when at least two of the three machines were wrong: +100 for each one that missed, +250 when all three did.</li>
           <li><b>Bullseye rounds</b> ask for a number: drag the dot to where you think it ends. Beat the machines' error for extra points.</li>
+          <li><b>Meet Pip.</b> The game's bunny. An ear standing up carries a green up-arrow, a floppy ear a red down-arrow: after each reveal both ears point the way the chart really went. Level up to unlock outfits for Pip in the wardrobe.</li>
           <li><b>Read the history card.</b> After each reveal, what was going on in the world around those dates.</li>
           <li>Keys: <kbd>←</kbd> lower, <kbd>→</kbd> higher, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> how sure, <kbd>Enter</kbd> next.</li></ol>
           <p class="pl-note">How you rank is measured against things that really exist here: the three machines on the same rounds, everyone who would flip a coin, and your own earlier runs. There is no server, so there is no table of other players.</p></section>
       </div></div>`;
+  }
+  function wardrobe() {
+    const on = wearable(P.outfit) ? P.outfit : "none";
+    return A().OUTFITS.map((o) => { const open = wearable(o.key);
+      return `<button class="pl-outfit ${open ? "" : "locked"}" data-outfit="${o.key}" aria-pressed="${o.key === on}" ${open ? "" : `aria-disabled="true" title="Unlocks at level ${o.lvl + 1}"`}>${A().pip(open && o.key === on ? "happy" : "idle", 64, 0, o.key)}<b>${esc(o.name)}</b><small>${open ? (o.key === on ? "wearing" : "try it on") : `🔒 level ${o.lvl + 1}`}</small></button>`; }).join("");
   }
   // Where you beat the machines: your up-or-down record by area against TimesFM and Seldon on the same rounds.
   function edge() {
@@ -571,6 +581,7 @@
       <h1 class="pl-final"><b data-final>0</b><small>points${G.newBest ? " · new best!" : ""}</small></h1><div class="pl-sqs">${sq}</div>
       ${vsLine}<p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p>${ranks}<div class="pl-vsw">${rows}</div>
       <div class="pl-level slim"><div class="pl-lv"><b>${L.n + 1}</b><small>level</small></div><div><p><b>+${G.gain} XP</b>${up ? ` · level up: <b>${esc(L.name)}</b>` : ` · ${esc(L.name)}`}</p><i class="pl-xp"><s data-xp="${L.into / L.need}"></s></i></div></div>
+      ${up ? A().OUTFITS.filter((o) => o.lvl > G.before.n && o.lvl <= L.n).map((o) => `<p class="pl-unlock">New for Pip: <b>${esc(o.name)}</b>. Try it on in Pip's wardrobe.</p>`).join("") : ""}
       ${fresh ? `<div class="pl-badges">${fresh}</div>` : ""}
       <div class="pl-cta"><button class="pl-go" data-act="again">Play again <kbd>Enter</kbd></button><button class="pl-ghost" data-act="challenge" title="A link to these exact rounds, with your score to beat">Challenge a friend</button><button class="pl-ghost" data-act="share">Share</button><button class="pl-ghost" data-act="lobby">Back</button></div>
       ${review()}
@@ -598,8 +609,9 @@
   }
   function paint() {
     if (!root) return;
+    putOn();
     if (G.screen === "lobby") root.innerHTML = lobby();
-    else if (G.screen === "load") root.innerHTML = `<div class="pl-load card"><div class="pl-spin"></div><p>Dealing real charts…</p></div>`;
+    else if (G.screen === "load") root.innerHTML = `<div class="pl-load card"><div class="pl-pip">${A().pip("think", 88)}</div><p>Pip is dealing real charts…</p></div>`;
     else if (G.screen === "empty") root.innerHTML = `<div class="empty"><b>No rounds to deal.</b>Call It reads the race files, which load with the app online. <button class="pl-ghost" data-act="lobby">Back</button></div>`;
     else if (G.screen === "end") root.innerHTML = endView();
     else {
@@ -650,6 +662,7 @@
     if (b.dataset.conf) { G.conf = +b.dataset.conf; Sound.click(); root.querySelectorAll("[data-conf]").forEach((x) => x.setAttribute("aria-checked", String(+x.dataset.conf === G.conf))); return; }
     if (b.dataset.dir) return call(+b.dataset.dir);
     if (b.dataset.stage) { const st = stageOf(b.dataset.stage); if (!unlocked(st)) { Sound.wrong(); return; } P.stage = st.key; save(); Sound.click(); paint(); return; }
+    if (b.dataset.outfit) { if (!wearable(b.dataset.outfit)) { Sound.wrong(); return; } P.outfit = b.dataset.outfit; save(); putOn(); Sound.click(); paint(); return; }
     if (b.dataset.topic) { P.topic = b.dataset.topic; save(); Sound.click(); root.querySelectorAll("[data-topic]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.topic === P.topic))); return; }
     if (act === "relaxed") { P.relaxed = !P.relaxed; save(); Sound.click(); b.setAttribute("aria-pressed", String(!P.relaxed)); b.textContent = P.relaxed ? "No timer" : "Timer on"; return; }
     if (act === "quick" || act === "again") return startRun(act === "again" && G.mode !== "vs" ? G.mode : "quick");
@@ -701,5 +714,5 @@
     if (G.screen === "round" && G.phase === "call") { paint(); clock(); } else paint();
   }
 
-  window.WPPlay = { render, _test: { windows, build, domainOf, level, rng, hash, pool, dealKeys, readChallenge, b64, split, STAGES, comboOf } };
+  window.WPPlay = { render, _test: { wearable: (k, xp) => { const o = A().OUTFITS.find((x) => x.key === k); return !!o && level(xp).n >= o.lvl; }, windows, build, domainOf, level, rng, hash, pool, dealKeys, readChallenge, b64, split, STAGES, comboOf } };
 })();

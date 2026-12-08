@@ -399,6 +399,31 @@
           "title": "200 series: Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the Turkish lira, oats, disease-outbreak news, lidar, Cairo weather",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Pip redrawn as a bunny whose ears are the up and down arrows, and every stock at a glance on the Stocks desk",
+          "done": true,
+          "evidence": "site/app/js/arcade.js"
+        },
+        {
+          "title": "210 series: IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the Singapore dollar, rice, tourism news, Starlink, Buenos Aires weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Pip's wardrobe (outfits earned by levelling up), the past three months beside every stock, and a phone fix on Markets",
+          "done": true,
+          "evidence": "site/app/js/arcade.js"
+        },
+        {
+          "title": "Sealed ledgers read back exactly as written, so an untouched batch can never read as \"changed\" (the cause of the failed 7 December run)",
+          "done": true,
+          "evidence": "src/psychohistory/ledger.py"
+        },
+        {
+          "title": "220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes, Nairobi weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
         }
       ]
     },

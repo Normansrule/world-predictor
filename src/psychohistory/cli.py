@@ -496,7 +496,7 @@ def cmd_verify(args) -> None:
     seals = args.ledger.parent / ledger.SEALS.name
     if entries is None:
         raise SystemExit(f"No ledger at {args.ledger}.")
-    raw = pd.read_csv(args.ledger)  # the file as written, not renamed for display
+    raw = ledger.load(args.ledger)  # the file as written, not renamed for display
     checks = [("forecast", ledger.verify(raw, seals), seals), ("volatility", _vol_seals(args), _vol_path(args, "seals")),
               ("event", _event_seals(args), _event_path(args, "seals")),
               ("betting", (_bets(args) or {}).get("seals"), _bet_path(args, "seals"))]
@@ -668,7 +668,7 @@ def _payload(args, demo: bool = False) -> dict | None:
     specs = [s for s in catalog.CATALOG if s.id in ids]
     status = args.out_dir / "run_status.json"
     run = json.loads(status.read_text()) if status.exists() else None
-    seals = ledger.verify(pd.read_csv(args.ledger), args.ledger.parent / ledger.SEALS.name) if args.ledger.exists() else None
+    seals = ledger.verify(ledger.load(args.ledger), args.ledger.parent / ledger.SEALS.name) if args.ledger.exists() else None
     vol = {"summary": read(args.out_dir / "vol_summary.csv"), "ledger": volatility.read(_vol_path(args, "ledger")),
            "scored": volatility.read(_vol_path(args, "scored")), "seals": _vol_seals(args)}
     data = _load(specs, args.data_dir)

@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import ledger
 from .catalog import SeriesSpec
 
 GARCH = "garch"
@@ -307,14 +308,14 @@ def append(rows: pd.DataFrame, path: Path = VOL_LEDGER) -> pd.DataFrame:
     """Add a batch to the volatility ledger (a same-day re-run replaces that day's rows)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.stat().st_size > 1:
-        rows = pd.concat([pd.read_csv(path), rows], ignore_index=True)
+        rows = pd.concat([ledger.load(path), rows], ignore_index=True)
         rows = rows.drop_duplicates(["made_on", "model", "series_id", "horizon"], keep="last")
     rows.to_csv(path, index=False)
     return rows
 
 
 def read(path: Path) -> pd.DataFrame | None:
-    return pd.read_csv(path) if path.exists() and path.stat().st_size > 1 else None
+    return ledger.load(path) if path.exists() and path.stat().st_size > 1 else None
 
 
 def score(entries: pd.DataFrame | None, data: dict[str, pd.Series], freq_of: dict[str, str]) -> pd.DataFrame:

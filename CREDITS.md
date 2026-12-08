@@ -92,7 +92,7 @@ affiliated with or endorsed by Google.
 - **ZzFX** (Zuper Zmall Zound Zynth) by Frank Force (MIT) <https://github.com/KilledByAPixel/ZzFX>, version 1.4.0
   (the Micro edition), is shipped as `site/app/vendor/zzfx.js` with its full licence text. One change: the audio
   context is made on the first sound rather than when the file loads. It makes Call It's sound effects.
-- **Pip**, the Call It mascot, was drawn for this project from plain SVG shapes and is covered by this repository's
+- **Pip**, the Call It bunny mascot, was drawn for this project from plain SVG shapes and is covered by this repository's
   own licence.
 - **GSAP skills** by GreenSock (MIT) <https://github.com/greensock/gsap-skills>: the motion rules the wrapper follows
   (transform and opacity only, short entrances, reduced motion respected). No GSAP code is used.

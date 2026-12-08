@@ -23,7 +23,9 @@
     seldon: "Our own forecaster, now anchored to each stock's long-run drift.",
     radiant: "Our second forecaster, also anchored to the long-run drift.",
   };
-  const state = { id: null, frame: "month" };
+  const KEY = "wp-stocks-v1";  // remembers the chosen stock and distance in this browser only
+  const state = (() => { try { return Object.assign({ id: null, frame: "month" }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { id: null, frame: "month" }; } })();
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ id: state.id, frame: state.frame })); } catch (e) {} };
   let cache = null;
 
   function load() {
@@ -31,12 +33,19 @@
     return cache;
   }
 
-  function spark(vals) {
+  const price = (v) => Number(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // What a stock really did over the stretch its sparkline covers (about three months of trading days).
+  function moved(vals) {
+    if (!vals || vals.length < 2 || !vals[0]) return "";
+    const ch = vals[vals.length - 1] / vals[0] - 1;
+    return `<span class="st-moved ${ch >= 0 ? "u" : "d"}">${ch >= 0 ? "+" : "−"}${Math.abs(ch * 100).toFixed(1)}%</span>`;
+  }
+  function spark(vals, w = 160, h = 40) {
     if (!vals || vals.length < 2) return "";
-    const lo = Math.min(...vals), hi = Math.max(...vals), w = 160, h = 40;
+    const lo = Math.min(...vals), hi = Math.max(...vals);
     const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * w).toFixed(1)},${(h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6)).toFixed(1)}`).join(" ");
     const up = vals[vals.length - 1] >= vals[0];
-    return `<svg class="st-spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" style="stroke:var(--${up ? "up" : "down"})"/></svg>`;
+    return `<svg class="st-spark${w < 160 ? " mini" : ""}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" style="stroke:var(--${up ? "up" : "down"})"/></svg>`;
   }
 
   // The scoreboard: every method's hit rate over all stocks at one distance, with "always up" as the bar.
@@ -102,7 +111,9 @@
       if (v[0] > 0) up += w; else if (v[0] < 0) down += w;
     }
     if (up + down === 0) return { dir: 0, share: 0.5 };
-    return { dir: up >= down ? 1 : -1, share: Math.max(up, down) / (up + down) };
+    const dir = up >= down ? 1 : -1, same = Object.values(c).filter((v) => v[0] === dir);
+    // best: the best measured record among the methods calling that way, a real hit rate, not a vote count
+    return { dir, share: Math.max(up, down) / (up + down), best: Math.max(...same.map((v) => v[1] ?? 0)), agree: same.length, of: Object.keys(c).length };
   }
 
   function detail(p) {
@@ -111,12 +122,24 @@
     state.id = s.id;
     const heads = p.frames.map(([f, t]) => {
       const c = consensus(p, s, f);
-      return `<div class="st-h ${c.dir > 0 ? "u" : c.dir < 0 ? "d" : ""}"><span>${esc(t)}</span><b>${c.dir > 0 ? "▲ Up" : c.dir < 0 ? "▼ Down" : "–"}</b><small>${pct(c.share)} of the trusted vote</small></div>`;
+      return `<div class="st-h ${c.dir > 0 ? "u" : c.dir < 0 ? "d" : ""}"><span>${esc(t)}</span><b>${c.dir > 0 ? "▲ Up" : c.dir < 0 ? "▼ Down" : "–"}</b><small>${c.best ? `right ${pct(c.best)} of the time before · ` : ""}${c.agree ?? 0} of ${c.of ?? 0} methods agree</small></div>`;
     }).join("");
-    return `<div class="st-detail"><header><div><h3>${esc(s.title)}</h3><p>${Number(s.last).toLocaleString(undefined, { maximumFractionDigits: 2 })} on ${esc(s.date)}</p></div>${spark(s.spark)}</header>
+    return `<div class="st-detail"><header><div><h3>${esc(s.title)}</h3><p>${price(s.last)} on ${esc(s.date)} · ${moved(s.spark)} over about three months</p></div>${spark(s.spark)}</header>
       <div class="st-heads">${heads}</div>
       <div class="st-scroll">${grid(p, s)}</div>
       <p class="st-n">Each cell is the method's call (▲ up, ▼ down) and its chance of being right: how often that method was right on this stock at that distance since ${esc(p.since.slice(0, 4))}, pulled toward its all-stocks record when it has few calls. The small number is how many past calls that rests on. Bold cells are the best record in each column. The AI models were replayed on fewer days and have no one-year test yet.</p></div>`;
+  }
+
+  // All stocks in one table: the trusted vote at each distance, strongest month call first.
+  function glance(p) {
+    const rows = p.markets.map((s) => ({ s, v: p.frames.map(([f]) => consensus(p, s, f)) }));
+    const strength = (c) => c.dir * c.share;
+    const mi = Math.max(0, p.frames.findIndex(([f]) => f === state.frame));
+    rows.sort((a, b) => strength(b.v[mi]) - strength(a.v[mi]));
+    return `<table class="st-grid st-glance"><thead><tr><th>Stock</th><th>Last</th><th>Past 3 months</th>${p.frames.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map(({ s, v }) => `<tr data-sid="${esc(s.id)}" tabindex="0" class="${s.id === state.id ? "on" : ""}"><th>${esc(s.title)}</th><td>${price(s.last)}</td><td class="st-past">${spark(s.spark, 72, 22)}${moved(s.spark)}</td>
+        ${v.map((c) => `<td class="st-c ${c.dir > 0 ? "u" : c.dir < 0 ? "d" : ""}"><span class="st-a">${c.dir > 0 ? "▲" : c.dir < 0 ? "▼" : "–"}</span> ${pct(c.best)}<small>${c.agree ?? 0}/${c.of ?? 0} agree</small></td>`).join("")}</tr>`).join("")}
+    </tbody></table>`;
   }
 
   function render(root) {
@@ -132,7 +155,9 @@
         body.innerHTML = `
           <section class="st-sec"><div class="st-tabs" role="tablist">${p.frames.map(([f, t]) => `<button role="tab" data-f="${f}" aria-selected="${f === state.frame}">${esc(t)}</button>`).join("")}</div>
             ${verdict(p)}${board(p)}</section>
-          <section class="st-sec"><label class="st-pick">Stock <select>${p.markets.map((m) => `<option value="${esc(m.id)}"${m.id === state.id ? " selected" : ""}>${esc(m.title)}</option>`).join("")}</select></label>
+          <section class="st-sec"><h3 class="st-h3">Every stock at a glance</h3><div class="st-scroll">${glance(p)}</div>
+            <p class="st-n">Each cell is the plain answer for that stock at that distance (▲ up or ▼ down, weighing each method by how far its record is above a coin flip), the best past hit rate among the methods saying so, and how many of them agree. "Past 3 months" is what really happened, not a forecast. Pick a row to see every method.</p></section>
+          <section class="st-sec" id="st-one"><label class="st-pick">Stock <select>${p.markets.map((m) => `<option value="${esc(m.id)}"${m.id === state.id ? " selected" : ""}>${esc(m.title)}</option>`).join("")}</select></label>
             ${detail(p)}</section>
           <section class="st-sec st-notes"><h3>How to read this</h3>
             <p><b>Always up is the bar.</b> Stocks rose on ${pct(upOf("day"))} of days and ${pct(upOf("year"))} of years since ${esc(p.since.slice(0, 4))}. A method only knows something if it beats that.</p>
@@ -140,12 +165,17 @@
             <p><b>Crowd psychology is behavioral finance, nothing more.</b> It reads fear and greed from the VIX, herding from how many stocks move together, and overreaction from sharp recent moves. There is no "quantum psychology" in it; that is not an established science, so the app makes no such claim.</p>
             <p><b>Seldon and Radiant changed this round.</b> Their market calls are now anchored to each stock's long-run drift. Before, they were right less often than always up; now they are close to it. They still do not beat it.</p>
             <p>None of this is investment advice.</p></section>`;
-        body.querySelectorAll(".st-tabs button").forEach((b) => b.addEventListener("click", () => { state.frame = b.dataset.f; draw(); }));
-        body.querySelector(".st-pick select").addEventListener("change", (e) => { state.id = e.target.value; draw(); });
+        body.querySelectorAll(".st-tabs button").forEach((b) => b.addEventListener("click", () => { state.frame = b.dataset.f; keep(); draw(); }));
+        body.querySelector(".st-pick select").addEventListener("change", (e) => { state.id = e.target.value; keep(); draw(); });
+        body.querySelectorAll("[data-sid]").forEach((tr) => tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tr.click(); } }));
+        body.querySelectorAll("[data-sid]").forEach((tr) => tr.addEventListener("click", () => {
+          state.id = tr.dataset.sid; keep(); draw();
+          const one = body.querySelector("#st-one"); if (one) one.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        }));
       };
       draw();
     });
   }
 
-  window.WPStocks = { render, load, consensus };
+  window.WPStocks = { render, load, consensus, glance };
 })();

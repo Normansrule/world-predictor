@@ -94,9 +94,18 @@ def ensemble_rows(rows: pd.DataFrame, members: list[str], name: str = "ensemble"
     return combined[COLUMNS]
 
 
+def load(path: Path, **kw) -> pd.DataFrame:
+    """A sealed file read back exactly as written. pandas' default float parser can land one unit in the
+    last place away from the digits in the file, which (a) nudged every older row each time the ledger
+    was rewritten and (b) once in a while flips a value sitting on a rounding edge of the fingerprint,
+    so a batch nobody touched read as "changed" (Radiant's 6 December batch). Round-trip parsing gives
+    back the very floats that were written."""
+    return pd.read_csv(path, float_precision="round_trip", **kw)
+
+
 def read(path: Path) -> pd.DataFrame | None:
     """A ledger or scored file as written, or None if there is none yet (see ``name_by_maker``)."""
-    return name_by_maker(pd.read_csv(path)) if path.exists() and path.stat().st_size > 1 else None
+    return name_by_maker(load(path)) if path.exists() and path.stat().st_size > 1 else None
 
 
 def name_by_maker(rows: pd.DataFrame) -> pd.DataFrame:
@@ -114,7 +123,7 @@ def name_by_maker(rows: pd.DataFrame) -> pd.DataFrame:
 def append(rows: pd.DataFrame, path: Path = LEDGER) -> pd.DataFrame:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        existing = pd.read_csv(path)
+        existing = load(path)
         rows = pd.concat([existing, rows], ignore_index=True)
         # Re-running on the same day replaces that day's predictions instead of duplicating them.
         rows = rows.drop_duplicates(["made_on", "model", "series_id", "step"], keep="last")

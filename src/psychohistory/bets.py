@@ -170,7 +170,7 @@ def batch(markets: list[dict], made_on: str) -> pd.DataFrame:
 def read(path: Path) -> pd.DataFrame | None:
     if not path.exists() or path.stat().st_size <= 1:
         return None
-    return pd.read_csv(path, dtype={"market_id": str, "made_on": str, "end_date": str})
+    return ledger.load(path, dtype={"market_id": str, "made_on": str, "end_date": str})
 
 
 def append(rows: pd.DataFrame, path: Path = BET_LEDGER) -> pd.DataFrame:

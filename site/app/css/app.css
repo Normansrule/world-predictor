@@ -1995,18 +1995,36 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
 /* Call It arcade: Pip, stages, combo meter, against-the-crowd bonus, history cards, ranks. */
 .pip { display: block; overflow: visible; }
 .pip .pp-shadow { fill: #000; opacity: .18; }
-.pip .pp-stalk { stroke: #6f5ee8; stroke-width: 4; stroke-linecap: round; fill: none; }
-.pip .pp-arrow { stroke: #ffc85a; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.pip .pp-belly { fill: #fff; opacity: .2; }
-.pip .pp-line { stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.pip .pp-cheek { fill: #ff8fb1; opacity: .55; }
-.pip .pp-eye { fill: #fff; } .pip .pp-pupil { fill: #241b4d; } .pip .pp-glint { fill: #fff; }
-.pip .pp-lid, .pip .pp-brow, .pip .pp-mouth { stroke: #241b4d; stroke-width: 3.4; fill: none; stroke-linecap: round; }
-.pip .pp-open { fill: #241b4d; }
-.pip .pp-foot { fill: #5a4bd0; }
+.pip .pp-fur { fill: #fff6ee; } .pip .pp-tail { fill: #fff; }
+.pip .pp-line { stroke: #4a2f4f; stroke-width: 2.6; stroke-linejoin: round; }
+.pip .pp-inner { fill: #ffd3dc; }
+.pip .pp-belly { fill: #ffe6d4; }
+.pip .pp-scarf { fill: #7b6cf6; stroke: #4a2f4f; stroke-width: 2; stroke-linejoin: round; }
+.pip .pp-cheek { fill: #ff8fb1; opacity: .6; }
+.pip .pp-eye { fill: #2b1d36; } .pip .pp-glint { fill: #fff; }
+.pip .pp-nose { fill: #ff7d9c; stroke: #4a2f4f; stroke-width: 1.2; }
+.pip .pp-ink { stroke: #2b1d36; stroke-width: 3; fill: none; stroke-linecap: round; } .pip .pp-ink.thin { stroke-width: 2.2; }
+.pip .pp-open { fill: #8a2f4e; stroke: #2b1d36; stroke-width: 1.6; stroke-linejoin: round; } .pip .pp-tooth { fill: #fff; }
 .pip .pp-star { fill: #ffc85a; animation: pp-twinkle 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .pip .pp-drop { fill: #7cc7ff; } .pip .pp-dot { fill: var(--ink-3); }
+.pip .pp-vine { fill: none; stroke: #5fb98a; stroke-width: 2.4; stroke-linecap: round; }
+.pip .pp-hat { fill: #ffb347; } .pip .pp-stripe { stroke: #ff5d8f; stroke-width: 3.2; stroke-linecap: round; } .pip .pp-pom { fill: #ff5d8f; }
+.pip .pp-lens { fill: rgba(255, 255, 255, .22); stroke: #4a2f4f; stroke-width: 2.6; } .pip .pp-frame { fill: none; stroke: #4a2f4f; stroke-width: 2.6; stroke-linecap: round; }
+.pip .pp-band { fill: none; stroke: #4a2f4f; stroke-width: 6.5; stroke-linecap: round; } .pip .pp-cup { fill: #ff7d9c; }
+.pip .pp-bow { fill: #ff5d73; stroke-width: 2; }
+.pip .pp-crown { fill: #ffcc4d; } .pip .pp-gem { fill: #ff5d73; } .pip .pp-gem.g2 { fill: #2fcf8b; }
+/* Pip's wardrobe in the Call It lobby */
+.pl-wardrobe { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.pl-outfit { display: grid; justify-items: center; gap: 4px; padding: 10px 8px 12px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); font: inherit; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+.pl-outfit b { font-size: 13px; font-weight: 600; } .pl-outfit small { font: 500 11px var(--mono); color: var(--ink-2); }
+@media (hover: hover) { .pl-outfit:not(.locked):hover { transform: translateY(-2px); border-color: var(--you); } }
+.pl-outfit[aria-pressed="true"] { border-color: var(--you); box-shadow: 0 0 0 2px color-mix(in srgb, var(--you) 45%, transparent); }
+.pl-outfit.locked { cursor: not-allowed; } .pl-outfit.locked svg { filter: grayscale(1) brightness(.55); opacity: .7; }
+.pl-outfit:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+.pl-unlock { text-align: center; font-size: 14px; color: var(--ink-2); margin: 6px 0 0; } .pl-unlock b { color: var(--ink); }
 .pip .pp-bob { animation: pp-bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.pip .pp-ear > * { transform-box: view-box; }
+.pip-idle .pp-ear-l { animation: pp-wiggle 3.2s ease-in-out infinite; transform-origin: 45px 40px; transform-box: view-box; }
 .pip-happy .pp-bob { animation: pp-hop .7s cubic-bezier(.3,1.6,.5,1) 2; }
 .pip-wow .pp-bob { animation: pp-hop .55s cubic-bezier(.3,1.8,.5,1) 3; }
 .pip-sad .pp-bob { animation: pp-droop 1.4s ease-in-out 1 forwards; }
@@ -2015,6 +2033,7 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
 @keyframes pp-hop { 0% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(-14px) scale(.96, 1.05); } 60% { transform: translateY(0) scale(1.06, .94); } 100% { transform: translateY(0) scale(1, 1); } }
 @keyframes pp-droop { to { transform: translateY(3px) scale(1.03, .96); } }
 @keyframes pp-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes pp-wiggle { 0%, 80%, 100% { rotate: 0deg; } 86% { rotate: -7deg; } 92% { rotate: 5deg; } }
 @keyframes pp-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(20deg); opacity: .6; } }
 @media (prefers-reduced-motion: reduce) { .pip * { animation: none !important; } }
 .pl-pip-row { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
@@ -2048,3 +2067,9 @@ body.term::after { right: -25vmax; bottom: -30vmax; background: radial-gradient(
 .pl-ranks small { font-size: 11.5px; color: var(--ink-2); }
 .pl-vs.me span { font-weight: 700; }
 @media (max-width: 640px) { .pl-ranks { grid-template-columns: repeat(2, 1fr); } .pl-pip-row .pip { width: 72px; height: 72px; } }
+.st-h3 { margin: 0 0 8px; font-size: 15px; }
+.st-glance tbody tr { cursor: pointer; } .st-glance tbody tr:hover, .st-glance tbody tr.on { background: var(--panel-2); }
+.st-glance tbody th { width: auto; }
+.st-glance td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-spark.mini { width: 72px; height: 22px; vertical-align: middle; margin-right: 8px; } .st-spark.mini polyline { stroke-width: 1.6; }
+.st-moved { font: 500 12.5px var(--mono); } .st-moved.u { color: var(--up); } .st-moved.d { color: var(--down); }
