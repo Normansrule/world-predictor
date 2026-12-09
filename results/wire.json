@@ -1,6 +1,115 @@
 {
- "fetched": "2026-12-08T16:23Z",
+ "fetched": "2026-12-09T07:43Z",
  "topics": {
+  "news_famine": {
+   "query": "(famine OR \"food crisis\" OR \"food insecurity\")",
+   "articles": [
+    {
+     "title": "FG moves to ban growth - promoting drugs in animal feed - Blueprint Newspapers Limited",
+     "url": "https://blueprint.ng/fg-moves-to-ban-growth-promoting-drugs-in-animal-feed/",
+     "domain": "blueprint.ng",
+     "country": "Nigeria",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "Blue Ridge Regional Hospital highlights from 2026 , and plans for a bright 2027",
+     "url": "http://www.averyjournal.com/news/community/blue-ridge-regional-hospital-highlights-from-2026-and-plans-for-a-bright-2027/article_c1fe9665-1152-4a5d-a300-ae3132ae3f64.html",
+     "domain": "averyjournal.com",
+     "country": "United States",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "Elon Musk takes another swipe at Lewis Hamilton over hunger comments",
+     "url": "https://www.planetf1.com/news/elon-musk-takes-another-swipe-at-lewis-hamilton-over-hunger-comments",
+     "domain": "planetf1.com",
+     "country": "Australia",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "The weather this winter should terrify us",
+     "url": "https://www.michigandaily.com/opinion/columns/the-weather-this-winter-should-terrify-us/",
+     "domain": "michigandaily.com",
+     "country": "United States",
+     "seen": "2026-12-08T17:15Z"
+    },
+    {
+     "title": "KFFH campaign grows toward long - term sustainability | Bainbridge Island Review",
+     "url": "https://www.bainbridgereview.com/2026/12/08/kffh-campaign-grows-toward-long-term-sustainability/",
+     "domain": "bainbridgereview.com",
+     "country": "United States",
+     "seen": "2026-12-08T17:15Z"
+    },
+    {
+     "title": "Colombo Plan : Building the region common wealth of knowledge and opportunity | Print Edition",
+     "url": "https://www.sundaytimes.lk/261206/news/colombo-plan-building-the-regions-common-wealth-of-knowledge-and-opportunity-665997.html",
+     "domain": "sundaytimes.lk",
+     "country": "Sri Lanka",
+     "seen": "2026-12-06T04:15Z"
+    }
+   ],
+   "fetched": "2026-12-09T07:35Z"
+  },
+  "news_tourism": {
+   "query": "(tourism OR tourists OR \"travel boom\" OR overtourism)",
+   "articles": [
+    {
+     "title": "Delhi Eases Licensing Rules For Hotels , Clubs And Restaurants",
+     "url": "https://www.businessworld.in/article/delhi-eases-licensing-rules-for-hotels-clubs-and-restaurants-637375",
+     "domain": "businessworld.in",
+     "country": "India",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "I know Im innocent : Thai teen murder accused",
+     "url": "https://www.nynganobserver.com.au/story/9405738/i-know-im-innocent-thai-teens-murder-accused/",
+     "domain": "nynganobserver.com.au",
+     "country": "Australia",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "The luxury Lake District hotel that could sell for £2m | The Westmorland Gazette",
+     "url": "https://www.thewestmorlandgazette.co.uk/news/26798886.luxury-lake-district-hotel-sell-2m/",
+     "domain": "thewestmorlandgazette.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "I know Im innocent : Thai teen murder accused",
+     "url": "https://www.greatlakesadvocate.com.au/story/9405738/i-know-im-innocent-thai-teens-murder-accused/",
+     "domain": "greatlakesadvocate.com.au",
+     "country": "Australia",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "Government and business agree 2027 priorities to turn stability into scaled impact , with urgent focus on inclusive growth and jobs",
+     "url": "https://www.sagoodnews.co.za/government-and-business-agree-2027-priorities-to-turn-stability-into-scaled-impact-with-urgent-focus-on-inclusive-growth-and-jobs/",
+     "domain": "sagoodnews.co.za",
+     "country": "South Africa",
+     "seen": "2026-12-09T06:30Z"
+    },
+    {
+     "title": "I Got Inside Mamdani  Tax the Rich  Rally - Business Insider",
+     "url": "https://www.businessinsider.com/zohran-mamdani-nyc-tax-the-rich-rally-2026-12",
+     "domain": "businessinsider.com",
+     "country": "United States",
+     "seen": "2026-12-09T06:30Z"
+    }
+   ],
+   "fetched": "2026-12-09T07:36Z"
+  },
+  "politics_border": {
+   "query": "(\"border dispute\" OR \"border clash\" OR \"border clashes\" OR \"border tensions\")",
+   "articles": [
+    {
+     "title": "India allows refiners to use China , Hong Kong vessels to import oil , gas",
+     "url": "https://www.thehindubusinessline.com/economy/india-allows-refiners-to-use-china-hong-kong-vessels-to-import-oil-gas/article71792075.ece",
+     "domain": "thehindubusinessline.com",
+     "country": "India",
+     "seen": "2026-12-08T17:15Z"
+    }
+   ],
+   "fetched": "2026-12-09T07:43Z"
+  },
   "news_outbreak": {
    "query": "(\"disease outbreak\" OR measles OR cholera OR \"bird flu\")",
    "articles": [
@@ -3377,10 +3486,7 @@
   }
  },
  "failed": {
-  "news_famine": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28famine+OR+%22food+crisis%22+OR+%22food+insecurity%22%29+sourcelang%3Aenglish&mode=ArtList&f",
-  "news_tourism": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28tourism+OR+tourists+OR+%22travel+boom%22+OR+overtourism%29+sourcelang%3Aenglish&mode=ArtLis",
-  "news_strikes": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
-  "politics_border": "skipped: the wire's time budget ran out",
+  "news_strikes": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28strike+OR+walkout+OR+%22labor+union%22+OR+%22trade+union%22%29+sourcelang%3Aenglish&mode=Ar",
   "wiki_6g": "skipped: the wire's time budget ran out",
   "wiki_mrna": "skipped: the wire's time budget ran out",
   "wiki_vertical_farming": "skipped: the wire's time budget ran out",
