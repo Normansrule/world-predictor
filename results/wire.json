@@ -1,6 +1,54 @@
 {
- "fetched": "2026-12-09T07:43Z",
+ "fetched": "2026-12-10T11:22Z",
  "topics": {
+  "news_strikes": {
+   "query": "(strike OR walkout OR \"labor union\" OR \"trade union\")",
+   "articles": [
+    {
+     "title": "Trump seeks early meeting with Israel incoming prime minister Gadi Eisenkot , source",
+     "url": "https://www.ynetnews.com/article/byh9jhwx7x",
+     "domain": "ynetnews.com",
+     "country": "Israel",
+     "seen": "2026-12-09T23:45Z"
+    },
+    {
+     "title": "Winning Locations Of Last Night Lotto Draw",
+     "url": "https://www.scoop.co.nz/stories/BU2612/S00133/winning-locations-of-last-nights-lotto-draw.htm",
+     "domain": "scoop.co.nz",
+     "country": "New Zealand",
+     "seen": "2026-12-09T23:45Z"
+    },
+    {
+     "title": "Nevada Organic Phosphate Announces BTV Engagement and VRIC Attendance",
+     "url": "https://www.prnewswire.com/news-releases/nevada-organic-phosphate-announces-btv-engagement-and-vric-attendance-302962581.html",
+     "domain": "prnewswire.com",
+     "country": "United States",
+     "seen": "2026-12-09T23:45Z"
+    },
+    {
+     "title": "Lawless monster : Todd Blanche torched as Epstein revelations renew  cover - up  fears",
+     "url": "https://www.rawstory.com/epstein-files-2678676526/",
+     "domain": "rawstory.com",
+     "country": "United States",
+     "seen": "2026-12-09T23:45Z"
+    },
+    {
+     "title": "Feds challenge new Illinois law offering in - state tuition to noncitizens",
+     "url": "https://www.hometownregister.com/news/state/feds-challenge-new-illinois-law-offering-in-state-tuition-to-noncitizens/article_2fa72c13-4d9a-5116-b46b-fd306004d9c0.html",
+     "domain": "hometownregister.com",
+     "country": "",
+     "seen": "2026-12-09T23:45Z"
+    },
+    {
+     "title": "Drone kills woman in Colombia ; president says he was target",
+     "url": "https://www.inquisitr.com/de-la-espriella-drone-attack-pasto/",
+     "domain": "inquisitr.com",
+     "country": "United States",
+     "seen": "2026-12-09T23:45Z"
+    }
+   ],
+   "fetched": "2026-12-10T11:12Z"
+  },
   "news_famine": {
    "query": "(famine OR \"food crisis\" OR \"food insecurity\")",
    "articles": [
@@ -47,7 +95,8 @@
      "seen": "2026-12-06T04:15Z"
     }
    ],
-   "fetched": "2026-12-09T07:35Z"
+   "fetched": "2026-12-09T07:35Z",
+   "stale": true
   },
   "news_tourism": {
    "query": "(tourism OR tourists OR \"travel boom\" OR overtourism)",
@@ -95,7 +144,8 @@
      "seen": "2026-12-09T06:30Z"
     }
    ],
-   "fetched": "2026-12-09T07:36Z"
+   "fetched": "2026-12-09T07:36Z",
+   "stale": true
   },
   "politics_border": {
    "query": "(\"border dispute\" OR \"border clash\" OR \"border clashes\" OR \"border tensions\")",
@@ -108,7 +158,8 @@
      "seen": "2026-12-08T17:15Z"
     }
    ],
-   "fetched": "2026-12-09T07:43Z"
+   "fetched": "2026-12-09T07:43Z",
+   "stale": true
   },
   "news_outbreak": {
    "query": "(\"disease outbreak\" OR measles OR cholera OR \"bird flu\")",
@@ -3486,10 +3537,8 @@
   }
  },
  "failed": {
-  "news_strikes": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28strike+OR+walkout+OR+%22labor+union%22+OR+%22trade+union%22%29+sourcelang%3Aenglish&mode=Ar",
-  "wiki_6g": "skipped: the wire's time budget ran out",
-  "wiki_mrna": "skipped: the wire's time budget ran out",
-  "wiki_vertical_farming": "skipped: the wire's time budget ran out",
+  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
+  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
   "wiki_perovskite": "skipped: the wire's time budget ran out",
   "wiki_desalination": "skipped: the wire's time budget ran out",
@@ -3653,6 +3702,9 @@
   "wiki_space_tourism": "skipped: the wire's time budget ran out",
   "wiki_agi": "skipped: the wire's time budget ran out",
   "wiki_carbon_capture": "skipped: the wire's time budget ran out",
-  "news_outbreak": "skipped: the wire's time budget ran out"
+  "news_outbreak": "skipped: the wire's time budget ran out",
+  "news_famine": "skipped: the wire's time budget ran out",
+  "news_tourism": "skipped: the wire's time budget ran out",
+  "politics_border": "skipped: the wire's time budget ran out"
  }
 }
