@@ -1,20 +1,20 @@
 # The brief
 
-## Came due, 2026-12-05 to 2026-12-11
+## Came due, 2026-12-06 to 2026-12-12
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 5835 | 204 | 75% | 67% | +9.5% |
-| Radiant | 5835 | 204 | 74% | 67% | +5.8% |
-| Chronos-Bolt | 5835 | 204 | 75% | 67% | +11.4% |
-| Seldon | 5835 | 204 | 74% | 65% | +1.1% |
-| Seldon laws | 5835 | 204 | 73% | 57% | +2.1% |
-| AutoETS | 5835 | 204 | 83% | 57% | +0.0% |
-| Ensemble | 5835 | 204 | 82% | 65% | +6.7% |
+| TimesFM | 6286 | 207 | 75% | 68% | +10.2% |
+| Radiant | 6286 | 207 | 75% | 67% | +7.5% |
+| Chronos-Bolt | 6286 | 207 | 75% | 67% | +10.0% |
+| Seldon | 6286 | 207 | 74% | 65% | +1.2% |
+| Seldon laws | 6286 | 207 | 73% | 57% | +2.1% |
+| AutoETS | 6286 | 207 | 83% | 57% | +0.0% |
+| Ensemble | 6286 | 207 | 82% | 66% | +8.7% |
 
-**Radiant's closest calls:** Wikipedia views: Self-driving car (said +34.2%, was +34.2% by 2026-12-08); Wikipedia views: Gene therapy (said +93.4%, was +93.3% by 2026-12-09); Share of world news about wildfires and droughts (GDELT) (said -0.9%, was -0.9% by 2026-12-09); US 10-year Treasury yield (%) (said -0.1%, was -0.1% by 2026-12-10); Daily high temperature in Nairobi (deg C, Open-Meteo) (said +3.8%, was +3.8% by 2026-12-08).
+**Radiant's closest calls:** Wikipedia views: Self-driving car (said +34.2%, was +34.2% by 2026-12-08); Wikipedia views: Gene therapy (said +93.4%, was +93.3% by 2026-12-09); Share of world news about wildfires and droughts (GDELT) (said -0.9%, was -0.9% by 2026-12-09); US 10-year Treasury yield (%) (said -0.1%, was -0.1% by 2026-12-10); Tesla Inc. (said +0.9%, was +1.0% by 2026-12-11).
 
-**Biggest surprises:** Daily rain in Seoul (mm, Open-Meteo) (range -176.0% to +1201.2%, was +25000.0%, 17.3 range widths outside); Share of world news coverage about hostages and prisoner swaps (range -0.8% to +203.7%, was +1921.9%, 8.4 range widths outside); Wikipedia views: Quantum computing (range -30.3% to -0.4%, was +212.8%, 7.1 range widths outside); Share of world news coverage mentioning protests (range +0.8% to +68.4%, was +384.4%, 4.7 range widths outside); Share of world news about cyberattacks and ransomware (GDELT) (range -51.6% to +85.3%, was +672.3%, 4.3 range widths outside).
+**Biggest surprises:** Wikipedia views: small modular reactors (range -18.1% to +14.3%, was +396.9%, 11.8 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -171.0% to +1250.6%, was +9150.0%, 5.6 range widths outside); Share of world news about cyberattacks and ransomware (GDELT) (range -51.6% to +85.3%, was +672.3%, 4.3 range widths outside); Share of world news coverage about war: warfare, armed conflict, airstrikes, military offensives (range -12.9% to +74.0%, was +425.1%, 4.0 range widths outside); Wikipedia views: Quantum computing (range -30.4% to +0.5%, was +123.6%, 4.0 range widths outside).
 
 ## Radiant changed its mind, 2026-12-06 to 2026-12-08
 
@@ -33,7 +33,7 @@ Chance of ending above today's level on the farthest date both batches cover. 4 
 
 ## Streaks (TimesFM, next-step calls, one per sealed batch)
 
-**Right 3+ in a row:** Wikipedia views: Quantum computing (19 straight, 20 of 22 overall); Wikipedia views: Humanoid robot (10 straight, 18 of 22 overall); Share of world news coverage mentioning sanctions (9 straight, 11 of 13 overall); Wikipedia views: small modular reactors (8 straight, 8 of 8 overall); World sea surface temperature, 60S-60N (deg C, NOAA OISST via Climate Reanalyzer) (8 straight, 10 of 13 overall).
+**Right 3+ in a row:** Wikipedia views: Quantum computing (19 straight, 20 of 22 overall); Share of world news coverage mentioning climate change (11 straight, 13 of 17 overall); Wikipedia views: Humanoid robot (10 straight, 18 of 22 overall); Share of world news coverage mentioning sanctions (9 straight, 11 of 13 overall); Wikipedia views: small modular reactors (8 straight, 8 of 8 overall).
 
 **Wrong 3+ in a row:** Walmart Inc. (7 straight, 0 of 7 overall); Natural gas futures (Henry Hub, front month) (5 straight, 4 of 9 overall); NVIDIA Corp. (5 straight, 7 of 22 overall); Wikipedia views: Neuralink (brain implants) (5 straight, 2 of 7 overall); The Walt Disney Company (5 straight, 1 of 6 overall).
 
