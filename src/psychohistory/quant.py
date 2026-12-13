@@ -53,11 +53,15 @@ START = pd.Timestamp("2018-01-01")  # the first scored call: every rule has a ye
 SHRINK = 60  # a market's own hit rate is pulled toward all markets' by this many calls
 GARCH = (0.08, 0.90)  # standard GARCH(1,1) alpha and beta (RiskMetrics-like persistence)
 ARIMA_WINDOW = 504  # two years of daily changes for the AR(1) fit
-FX = {"eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl", "usdkrw", "usdzar", "usdtry", "usdsgd", "usdsek"}
+FX = {"eurusd", "usdjpy", "gbpusd", "audusd", "usdcad", "usdinr", "usdchf", "usdmxn", "usdbrl", "usdkrw", "usdzar", "usdtry", "usdsgd", "usdsek", "usdpln", "usdcny", "usdnok"}
 COMMODITIES = {"gold", "silver", "oil_wti", "oil_brent", "copper", "natgas", "wheat", "corn", "platinum", "soybeans", "cocoa",
-               "coffee", "sugar", "palladium", "cattle", "cotton", "orange_juice", "oats", "rice", "heating_oil"}
+               "coffee", "sugar", "palladium", "cattle", "cotton", "orange_juice", "oats", "rice", "heating_oil", "aluminum", "lean_hogs", "gasoline"}
 CRYPTO = {"bitcoin", "ethereum", "xrp", "solana"}
 RATES = {"us10y", "tlt", "vix"}
+# A fearful market: the VIX at 25 or more, the usual line between "elevated" and normal fear (its long-run
+# average is near 19-20). Read on the day of each call, so it is known before the answer is.
+FEAR_VIX = 25.0
+MOODS = (("calm", f"Calm (VIX under {FEAR_VIX:g})"), ("fear", f"Fearful (VIX {FEAR_VIX:g}+)"))
 
 
 def kind(series_id: str) -> str:
@@ -223,6 +227,7 @@ def backtest(data: dict[str, pd.Series]) -> pd.DataFrame:
             calls = rules(s, h, vix if spec.id != "vix" else None, breadth)
             ahead = s.shift(-h)
             t = calls.assign(series_id=spec.id, kind=kind(spec.id), frame=frame, date=s.index,
+                             vix=vix.dropna().astype(float).reindex(s.index, method="ffill").to_numpy() if vix is not None and len(vix) else np.nan,
                              target=pd.Series(s.index, index=s.index).shift(-h),
                              went_up=np.where(ahead.isna(), np.nan, np.where(ahead > s, 1.0, np.where(ahead < s, 0.0, np.nan))))
             t.loc[ahead.isna(), "went_up"] = np.nan
@@ -259,7 +264,43 @@ def score(table: pd.DataFrame, since: pd.Timestamp = START) -> pd.DataFrame:
     return out[["series_id", "frame", "rule", "n", "hit", "share"]].astype({"n": int, "hit": int})
 
 
-def model_scores(race_paths: pd.DataFrame | None, data: dict[str, pd.Series]) -> pd.DataFrame:
+def mood_of(vix: float | None) -> str | None:
+    """"fear" when the VIX is at ``FEAR_VIX`` or above, "calm" below it, None when unknown."""
+    if vix is None or not np.isfinite(vix):
+        return None
+    return "fear" if vix >= FEAR_VIX else "calm"
+
+
+def mood_scores(table: pd.DataFrame, since: pd.Timestamp = START) -> dict[str, pd.DataFrame]:
+    """``score`` split by the market's mood on the day of each call (calm or fearful VIX)."""
+    if table is None or not len(table) or "vix" not in table or table["vix"].notna().sum() == 0:
+        return {}
+    fear = table["vix"] >= FEAR_VIX
+    known = table["vix"].notna()
+    return {"calm": score(table[known & ~fear], since), "fear": score(table[known & fear], since)}
+
+
+def recent_since(table: pd.DataFrame, months: int = 12) -> pd.Timestamp | None:
+    """The start of the last ``months`` of calls whose answer is known (the newest answered day back)."""
+    if table is None or not len(table) or table["went_up"].notna().sum() == 0:
+        return None
+    return pd.Timestamp(table.loc[table["went_up"].notna(), "date"].max()) - pd.DateOffset(months=months)
+
+
+def recent_scores(table: pd.DataFrame, months: int = 12) -> tuple[pd.DataFrame, dict[str, str]]:
+    """``score`` on each frame's own last ``months`` of answered calls (a year-ahead call made last
+    month has no answer yet, so its window ends earlier), with the day each window starts."""
+    parts, starts = [], {}
+    for frame, g in table.groupby("frame") if len(table) else []:
+        since = recent_since(g, months)
+        if since is not None:
+            parts.append(score(g, since))
+            starts[frame] = since.date().isoformat()
+    return (pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["series_id", "frame", "rule", "n", "hit", "share"])), starts
+
+
+def model_scores(race_paths: pd.DataFrame | None, data: dict[str, pd.Series], since: pd.Timestamp = START,
+                 mood: str | None = None) -> pd.DataFrame:
     """TimesFM, Seldon and Radiant from the long-range race's replays: for each market, frame (one
     day, week and month ahead) and model, how often the middle path was on the right side of the last
     value. The race calls once a month for ten years, so these are fewer calls than the rules'."""
@@ -268,7 +309,14 @@ def model_scores(race_paths: pd.DataFrame | None, data: dict[str, pd.Series]) ->
         return pd.DataFrame(columns=cols)
     sp = {s.id: s for s in specs()}
     rows = []
-    p = race_paths[race_paths["series_id"].isin(sp.keys()) & (pd.to_datetime(race_paths["origin"]) >= START)]
+    p = race_paths[race_paths["series_id"].isin(sp.keys()) & (pd.to_datetime(race_paths["origin"]) >= since)]
+    if mood is not None:  # only the calls made on calm (or fearful) days, by the VIX on the day of the call
+        vix = data.get("vix")
+        if vix is None or vix.dropna().empty:
+            return pd.DataFrame(columns=cols)
+        v = vix.dropna().astype(float)
+        at = v.reindex(pd.to_datetime(p["origin"]).to_numpy(), method="ffill").to_numpy()
+        p = p[[mood_of(x) == mood for x in at]]
     base = p[p["model"] == MODELS[0][0]].assign(model="up_race", q50=np.finfo(float).max)  # always up, on the same days
     p = pd.concat([p, base], ignore_index=True)
     for sid, g in p.groupby("series_id"):
@@ -309,7 +357,9 @@ def chance(hit: int, n: int, pooled: float | None) -> float | None:
     return (hit + SHRINK * base) / (n + SHRINK)
 
 
-def payload(data: dict[str, pd.Series], table: pd.DataFrame, scores: pd.DataFrame, ledger: pd.DataFrame | None = None) -> dict:
+def payload(data: dict[str, pd.Series], table: pd.DataFrame, scores: pd.DataFrame, ledger: pd.DataFrame | None = None,
+            recent: pd.DataFrame | None = None, recent_from: dict[str, str] | None = None,
+            moods: dict[str, pd.DataFrame] | None = None) -> dict:
     """What the Stocks tab shows: for every stock and index, each rule's and model's call for each
     frame today, with how often that kind of call was right on it, and the scoreboard over all stocks."""
     sc = {(r.series_id, r.frame, r.rule): (int(r.hit), int(r.n)) for r in scores.itertuples()}
@@ -365,8 +415,31 @@ def payload(data: dict[str, pd.Series], table: pd.DataFrame, scores: pd.DataFram
             if x and x[1]:
                 row[name] = [x[0], x[1]]
         board[frame] = row
+    # The same scoreboard on the last twelve months only, beside the long record.
+    rc = {} if recent is None or recent.empty else {(r.series_id, r.frame, r.rule): (int(r.hit), int(r.n)) for r in recent.itertuples()}
+    lately = {}
+    for frame, _ in FRAMES:
+        row = {name: [x[0], x[1]] for name in board[frame] if (x := rc.get(("all:stock", frame, name))) and x[1]}
+        if row:
+            lately[frame] = row
+    # The same scoreboard on calm days and on fearful days (the VIX on the day of each call).
+    by_mood = {}
+    for mood, sc_m in (moods or {}).items():
+        mc = {(r.series_id, r.frame, r.rule): (int(r.hit), int(r.n)) for r in sc_m.itertuples()} if len(sc_m) else {}
+        rows = {}
+        for frame, _ in FRAMES:
+            row = {name: [x[0], x[1]] for name in board[frame] if (x := mc.get(("all:stock", frame, name))) and x[1]}
+            if row:
+                rows[frame] = row
+        if rows:
+            by_mood[mood] = rows
+    vix = data.get("vix")
+    v = vix.dropna() if vix is not None else pd.Series(dtype=float)
+    mood_now = {"vix": round(float(v.iloc[-1]), 2), "date": v.index[-1].date().isoformat(), "mood": mood_of(float(v.iloc[-1]))} if len(v) else None
     return {"frames": [list(f) for f in FRAMES], "names": names, "order": [n for n, _ in MODELS] + [n for n, _ in RULES],
-            "since": START.date().isoformat(), "markets": markets, "board": board}
+            "moods": by_mood, "mood_names": dict(MOODS), "fear_at": FEAR_VIX, "mood_now": mood_now,
+            "since": START.date().isoformat(), "markets": markets, "board": board,
+            "lately": lately, "lately_from": {f: d for f, d in (recent_from or {}).items() if f in lately}}
 
 
 def describe(scores: pd.DataFrame) -> str:

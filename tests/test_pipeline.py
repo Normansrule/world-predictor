@@ -2873,6 +2873,86 @@ def test_stocks_desk_shows_every_method_with_its_record_and_says_so_plainly():
     assert out[1] == {"dir": 0, "share": 0.5}
 
 
+def test_stocks_desk_scores_the_last_twelve_months_beside_the_long_record():
+    """The scoreboard's "last 12 months" uses only calls with a known answer from the newest year,
+    so a rule that worked early and broke lately shows it."""
+    from psychohistory import quant
+    idx = pd.bdate_range("2016-01-01", "2026-11-30")
+    late = idx >= "2025-12-01"
+    t = pd.DataFrame({"series_id": "aapl", "kind": "stock", "frame": "day", "date": idx,
+                      "went_up": np.r_[np.ones((~late).sum()), np.zeros(late.sum())]})
+    for name, _ in quant.RULES:
+        t[name] = 1.0
+    since = quant.recent_since(t)
+    assert since == pd.Timestamp("2025-11-30")
+    long_run, recent = quant.score(t), quant.score(t, since)
+    all_up = lambda sc: sc[(sc.series_id == "all:stock") & (sc.rule == "up")].iloc[0]  # noqa: E731
+    assert all_up(long_run).share > 0.85 and all_up(recent).share == 0.0
+    rec, starts = quant.recent_scores(t)
+    assert starts == {"day": "2025-11-30"} and rec.equals(recent)
+    book = quant.payload({}, t.iloc[:0], long_run, recent=rec, recent_from=starts)
+    assert book["lately"]["day"]["up"][0] == 0 and book["lately_from"] == {"day": "2025-11-30"}
+    assert quant.recent_since(t.assign(went_up=np.nan)) is None
+
+
+def test_stocks_desk_splits_the_scoreboard_into_calm_and_fearful_days():
+    """Each call is filed under the market's mood on the day it was made (VIX under 25 calm, 25 or
+    more fearful), so the desk can show which methods held up when people were scared."""
+    from psychohistory import quant
+    assert quant.mood_of(12.0) == "calm" and quant.mood_of(25.0) == "fear" and quant.mood_of(float("nan")) is None
+    idx = pd.bdate_range("2016-01-01", "2026-11-30")
+    scared = (idx >= "2020-02-20") & (idx < "2020-06-01")
+    t = pd.DataFrame({"series_id": "aapl", "kind": "stock", "frame": "day", "date": idx,
+                      "went_up": np.where(scared, 0.0, 1.0), "vix": np.where(scared, 40.0, 15.0)})
+    for name, _ in quant.RULES:
+        t[name] = 1.0
+    moods = quant.mood_scores(t)
+    up = lambda sc: sc[(sc.series_id == "all:stock") & (sc.rule == "up")].iloc[0]  # noqa: E731
+    assert up(moods["calm"]).share == 1.0 and up(moods["fear"]).share == 0.0
+    assert up(moods["calm"]).n + up(moods["fear"]).n == up(quant.score(t)).n
+    vix = pd.Series(np.where(scared, 40.0, 15.0), index=idx)
+    book = quant.payload({"vix": vix}, t.iloc[:0], quant.score(t), moods=moods)
+    assert book["moods"]["fear"]["day"]["up"][0] == 0 and book["moods"]["calm"]["day"]["up"][0] > 0
+    assert book["mood_now"] == {"vix": 15.0, "date": "2026-11-30", "mood": "calm"} and book["fear_at"] == 25.0
+    assert quant.mood_scores(t.drop(columns="vix")) == {}
+    js = (Path(__file__).resolve().parents[1] / "site" / "app" / "js" / "stocks.js").read_text()
+    assert "data-mood" in js and "boardOf" in js
+
+def test_today_is_a_few_packets_the_command_bar_answers_codes_and_the_panic_room_deals_fearful_days():
+    """Today opens on a large title and four small cards, with every other section folded (remembered
+    per browser); the command bar answers terminal codes (AAPL, N:WAR) with the plain call now and opens
+    on Cmd/Ctrl+K anywhere; and Call It's Panic room deals only market stretches that began on a day the
+    VIX closed at 25 or more."""
+    import json
+    import shutil
+    import subprocess
+    root = Path(__file__).resolve().parents[1] / "site"
+    today = (root / "app" / "js" / "today.js").read_text()
+    assert "function glance(F)" in today and "<h1 id=\"today-h\">Today</h1>" in today and "wp-today-folds-v1" in today
+    for key in ("now", "city", "mood", "movers", "world", "alerts", "brief", "series", "trust"):
+        assert f'fold("{key}"' in today
+    assert "FOLD_OPEN = { now: true }" in today and 'openFold("series")' in today
+    app = (root / "app" / "js" / "app.js").read_text()
+    assert "function answer(q, found)" in app and 'e.key === "k"' in app and "cmd-ans" in app
+    assert "codeOf: code" in (root / "app" / "js" / "terminal.js").read_text()
+    css, html = (root / "app" / "css" / "app.css").read_text(), (root / "app" / "index.html").read_text()
+    assert "-apple-system" in css.split("--sans:")[1].split(";")[0] and "Newsreader" not in html
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    vix = {"id": "vix", "dates": ["2020-03-02", "2020-03-03", "2021-06-01", "2021-06-02"], "actual": [33.4, None, 16.0, 17.1]}
+    script = """
+global.window = {}; global.localStorage = { getItem: () => null, setItem() {} };
+global.document = { addEventListener() {} };
+require(process.argv[1] + '/app/vendor/zzfx.js'); require(process.argv[1] + '/app/js/arcade.js'); require(process.argv[1] + '/app/js/play.js');
+const T = window.WPPlay._test, V = JSON.parse(process.argv[2]);
+const panic = T.STAGES.find((s) => s.key === 'panic');
+console.log(JSON.stringify({ fear: panic.fear, lvl: panic.lvl,
+  on: ['2020-03-02', '2020-03-03', '2020-03-10', '2021-06-02', '2019-01-01'].map((d) => T.vixOn(V, d)), none: T.vixOn(null, '2020-03-02') }));
+"""
+    out = json.loads(subprocess.run(["node", "-e", script, str(root), json.dumps(vix)], capture_output=True, text=True, check=True).stdout)
+    assert out["fear"] is True and out["lvl"] == 3
+    assert out["on"] == [33.4, 33.4, 33.4, 17.1, None] and out["none"] is None
+
 def test_charts_carry_each_forecasters_spread_and_the_forecast_shows_their_past_calls():
     """The race file keeps each forecaster's 80% spread (10th to 90th percentile) beside its middle,
     for the newest three years, and the charts draw it: the race chart shades a chosen spread and the
@@ -2948,7 +3028,7 @@ console.log(JSON.stringify({
     assert out["self"] == [0.625, None]
     assert set(out["covid"]) <= {"2020-02-24", "2020-03-11", "2020-03-23"} and len(out["covid"]) == 2 and out["quiet"] == 0 and "3.0×" in out["fact"] and "2021-01-03" in out["fact"]
     assert all(out["pip"]) and out["ears"] == [2, 0, 1, 2] and out["split"] == [True, False] and out["zz"] == "function" and out["lines"] == 0
-    assert out["stages"][0] == ["warm", 0] and [s for s, lvl in out["stages"] if lvl > 0] == ["split", "hard", "marathon"]
+    assert out["stages"][0] == ["warm", 0] and [s for s, lvl in out["stages"] if lvl > 0] == ["split", "panic", "hard", "marathon"]
     assert out["combo"] == [1, 1.5, 2, 3]
     # Pip's wardrobe: each outfit draws something, unlocks in level order, and only what you've earned
     assert out["wear"][0] == ["none", 0, False] and all(w[2] for w in out["wear"][1:])

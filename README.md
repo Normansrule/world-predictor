@@ -122,7 +122,7 @@ Nothing here is financial advice, and most of the interesting results are about 
   every past forecast laid over what really happened; and a "who to trust" board with the 70% club.
   [Open it](https://normansrule.github.io/world-predictor/app/).
 - **Five kinds of prediction, one scoreboard.** World news, politics, markets, new technologies, and
-  the weather and the planet: 220 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain, and PepsiCo, TSMC, orange juice, the dollar in South African rand, famine and border disputes in the news, digital twins, geothermal energy, and Madrid weather and rain; Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the dollar in Turkish lira, oats, disease outbreaks in the news, lidar, and Cairo weather on 2 December; IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the dollar in Singapore dollars, rice, tourism in the news, Starlink, and Buenos Aires weather on 6 December; GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes and Nairobi weather on 8 December), every one fetched from free open data, forecast by the same
+  the weather and the planet: 250 series (rain in five cities joined in November; Microsoft, Amazon, Google, ether, natural gas, the euro, small nuclear reactors, augmented reality and New York's weather and rain on 19 November; Meta, the Nikkei, FTSE 100 and DAX, wheat, Solana, AI and housing in the news, and Paris weather and rain on 22 November; JPMorgan, AMD, corn, the dollar in yen, layoffs and immigration in the news, drones, Neuralink, and São Paulo weather and rain on 23 November; Netflix, Berkshire Hathaway, platinum, the pound, XRP, energy prices and NATO in the news, virtual reality, and Mumbai weather and rain, then Visa, Walmart, the Hang Seng, soybeans, cyber attacks and the UN in the news, 6G, mRNA vaccines, and Cape Town weather and rain, on 24 November; Intel, Coca-Cola, cocoa, the Australian dollar, wildfires and G7 and G20 summits in the news, lab-grown meat, Ozempic, and Singapore weather and rain on 28 November, then Disney, Pfizer, coffee, the dollar in Canadian dollars, floods and strikes in the news, heat pumps, space tourism, and Mexico City weather and rain, and Boeing, Salesforce, sugar, the dollar in rupees, heatwaves and corruption in the news, artificial general intelligence, carbon capture, and Lagos weather and rain, and Costco, Eli Lilly, palladium, the dollar in Swiss francs, space launches and nuclear talks in the news, vertical farming, hydrogen cars, and Toronto weather and rain, and Oracle, McDonald's, Brent crude, the dollar in Mexican pesos, earthquakes and debt ceilings in the news, perovskite solar cells, desalination, and Berlin weather and rain, and Nike, Adobe, cattle, the dollar in Brazilian reais, shortages and resignations in the news, exoskeletons, microplastics, and Seoul weather and rain, and UnitedHealth, Broadcom, cotton, the dollar in Korean won, droughts and hostages in the news, solid-state batteries, lab-grown diamonds, and Dubai weather and rain, and PepsiCo, TSMC, orange juice, the dollar in South African rand, famine and border disputes in the news, digital twins, geothermal energy, and Madrid weather and rain; Home Depot, Mastercard, ASML, Procter & Gamble, Chevron, the dollar in Turkish lira, oats, disease outbreaks in the news, lidar, and Cairo weather on 2 December; IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the dollar in Singapore dollars, rice, tourism in the news, Starlink, and Buenos Aires weather on 6 December; GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, crypto news, e-bikes and Nairobi weather on 8 December; Airbnb, Palantir, Spotify, Toyota, SAP, the Polish zloty, aluminium, refugee news, 3D printing and Jakarta weather on 8 December too; Merck, Bank of America, Lockheed Martin, Arm, Micron, the Chinese yuan, lean hogs, shipping news, sodium-ion batteries and Istanbul weather on 12 December; Applied Materials, ServiceNow, RTX, Union Pacific, HSBC, the Norwegian krone, gasoline, volcano news, data centers and Bangkok weather on 12 December too), every one fetched from free open data, forecast by the same
   models, sealed the same way and scored against what really happened. Weather is forecast two weeks
   ahead and settled against thermometers and satellites; earthquakes are the honest control, a series
   nobody should be able to predict. [What's new](#weather-politics-and-the-next-technologies).
@@ -1154,7 +1154,9 @@ beat.
   you can share as a row of squares.
 - **Stages**: *Warm-up* (more chart, more time), *Classic*, then, as you level up, *Split decision*
   (only stretches where the machines disagreed), *Hard mode* (a month of chart, nine seconds, three
-  bullseyes, points ×1.5) and *Marathon* (twenty split rounds).
+  bullseyes, points ×1.5), *Panic room* (only markets, only stretches that began on a day the VIX "fear
+  gauge" closed at 25 or more, with that day's VIX shown and, at the end, how often the market really rose
+  in those scary stretches) and *Marathon* (twenty split rounds).
 - **Against the crowd**: call it right when at least two of the three machines got it wrong and earn
   +100 for each one that missed, or +250 when all three did. Uniqueness is rewarded against the
   forecasters that really exist here, not against made-up players.
@@ -1206,7 +1208,13 @@ method's measured chance of being right on that stock at that distance, and a pl
 how far each method's record is above a coin flip. A scoreboard ranks every method across all stocks,
 and **every stock at a glance** puts the plain answer for all of them in one table, with the best past
 hit rate behind each answer and how many methods agree, beside a small chart of what each stock
-really did over the past three months; pick a row to see every method. The tab
+really did over the past three months; pick a row to see every method. Beside each method's long
+record the scoreboard shows its **last 12 months** on their own, so a rule that used to work and has
+stopped (or a lucky year) is plain to see. It also splits every record by the **market's mood on the
+day of the call**: calm days (the VIX "fear gauge" under 25) and fearful days (25 or more, about one
+trading day in six since 2018), so you can see which methods held up when people were scared, with
+today's VIX and mood shown on top. Fearful days are fewer and bunched together (2020, 2022), so their
+numbers swing more. The tab
 remembers your stock and distance in this browser.
 
 The methods are TimesFM, Seldon and Radiant beside the well-known quant rules, each in its textbook
@@ -1437,6 +1445,14 @@ history, scored like everything else, not a weather service's forecast.
 
 The app now opens on **Today**, built to answer three questions in a few seconds: what is likely to
 go up, over what time frame, and should I believe it?
+
+**At a glance first (December 2026).** Following Apple's design guidelines, Today opens on a large
+title and four small cards: how often the calls have been right so far, the surest call this week, the
+market's mood (calm or fearful, by the VIX) and Call It. Everything else, from this week's calls to who to
+trust, sits in sections that open with a tap and stay the way you left them. The page went from about
+8,500 pixels tall to about 1,400. The **command bar** works like a market terminal's: press `⌘K` (or
+`Ctrl+K`, or `/`) anywhere and type a code such as `AAPL`, `GOLD`, `N:WAR` or `WX:LON`, and the first
+row answers straight away with the plain call now, how sure it is and how often calls like it were right.
 
 **Alerts in three tiers.** Every series and time frame where a forecaster gives a 75% or better chance
 of going higher becomes an alert: **Priority** from 75%, **Big priority** from 85%, and **Tell the
@@ -2417,7 +2433,7 @@ World Predictor is Apache-2.0).
 
 <!-- progress:start -->
 
-**116 of 118 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
+**122 of 124 milestones done (98%).** Drawn from [`docs/progress.json`](docs/progress.json); tests check every ticked item against the repository.
 
 <details><summary><b>📰 World news</b> · 18/18</summary>
 
@@ -2457,7 +2473,7 @@ World Predictor is Apache-2.0).
 
 </details>
 
-<details><summary><b>🚀 New technologies</b> · 53/53</summary>
+<details><summary><b>🚀 New technologies</b> · 59/59</summary>
 
 - [x] Wikipedia attention for LLMs, AI, quantum, CRISPR, EVs, fusion, robots
 - [x] Adoption curves from Our World in Data
@@ -2511,7 +2527,13 @@ World Predictor is Apache-2.0).
 - [x] 210 series: IBM, Caterpillar, Starbucks, Qualcomm, Novo Nordisk, the Singapore dollar, rice, tourism news, Starlink, Buenos Aires weather
 - [x] Pip's wardrobe (outfits earned by levelling up), the past three months beside every stock, and a phone fix on Markets
 - [x] Sealed ledgers read back exactly as written, so an untouched batch can never read as "changed" (the cause of the failed 7 December run)
-- [x] 220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes, Nairobi weather
+- [x] 220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, crypto news, e-bikes, Nairobi weather
+- [x] The last 12 months beside every method's long record on the Stocks desk, and the stock names stay put while you scroll the table on a phone
+- [x] 230 series: Airbnb, Palantir, Spotify, Toyota, SAP, the Polish zloty, aluminium, refugee news, 3D printing, Jakarta weather
+- [x] Calm days and fearful days (by the VIX on the day of each call) scored apart on the Stocks desk
+- [x] 240 series: Merck, Bank of America, Lockheed Martin, Arm, Micron, the Chinese yuan, lean hogs, shipping news, sodium-ion batteries, Istanbul weather
+- [x] A calmer Today (a large title, four small cards, the rest one tap away), a terminal-style command bar on ⌘K, and the Panic room stage in Call It
+- [x] 250 series: Applied Materials, ServiceNow, RTX, Union Pacific, HSBC, the Norwegian krone, gasoline, volcano news, data centers, Bangkok weather
 
 </details>
 

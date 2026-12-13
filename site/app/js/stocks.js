@@ -24,8 +24,19 @@
     radiant: "Our second forecaster, also anchored to the long-run drift.",
   };
   const KEY = "wp-stocks-v1";  // remembers the chosen stock and distance in this browser only
-  const state = (() => { try { return Object.assign({ id: null, frame: "month" }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { id: null, frame: "month" }; } })();
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ id: state.id, frame: state.frame })); } catch (e) {} };
+  const state = (() => { try { return Object.assign({ id: null, frame: "month", mood: "all" }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return { id: null, frame: "month", mood: "all" }; } })();
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ id: state.id, frame: state.frame, mood: state.mood })); } catch (e) {} };
+  // The scoreboard to read: every day, or only the calm or only the fearful days (the VIX on the day of each call).
+  const boardOf = (p) => (state.mood !== "all" && (p.moods || {})[state.mood] ? p.moods[state.mood] : p.board);
+  function moodBar(p) {
+    if (!p.moods || !Object.keys(p.moods).length) return "";
+    if (state.mood !== "all" && !p.moods[state.mood]) state.mood = "all";
+    const now = p.mood_now;
+    const chips = [["all", "All days"], ...Object.entries(p.mood_names || {}).filter(([k]) => p.moods[k])]
+      .map(([k, n]) => `<button data-mood="${k}" aria-pressed="${state.mood === k}">${esc(n)}${now && now.mood === k ? " · today" : ""}</button>`).join("");
+    return `<div class="st-moods" role="group" aria-label="Which days to score">${chips}</div>
+      ${now ? `<p class="st-now">On ${esc(new Date(now.date + "T12:00:00Z").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }))} the VIX "fear gauge" closed at <b>${now.vix.toFixed(1)}</b>: a <b>${now.mood === "fear" ? "fearful" : "calm"}</b> market by the ${p.fear_at} line. Pick its scoreboard to see who has done best on days like it.</p>` : ""}`;
+  }
   let cache = null;
 
   function load() {
@@ -50,7 +61,7 @@
 
   // The scoreboard: every method's hit rate over all stocks at one distance, with "always up" as the bar.
   function board(p) {
-    const b = p.board[state.frame] || {};
+    const b = boardOf(p)[state.frame] || {}, late = state.mood === "all" ? (p.lately || {})[state.frame] || {} : {};
     const upBar = b.up ? b.up[0] / b.up[1] : null, raceBar = b.up_race ? b.up_race[0] / b.up_race[1] : null;
     const rows = p.order.filter((m) => b[m] && b[m][1]).map((m) => ({ m, hit: b[m][0] / b[m][1], n: b[m][1] }));
     rows.sort((a, b2) => b2.hit - a.hit);
@@ -63,21 +74,46 @@
         const beat = bar == null ? "" : r.hit > bar + 0.002 ? "beat" : r.hit < bar - 0.002 ? "miss" : "tie";
         return `<div class="st-row ${beat}" role="row"><span role="cell" class="st-nm">${esc(p.names[r.m] || r.m)}${MODELS.has(r.m) ? " <small>AI</small>" : ""}</span>
           <span role="cell" class="st-track"><b style="width:${x(r.hit)}%;background:${COLOR[r.m] || "var(--ink-3)"}"></b>${line(bar, MODELS.has(r.m) ? "race" : "up", "Always up")}</span>
-          <span role="cell" class="st-v">${pct(r.hit, 1)}<small>${r.n.toLocaleString()} calls</small></span></div>`;
+          <span role="cell" class="st-v">${pct(r.hit, 1)}<small>${r.n.toLocaleString()} calls</small>${late[r.m] && late[r.m][1] ? lately(late[r.m][0] / late[r.m][1], r.hit) : ""}</span></div>`;
       }).join("")}
     </div>
-    <p class="st-k"><i class="st-mark up"></i> Always up, all days · <i class="st-mark race"></i> Always up on the days the AI models were tested (they were tested on fewer days, so they get their own fair bar).</p>`;
+    <p class="st-k"><i class="st-mark up"></i> Always up, all days · <i class="st-mark race"></i> Always up on the days the AI models were tested (they were tested on fewer days, so they get their own fair bar).${(p.lately_from || {})[state.frame] && Object.keys(late).length ? ` "12 mo" is the same score on the newest year of calls with a known answer (made since ${esc(p.lately_from[state.frame])}); one year is a small sample, so it swings more than the long record.` : ""}</p>`;
   }
 
+  // The last twelve months beside the long record: green when it held up or better, red when it slipped.
+  function lately(v, all) {
+    const cls = v >= all + 0.005 ? "u" : v <= all - 0.005 ? "d" : "";
+    return `<small class="st-late ${cls}" title="Right this often over the last 12 months">12 mo ${pct(v, 1)}</small>`;
+  }
   function verdict(p) {
-    const b = p.board[state.frame] || {};
+    const b = boardOf(p)[state.frame] || {};
     if (!b.up) return "";
     const up = b.up[0] / b.up[1];
     const better = p.order.filter((m) => !MODELS.has(m) && m !== "up" && b[m] && b[m][0] / b[m][1] > up + 0.002);
     const fr = (p.frames.find((f) => f[0] === state.frame) || [])[1] || state.frame;
-    return better.length
-      ? `<p class="st-verdict">${esc(fr)}: ${better.map((m) => `<b>${esc(p.names[m])}</b>`).join(", ")} beat always up across all stocks since ${esc(p.since.slice(0, 4))}.</p>`
-      : `<p class="st-verdict">${esc(fr)}: <b>nothing beat "always up"</b> across all stocks since ${esc(p.since.slice(0, 4))}. That is the honest result: stocks drift upward, and no rule here reliably calls the wiggles around that drift.</p>`;
+    const on = state.mood === "fear" ? " on fearful days" : state.mood === "calm" ? " on calm days" : "";
+    return (better.length
+      ? `<p class="st-verdict">${esc(fr)}: ${better.map((m) => `<b>${esc(p.names[m])}</b>`).join(", ")} beat always up across all stocks${on} since ${esc(p.since.slice(0, 4))}.</p>`
+      : `<p class="st-verdict">${esc(fr)}: <b>nothing beat "always up"</b> across all stocks${on} since ${esc(p.since.slice(0, 4))}. That is the honest result: stocks drift upward, and no rule here reliably calls the wiggles around that drift.</p>`)
+      + (state.mood === "all" ? recentLine(p, fr) : moodLine(p, fr));
+  }
+  // On calm or fearful days only: how many calls that is, and how always up fared there against all days.
+  function moodLine(p, fr) {
+    const b = boardOf(p)[state.frame] || {}, all = p.board[state.frame] || {};
+    if (!b.up || !all.up) return "";
+    const share = b.up[1] / all.up[1];
+    return `<p class="st-recent">${esc(fr)}, ${state.mood === "fear" ? "fearful" : "calm"} days only: ${pct(share)} of all calls. Always up was right ${pct(b.up[0] / b.up[1], 1)} of the time on these days against ${pct(all.up[0] / all.up[1], 1)} on all days.${state.mood === "fear" ? " Fearful stretches are few and bunched together, so these numbers rest on far fewer separate episodes than the call count suggests." : ""}</p>`;
+  }
+  // Who has led over the last twelve months, against always up over the same calls.
+  function recentLine(p, fr) {
+    const L = (p.lately || {})[state.frame];
+    if (!L || !L.up || !L.up[1]) return "";
+    const up = L.up[0] / L.up[1];
+    const lead = Object.keys(L).filter((m) => !MODELS.has(m) && m !== "up_race" && L[m][1] >= 100).map((m) => [m, L[m][0] / L[m][1]]).sort((a, b) => b[1] - a[1])[0];
+    if (!lead) return "";
+    return lead[0] === "up" || lead[1] <= up + 0.002
+      ? `<p class="st-recent">Over the last 12 months, always up was right ${pct(up, 1)} of the time and still no rule beat it (the AI models were tested on fewer days; see their own bars).</p>`
+      : `<p class="st-recent">Over the last 12 months, <b>${esc(p.names[lead[0]] || lead[0])}</b> led at ${pct(lead[1], 1)} against ${pct(up, 1)} for always up. One good year is not a record: check it against the long run above.</p>`;
   }
 
   function grid(p, s) {
@@ -154,7 +190,7 @@
       const draw = () => {
         body.innerHTML = `
           <section class="st-sec"><div class="st-tabs" role="tablist">${p.frames.map(([f, t]) => `<button role="tab" data-f="${f}" aria-selected="${f === state.frame}">${esc(t)}</button>`).join("")}</div>
-            ${verdict(p)}${board(p)}</section>
+            ${moodBar(p)}${verdict(p)}${board(p)}</section>
           <section class="st-sec"><h3 class="st-h3">Every stock at a glance</h3><div class="st-scroll">${glance(p)}</div>
             <p class="st-n">Each cell is the plain answer for that stock at that distance (▲ up or ▼ down, weighing each method by how far its record is above a coin flip), the best past hit rate among the methods saying so, and how many of them agree. "Past 3 months" is what really happened, not a forecast. Pick a row to see every method.</p></section>
           <section class="st-sec" id="st-one"><label class="st-pick">Stock <select>${p.markets.map((m) => `<option value="${esc(m.id)}"${m.id === state.id ? " selected" : ""}>${esc(m.title)}</option>`).join("")}</select></label>
@@ -163,9 +199,11 @@
             <p><b>Always up is the bar.</b> Stocks rose on ${pct(upOf("day"))} of days and ${pct(upOf("year"))} of years since ${esc(p.since.slice(0, 4))}. A method only knows something if it beats that.</p>
             <p><b>The well-known quant rules</b> (momentum, mean reversion, moving-average crossover, ARIMA, GARCH, random walk) are textbook versions, each run day by day with no peeking at later prices.</p>
             <p><b>Crowd psychology is behavioral finance, nothing more.</b> It reads fear and greed from the VIX, herding from how many stocks move together, and overreaction from sharp recent moves. There is no "quantum psychology" in it; that is not an established science, so the app makes no such claim.</p>
-            <p><b>Seldon and Radiant changed this round.</b> Their market calls are now anchored to each stock's long-run drift. Before, they were right less often than always up; now they are close to it. They still do not beat it.</p>
+            <p><b>Calm and fearful days.</b> The scoreboard can be split by the VIX "fear gauge" on the day each call was made: under ${p.fear_at || 25} is calm, ${p.fear_at || 25} or more is fearful. That is known when the call is made, so it is a fair way to ask which method to trust in a market like today's.</p>
+            <p><b>Seldon and Radiant since December.</b> Their market calls are anchored to each stock's long-run drift. Before, they were right less often than always up; now they are close to it. They still do not beat it.</p>
             <p>None of this is investment advice.</p></section>`;
         body.querySelectorAll(".st-tabs button").forEach((b) => b.addEventListener("click", () => { state.frame = b.dataset.f; keep(); draw(); }));
+        body.querySelectorAll("[data-mood]").forEach((b) => b.addEventListener("click", () => { state.mood = b.dataset.mood; keep(); draw(); }));
         body.querySelector(".st-pick select").addEventListener("change", (e) => { state.id = e.target.value; keep(); draw(); });
         body.querySelectorAll("[data-sid]").forEach((tr) => tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tr.click(); } }));
         body.querySelectorAll("[data-sid]").forEach((tr) => tr.addEventListener("click", () => {

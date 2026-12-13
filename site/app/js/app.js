@@ -589,16 +589,37 @@
     .concat(D.series.map((r) => ({ label: `${r.title} track record`, hint: "series page", go: "#series/" + r.id })))
     .concat(lab ? lab.series.map((s) => ({ label: `${s.title} in the Lab`, hint: "lab", go: "#lab/" + s.id })) : []);
   let hits = [], sel = 0;
+  // Terminal codes (AAPL, XAU, N:WAR, WX:LON) answer straight away, like a market terminal's command line:
+  // the first row is the plain call now, how sure it is and how often calls like it were right.
+  const nowBy = {}; ((D.tally || {}).now || []).forEach((c) => (nowBy[c.id] = c));
+  let codes = null;
+  function codeHit(q) {
+    if (!codes) { codes = {}; if (window.WPTerminal && window.WPTerminal.codeOf) D.outlook.forEach((o) => (codes[window.WPTerminal.codeOf(o)] = o.id)); }
+    return codes[q.toUpperCase()] || (D.outlook.some((o) => o.id === q.toLowerCase()) ? q.toLowerCase() : null);
+  }
+  function answer(q, found) {
+    let id = codeHit(q);
+    if (!id) { const h = found.find((x) => /^#(outlook|today|series|terminal|markets|studio)\//.test(x.go)); id = h ? decodeURIComponent(h.go.split("/")[1]) : null; }
+    const c = id && nowBy[id];
+    if (!c) return null;
+    const code = window.WPTerminal && window.WPTerminal.codeOf ? window.WPTerminal.codeOf(D.outlook.find((o) => o.id === id) || { id }) : id.toUpperCase();
+    const rec = c.record && c.record.n ? ` · right ${c.record.right} of ${c.record.n} before` : "";
+    return { label: c.call, hint: `${code} · ${Math.round(c.chance * 100)}% sure${rec}`, go: "#series/" + id, up: c.up, answer: true };
+  }
   function search() {
     const q = cmd.value.trim().toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);  // every word must appear, in any order
     hits = (q ? entries.filter((e) => { const t = (e.label + " " + e.hint).toLowerCase(); return words.every((w) => t.includes(w)); }) : entries.slice(0, VIEWS.length)).slice(0, 9);
+    const a = q ? answer(cmd.value.trim(), hits) : null;
+    if (a) hits = [a].concat(hits).slice(0, 9);
     sel = 0; paint();
   }
   function paint() {
     list.hidden = !hits.length || document.activeElement !== cmd;
     cmd.setAttribute("aria-expanded", String(!list.hidden));
-    list.innerHTML = hits.map((h, i) => `<li role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}">${esc(h.label)}<small>${esc(h.hint)}</small></li>`).join("");
+    list.innerHTML = hits.map((h, i) => h.answer
+      ? `<li role="option" id="cmd-${i}" class="cmd-ans" aria-selected="${i === sel}" data-i="${i}"><span><i class="${h.up ? "up" : "down"}" aria-hidden="true">${h.up ? "▲" : "▼"}</i>${esc(h.label)}</span><small>${esc(h.hint)}</small></li>`
+      : `<li role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}">${esc(h.label)}<small>${esc(h.hint)}</small></li>`).join("");
     cmd.setAttribute("aria-activedescendant", hits.length ? "cmd-" + sel : "");
   }
   function run(h) {
@@ -620,6 +641,7 @@
 
   // ---------- keys ----------
   document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) { e.preventDefault(); cmd.focus(); cmd.select(); return; }  // ⌘K / Ctrl+K, as on a Mac
     if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === "/") { e.preventDefault(); cmd.focus(); return; }
     if (e.key === "?") { e.preventDefault(); help(); return; }

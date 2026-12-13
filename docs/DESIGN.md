@@ -45,12 +45,20 @@ apart as before.
 
 ### Type
 
-- **Newsreader** (display serif): page titles, the landing headline and the Lab's verdict. It's a
-  newspaper face, which suits a ledger of public predictions.
-- **IBM Plex Sans**: the interface. Panel headers are small uppercase labels, because in a terminal
-  they *are* the labels of the panels, not decoration above a headline.
-- **IBM Plex Mono**: only where characters must line up: numbers in tables, dates, tickers, axis ticks
-  and code.
+- **The system font** (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android): in the
+  app since December 2026, for titles and the interface alike, as Apple's guidelines advise. Large titles
+  are bold and tightly spaced; everything else is plain text at a comfortable size.
+- **Newsreader** (display serif) and **IBM Plex Sans** stay on the landing page and the README art.
+- **IBM Plex Mono**: only where characters must line up: numbers in tables, dates, tickers, axis ticks,
+  code and the terminal-style command bar.
+
+### Calm by default (December 2026)
+
+Apple's principles of clarity and deference, applied to a page that had grown to 8,500 pixels: Today
+shows a large title and four small cards, each one idea with one number, and folds every other section
+behind a one-line summary that opens with a tap and remembers its state. Corners are rounder (10 to 16
+pixels) and cards carry one idea each. The terminal side, after FinceptTerminal's command line, lives in
+one place: the command bar, where a ticker code answers at once.
 
 Type scale: 11, 12, 13, 14, 16, 20, 28, 40, 54 pixels. Spacing scale: 4, 8, 12, 16, 24, 32, 48.
 

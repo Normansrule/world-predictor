@@ -18,9 +18,9 @@
     "America/New_York": "new_york", "America/Detroit": "new_york", "America/Chicago": "new_york", "America/Toronto": "toronto|new_york", "America/Montreal": "toronto|new_york",
     "America/Los_Angeles": "los_angeles", "America/Vancouver": "los_angeles", "America/Phoenix": "los_angeles", "America/Denver": "los_angeles",
     "America/Mexico_City": "mexico_city", "America/Sao_Paulo": "sao_paulo", "America/Argentina/Buenos_Aires": "buenos_aires|sao_paulo", "America/Montevideo": "buenos_aires|sao_paulo",
-    "Asia/Tokyo": "tokyo", "Asia/Seoul": "seoul|tokyo", "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "singapore", "Asia/Jakarta": "singapore", "Asia/Bangkok": "singapore", "Asia/Dubai": "dubai|new_delhi", "Asia/Muscat": "dubai|new_delhi", "Asia/Riyadh": "dubai|new_delhi", "Asia/Qatar": "dubai|new_delhi",
+    "Asia/Tokyo": "tokyo", "Asia/Seoul": "seoul|tokyo", "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "singapore", "Asia/Bangkok": "bangkok|singapore", "Asia/Dubai": "dubai|new_delhi", "Asia/Muscat": "dubai|new_delhi", "Asia/Riyadh": "dubai|new_delhi", "Asia/Qatar": "dubai|new_delhi",
     "Asia/Kolkata": "new_delhi", "Asia/Calcutta": "new_delhi", "Australia/Sydney": "sydney", "Australia/Melbourne": "sydney", "Australia/Brisbane": "sydney",
-    "Africa/Cairo": "cairo", "Africa/Johannesburg": "cape_town", "Africa/Lagos": "lagos|cape_town", "Africa/Accra": "lagos|cape_town", "Africa/Nairobi": "nairobi", "Africa/Addis_Ababa": "nairobi", "Africa/Kampala": "nairobi", "Africa/Dar_es_Salaam": "nairobi",
+    "Africa/Cairo": "cairo", "Africa/Johannesburg": "cape_town", "Africa/Lagos": "lagos|cape_town", "Africa/Accra": "lagos|cape_town", "Africa/Nairobi": "nairobi", "Asia/Jakarta": "jakarta|singapore", "Europe/Istanbul": "istanbul|cairo", "Europe/Athens": "istanbul|berlin", "Asia/Pontianak": "jakarta|singapore", "Asia/Makassar": "jakarta|singapore", "Africa/Addis_Ababa": "nairobi", "Africa/Kampala": "nairobi", "Africa/Dar_es_Salaam": "nairobi",
   };
 
   // Every city with a temperature or rain call this week, from the plain calls the Track record keeps.

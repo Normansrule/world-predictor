@@ -421,7 +421,37 @@
           "evidence": "src/psychohistory/ledger.py"
         },
         {
-          "title": "220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, strike news, e-bikes, Nairobi weather",
+          "title": "220 series: GE Aerospace, Shopify, Sony, UPS, Uber, the Swedish krona, heating oil, crypto news, e-bikes, Nairobi weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "The last 12 months beside every method's long record on the Stocks desk, and the stock names stay put while you scroll the table on a phone",
+          "done": true,
+          "evidence": "src/psychohistory/quant.py"
+        },
+        {
+          "title": "230 series: Airbnb, Palantir, Spotify, Toyota, SAP, the Polish zloty, aluminium, refugee news, 3D printing, Jakarta weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "Calm days and fearful days (by the VIX on the day of each call) scored apart on the Stocks desk",
+          "done": true,
+          "evidence": "src/psychohistory/quant.py"
+        },
+        {
+          "title": "240 series: Merck, Bank of America, Lockheed Martin, Arm, Micron, the Chinese yuan, lean hogs, shipping news, sodium-ion batteries, Istanbul weather",
+          "done": true,
+          "evidence": "src/psychohistory/catalog.py"
+        },
+        {
+          "title": "A calmer Today (a large title, four small cards, the rest one tap away), a terminal-style command bar on ⌘K, and the Panic room stage in Call It",
+          "done": true,
+          "evidence": "site/app/js/today.js"
+        },
+        {
+          "title": "250 series: Applied Materials, ServiceNow, RTX, Union Pacific, HSBC, the Norwegian krone, gasoline, volcano news, data centers, Bangkok weather",
           "done": true,
           "evidence": "src/psychohistory/catalog.py"
         }

@@ -22,13 +22,14 @@
     ["lone", "Lone wolf", "Call it right when all three machines got it wrong"], ["combo8", "Combo king", "Reach an ×3 combo"], ["hard", "Hard as nails", "Finish a Hard mode run"],
     ["marathon", "Long haul", "Finish a Marathon"], ["daily7", "Week of dailies", "Play the daily five seven days running"], ["coin90", "Beyond luck", "Beat 90% of coin flippers in a run"],
     ["topic", "Specialist", "Beat TimesFM in a run on one topic"], ["allround", "All-rounder", "Call at least five in every area"],
-    ["rival", "Rival", "Beat a friend's score on their challenge"],
+    ["rival", "Rival", "Beat a friend's score on their challenge"], ["cool", "Cool head", "Get more than half your calls right in the Panic room"],
   ];
   // Stages: unlocked by level. Each changes how much you see, how long you get and which rounds are dealt.
   const STAGES = [
     { key: "warm", name: "Warm-up", lvl: 0, n: 8, eyes: [7], limit: { dir: 22, eye: 30 }, ctx: 120, mult: 1, how: "More chart, more time. A gentle start." },
     { key: "classic", name: "Classic", lvl: 0, n: 10, eyes: [4, 9], limit: { dir: 15, eye: 22 }, ctx: 90, mult: 1, how: "Ten rounds, two bullseyes, a 15-second clock." },
     { key: "split", name: "Split decision", lvl: 2, n: 10, eyes: [9], limit: { dir: 15, eye: 22 }, ctx: 90, mult: 1.25, split: true, how: "Only stretches where the machines disagreed. Somebody is wrong." },
+    { key: "panic", name: "Panic room", lvl: 3, n: 10, eyes: [9], limit: { dir: 15, eye: 22 }, ctx: 90, mult: 1.25, fear: true, how: "Only markets, only on days the VIX fear gauge was 25 or more. Keep your head." },
     { key: "hard", name: "Hard mode", lvl: 4, n: 12, eyes: [3, 7, 11], limit: { dir: 9, eye: 15 }, ctx: 30, mult: 1.5, how: "A month of chart, nine seconds, three bullseyes. Points ×1.5." },
     { key: "marathon", name: "Marathon", lvl: 6, n: 20, eyes: [4, 9, 14, 19], limit: { dir: 12, eye: 18 }, ctx: 60, mult: 1.5, split: true, how: "Twenty split rounds back to back. Points ×1.5." },
   ];
@@ -142,6 +143,15 @@
     return (J._w = out);
   }
   // A window where the machines disagreed on the way it would go: at least two called, not all the same way.
+  // The VIX "fear gauge" on a day (the last close on or before it), from the VIX race file: past data only.
+  const FEAR_AT = 25;
+  function vixOn(V, date) {
+    if (!V || !V.dates) return null;
+    let lo = 0, hi = V.dates.length - 1, k = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (V.dates[mid] <= date) { k = mid; lo = mid + 1; } else hi = mid - 1; }
+    for (; k >= 0; k--) if (V.actual[k] != null) return V.actual[k];
+    return null;
+  }
   function split(J, w) {
     const calls = MODELS.map(([m]) => (J.m[m] && J.m[m][w.end] != null ? Math.sign(J.m[m][w.end] - J.actual[w.li]) : null)).filter((c) => c);
     return calls.length >= 2 && new Set(calls).size > 1;
@@ -170,12 +180,15 @@
   // Draw n rounds: spread over the areas, never the same series twice, no window seen in the last 300.
   async function deal(D, n, rand, eyes, avoidSeen, area, opt = {}) {
     const all = pool(D), meta = all.meta;
+    if (opt.fear) area = "markets";  // the Panic room: markets on fearful days only
+    const V = opt.fear ? await file("vix") : null;
+    if (opt.fear && !(V && V.dates)) return [];
     const ids = area && area !== "mix" && all.ids.some((id) => meta[id].domain === area) ? all.ids.filter((id) => meta[id].domain === area) : all.ids;
     const byArea = {};
     ids.forEach((id) => (byArea[meta[id].domain] = byArea[meta[id].domain] || []).push(id));
     const areas = Object.keys(byArea).sort();
     const order = [], used = new Set();
-    for (let k = 0; order.length < Math.min(n * (opt.split ? 6 : 3), ids.length) && k < 4000; k++) {
+    for (let k = 0; order.length < Math.min(n * (opt.split || opt.fear ? 6 : 3), ids.length) && k < 4000; k++) {
       const list = byArea[areas[Math.floor(rand() * areas.length)]];
       const id = list[Math.floor(rand() * list.length)];
       if (!used.has(id)) { used.add(id); order.push(id); }
@@ -186,10 +199,12 @@
       if (out.length >= n) break;
       const J = await file(id);
       if (!J) continue;
-      const W = windows(J).filter((w) => !seen.has(`${id}@${J.dates[w.li]}`) && (!opt.split || split(J, w)));
+      const W = windows(J).filter((w) => !seen.has(`${id}@${J.dates[w.li]}`) && (!opt.split || split(J, w)) && (!opt.fear || vixOn(V, J.dates[w.li]) >= FEAR_AT));
       if (!W.length) continue;
       const kind = eyes.includes(out.length) ? "eye" : "dir";
-      out.push(build(J, W[Math.floor(rand() * W.length)], meta[id], kind, opt.ctx || 90));
+      const R = build(J, W[Math.floor(rand() * W.length)], meta[id], kind, opt.ctx || 90);
+      if (opt.fear) R.vix = vixOn(V, R.from);
+      out.push(R);
     }
     return out;
   }
@@ -293,7 +308,7 @@
     const topic = isDaily ? "mix" : P.topic || "mix";
     Object.assign(G, { screen: "load", mode, stage: st, n, topic, relaxed: !!P.relaxed, rounds: [], i: 0, score: 0, streak: 0, best: 0, conf: 1, log: [], crowd: 0, tally: { you: 0, tfm: 0, seldon: 0, radiant: 0, dirs: 0 } });
     paint();
-    deal(Dref, n, rng(seed), eyes, !isDaily, topic, { ctx: st.ctx, split: !!st.split }).then((R) => {
+    deal(Dref, n, rng(seed), eyes, !isDaily, topic, { ctx: st.ctx, split: !!st.split, fear: !!st.fear }).then((R) => {
       if (!R.length) { G.screen = "empty"; paint(); return; }
       G.rounds = R; G.n = R.length; G.screen = "round"; begin();
     });
@@ -415,6 +430,7 @@
     if (G.mode === "vs" && G.vs && G.score > G.vs.s) award("rival");
     if (G.mode === "quick" && G.stage && G.stage.key === "hard") award("hard");
     if (G.mode === "quick" && G.stage && G.stage.key === "marathon") award("marathon");
+    if (G.mode === "quick" && G.stage && G.stage.key === "panic" && T.dirs && T.you / T.dirs > 0.5) award("cool");
     G.coin = A().coinBeat(T.you, T.dirs);
     if (T.dirs >= 5 && G.coin >= 0.9) award("coin90");
     G.self = A().selfRank(G.score, (P.history || []).filter((h) => h.m === G.mode && (h.g || "classic") === ((G.stage && G.stage.key) || "classic")).map((h) => h.s));
@@ -456,7 +472,7 @@
   function roundView() {
     const R = G.rounds[G.i], v = G.verdict, rev = G.phase === "reveal";
     const ask = R.kind === "eye" ? `Bullseye: where will it be, ${R.days >= 10 ? `about ${Math.round(R.days / 7)} weeks` : `${R.days} days`} later?` : `Higher or lower, ${R.days >= 10 ? `about ${Math.round(R.days / 7)} weeks` : `${R.days} days`} later?`;
-    const head = `<div class="pl-q"><span class="tag" style="--c:var(--${R.domain})">${esc(AREA[R.domain] || R.domain)}</span><h2>${esc(R.title)}</h2>
+    const head = `<div class="pl-q"><span class="tag" style="--c:var(--${R.domain})">${esc(AREA[R.domain] || R.domain)}</span>${R.vix != null ? `<span class="tag pl-fear" title="The VIX fear gauge on the day this stretch starts">VIX ${R.vix.toFixed(0)}: a fearful day</span>` : ""}<h2>${esc(R.title)}</h2>
       <p>${rev ? `${day(R.from)} to ${day(R.to)}: it went ${R.up > 0 ? "up" : "down"} <b class="${R.up > 0 ? "up" : "down"}">${R.domain === "weather" ? `${R.end > R.last ? "+" : "−"}${Math.abs(R.end - R.last).toFixed(1)} °C` : pctTxt(R.change)}</b>` : `A real stretch from the past, dates hidden. ${esc(ask)}`}</p></div>`;
     const ctrl = rev ? reveal(R, v) : R.kind === "eye"
       ? `<div class="pl-ctl eye"><p class="pl-hint">Drag the dot on the right, or use <kbd>↑</kbd> <kbd>↓</kbd>. Closer than TimesFM and Seldon pays more.</p>
@@ -579,13 +595,21 @@
     return `<div class="pl-end card"><p class="pl-kicker">${G.mode === "vs" ? "A friend's challenge" : G.mode === "daily" ? `Daily five · ${day(today())}` : G.topic && G.topic !== "mix" ? `${esc((G.stage && G.stage.name) || "Quick run")} · ${esc(AREA[G.topic])}` : esc((G.stage && G.stage.name) || "Quick run")} · ${esc(grade)}</p>
       <div class="pl-pip-row small"><div class="pl-pip">${A().pip(pipMood, 72)}</div><p class="pl-bubble">${esc(pipLine)}</p></div>
       <h1 class="pl-final"><b data-final>0</b><small>points${G.newBest ? " · new best!" : ""}</small></h1><div class="pl-sqs">${sq}</div>
-      ${vsLine}<p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p>${ranks}<div class="pl-vsw">${rows}</div>
+      ${vsLine}<p class="pl-say">${esc(verdict)} Best streak ${G.best}.</p>${panicLine()}${ranks}<div class="pl-vsw">${rows}</div>
       <div class="pl-level slim"><div class="pl-lv"><b>${L.n + 1}</b><small>level</small></div><div><p><b>+${G.gain} XP</b>${up ? ` · level up: <b>${esc(L.name)}</b>` : ` · ${esc(L.name)}`}</p><i class="pl-xp"><s data-xp="${L.into / L.need}"></s></i></div></div>
       ${up ? A().OUTFITS.filter((o) => o.lvl > G.before.n && o.lvl <= L.n).map((o) => `<p class="pl-unlock">New for Pip: <b>${esc(o.name)}</b>. Try it on in Pip's wardrobe.</p>`).join("") : ""}
       ${fresh ? `<div class="pl-badges">${fresh}</div>` : ""}
       <div class="pl-cta"><button class="pl-go" data-act="again">Play again <kbd>Enter</kbd></button><button class="pl-ghost" data-act="challenge" title="A link to these exact rounds, with your score to beat">Challenge a friend</button><button class="pl-ghost" data-act="share">Share</button><button class="pl-ghost" data-act="lobby">Back</button></div>
       ${review()}
       <p class="pl-note">Practice on the past: TimesFM, Seldon and Radiant made these calls from only the data before each window. "Coin flippers" is the exact chance a random guesser would do worse on ${T.dirs} calls; your earlier runs are the ones kept in this browser. There is no server and no table of other players. Not financial advice.</p></div>`;
+  }
+
+  // After a Panic room run: what the markets really did in those scary stretches, so the lesson is the data's.
+  function panicLine() {
+    const R = G.rounds.filter((r, k) => r.vix != null && G.log[k]);
+    if (!R.length) return "";
+    const rose = R.filter((r) => r.up > 0).length;
+    return `<p class="pl-note pl-panic">In these ${R.length} fearful stretches the market rose ${rose} time${rose === 1 ? "" : "s"} and fell ${R.length - rose}. ${rose * 2 > R.length ? "Fear often passed: prices recovered more often than not." : rose * 2 === R.length ? "A coin flip: fear told you nothing about the next few weeks." : "Here fear was right more often than not."} The Stocks desk scores every method on fearful days like these.</p>`;
   }
 
   // Every round of the run, so a player can see what they called, what happened and open the series.
@@ -714,5 +738,5 @@
     if (G.screen === "round" && G.phase === "call") { paint(); clock(); } else paint();
   }
 
-  window.WPPlay = { render, _test: { wearable: (k, xp) => { const o = A().OUTFITS.find((x) => x.key === k); return !!o && level(xp).n >= o.lvl; }, windows, build, domainOf, level, rng, hash, pool, dealKeys, readChallenge, b64, split, STAGES, comboOf } };
+  window.WPPlay = { render, _test: { wearable: (k, xp) => { const o = A().OUTFITS.find((x) => x.key === k); return !!o && level(xp).n >= o.lvl; }, windows, build, domainOf, level, rng, hash, pool, dealKeys, readChallenge, b64, split, STAGES, comboOf, vixOn, deal } };
 })();

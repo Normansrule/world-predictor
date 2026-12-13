@@ -726,15 +726,25 @@ def cmd_stocks(args) -> None:
     from . import quant
     series = _load(quant.specs(), args.data_dir)
     table = quant.backtest(series)
-    scores = quant.score(table) if len(table) else pd.DataFrame(columns=["series_id", "frame", "rule", "n", "hit", "share"])
+    empty = pd.DataFrame(columns=["series_id", "frame", "rule", "n", "hit", "share"])
+    scores = quant.score(table) if len(table) else empty
+    # The last twelve months on their own: has each method's record held up lately?
+    recent, starts = quant.recent_scores(table)
+    moods = quant.mood_scores(table)
+    since = quant.recent_since(table[table["frame"] == "day"]) if len(table) else None
     cache = race.load_cache(args.out_dir / "race")
     if len(cache):
         mk = {s.id for s in quant.specs()}
         cache = cache[cache["series_id"].isin(mk)]
-        scores = pd.concat([scores, quant.model_scores(race.paths({k: v for k, v in series.items() if k in mk}, cache), series)], ignore_index=True)
+        paths = race.paths({k: v for k, v in series.items() if k in mk}, cache)
+        scores = pd.concat([scores, quant.model_scores(paths, series)], ignore_index=True)
+        if since is not None:
+            recent = pd.concat([recent, quant.model_scores(paths, series, since)], ignore_index=True)
+        for mood in moods:
+            moods[mood] = pd.concat([moods[mood], quant.model_scores(paths, series, mood=mood)], ignore_index=True)
     scores.to_csv(args.out_dir / "stocks_scores.csv", index=False)
     led = pd.read_csv(args.ledger) if args.ledger.exists() else None
-    book = quant.payload(series, table, scores, led)
+    book = quant.payload(series, table, scores, led, recent=recent, recent_from=starts, moods=moods)
     path = args.out_dir / "web" / "stocks.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(book, separators=(",", ":"), allow_nan=False))

@@ -7,13 +7,9 @@
   const NAMES = { radiant: "Radiant", "chronos-bolt": "Chronos-Bolt", seldon: "Seldon", "seldon-laws": "Seldon laws", "long-view": "Long view",
     "radiant-core": "Radiant core", "auto-ets": "AutoETS", ensemble: "Ensemble", naive: "No change", drift: "Drift", mean: "Seasonal mean" };
   const AREAS = { markets: "Markets", news: "World news", politics: "Politics", tech: "Technology", weather: "Weather", yearly: "Yearly" };
-  const TIER_COPY = {
-    world: ["Tell the world", "95% or more chance of going higher"],
-    major: ["Big priority", "85% to 95% chance of going higher"],
-    watch: ["Priority", "75% to 85% chance of going higher"],
-  };
+  const TIER_COPY = { world: ["Tell the world"], major: ["Big priority"], watch: ["Priority"] };
   const state = { frame: "all", id: null, open: {} };
-  const WATCH = "wp-watch-v1", TOUR = "wp-tour-v1";  // the watchlist is shared with the World terminal
+  const WATCH = "wp-watch-v1", TOUR = "wp-tour-v1", FOLDS = "wp-today-folds-v1";  // the watchlist is shared with the World terminal
   const read = (k, blank) => { try { return JSON.parse(localStorage.getItem(k)) ?? blank; } catch (e) { return blank; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: nothing kept */ } };
   const FRAMES = [["day", "Next day"], ["week", "Next week"], ["month", "Next month"], ["year", "Next year"], ["y5", "Next 5 years"], ["y10", "Next 10 years"]];
@@ -116,21 +112,6 @@
   }
 
   // ---------- hero ----------
-  function hero(F) {
-    const n = (k) => F.alerts.filter((a) => a.tier === k).length;
-    const lb = D.leaderboard, bench = lb && lb.rows.find((r) => r.model === model), rad = lb && lb.rows.find((r) => r.model === "radiant");
-    const edge = bench && rad ? `Radiant missed by ${(rad.smape * 100).toFixed(2)}% on average in the newest backtest, ${modelName} by ${(bench.smape * 100).toFixed(2)}%.` : "";
-    return `<section class="hero-t">
-      <div class="orb" aria-hidden="true"></div>
-      <p class="eyebrow">${esc(D.meta.demo ? "Demo data" : "Sealed " + (D.outlook[0] ? D.outlook[0].made_on : D.meta.generated))} · ${F.items.length} series · six time frames</p>
-      <h1 id="today-h">What happens next, <span class="grad">and how sure we are.</span></h1>
-      <p class="lede">${esc(modelName)}, Radiant and their rivals forecast the world every week. Here is everything they give a 75% or better chance of going higher, from tomorrow to ten years out, and how often calls like these came true. ${esc(edge)}</p>
-      <div class="counters" role="list">
-        ${["world", "major", "watch"].map((k) => `<a role="listitem" class="counter t-${k}" href="#today" data-jump="${k}"><b data-n="${n(k)}">${n(k)}</b><span>${TIER_COPY[k][0]}</span><small>${TIER_COPY[k][1]}</small></a>`).join("")}
-      </div>
-      <a class="play-promo" href="#play"><span class="pp-new">New</span><span class="pp-t"><b>Call It</b>: a real chart, the ending hidden. Can you call it better than TimesFM?</span><span class="pp-go">Play</span></a>${F.fallback ? `<p class="fallback">Read in your browser from this week's sealed forecasts. Each tier's record, the 70% club and the year-to-decade frames arrive with the next forecast run.</p>` : ""}</section>`;
-  }
-
   // ---------- alerts ----------
   function record(key) {
     const R = D.frames.record, get = (src, models) => {
@@ -348,7 +329,45 @@
   }
 
   // The screen, top to bottom. Every change redraws it in place and keeps the scroll position.
-  const page = (F) => tour() + hero(F) + '<div data-mood hidden></div>' + (window.WPRecord ? window.WPRecord.since(D) + window.WPRecord.now(D, 9) : "") + (window.WPCity ? window.WPCity.card(D) : "") + (window.WPThree ? window.WPThree.movers(D) : "") + watchlist(F) + (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : "") + alerts(F) + brief(F) + frames(F) + history(F) + trust(F);
+  // ---------- at a glance: a few small packets first, everything else one tap away ----------
+  // Apple's rule of thumb: show the few things most people came for, and let the rest unfold on request.
+  function glance(F) {
+    const T = D.tally || {}, tot = T.record && T.record.total, first = T.record && T.record.first;
+    const now = (T.now || []).slice().sort((a, b) => b.chance - a.chance || (b.record ? b.record.share : 0) - (a.record ? a.record.share : 0));
+    const top = now[0];
+    const vixO = (D.outlook || []).find((o) => o.id === "vix"), vh = vixO && vixO.history && vixO.history[vixO.history.length - 1];
+    const vix = vh ? +vh[1] : null, scared = vix != null && vix >= 25;
+    const tile = (href, label, big, small, cls = "") => `<a class="gl-tile ${cls}" href="${href}"><span class="gl-l">${label}</span><b class="gl-b">${big}</b><span class="gl-s">${small}</span></a>`;
+    const tiles = [
+      tot && tot.n ? tile("#record", "Right so far", pct(tot.share), `${tot.right.toLocaleString()} of ${tot.n.toLocaleString()} calls${first ? ` since ${esc(day(first))}` : ""}`) : "",
+      top ? tile(`#series/${encodeURIComponent(top.id)}`, "Surest call", `<i class="gl-arrow ${top.up ? "up" : "down"}" aria-hidden="true">${top.up ? "▲" : "▼"}</i> ${esc(top.call)}`, `${pct(top.chance)} sure${top.record && top.record.n ? ` · right ${top.record.right} of ${top.record.n} before` : ""}`) : "",
+      vix != null ? tile("#stocks", "Market mood", scared ? "Fearful" : "Calm", `VIX ${vix.toFixed(1)} on ${esc(day(vh[0]))} · fearful at 25`, scared ? "down" : "up") : "",
+      tile("#play", "Call It", "Play", "A real chart, the ending hidden. Beat the machines.", "play"),
+    ].filter(Boolean).join("");
+    return `<section class="glance" aria-labelledby="today-h">
+      <p class="eyebrow">${esc(D.meta.demo ? "Demo data" : "Sealed " + (D.outlook[0] ? D.outlook[0].made_on : D.meta.generated))} · ${F.items.length} series</p>
+      <h1 id="today-h">Today</h1>
+      <p class="gl-lede">What the forecasts say, and how often they have been right. Tap a card, or open a section below.</p>
+      <div class="gl-tiles">${tiles}</div>${F.fallback ? `<p class="fallback">Read in your browser from this week's sealed forecasts; the full Today fills in after the next weekly run.</p>` : ""}</section>`;
+  }
+  const FOLD_OPEN = { now: true };
+  function fold(key, title, hint, html) {
+    if (!html) return "";
+    const saved = read(FOLDS, {}), open = key in saved ? saved[key] : !!FOLD_OPEN[key];
+    return `<details class="fold" data-fold="${key}" ${open ? "open" : ""}><summary><span class="fd-t">${esc(title)}</span><span class="fd-h">${esc(hint)}</span></summary><div class="fd-body">${html}</div></details>`;
+  }
+  function openFold(key) { const f = read(FOLDS, {}); f[key] = true; write(FOLDS, f); }
+  const page = (F) => tour() + glance(F) + (window.WPRecord ? window.WPRecord.since(D) : "")
+    + fold("now", "This week's calls", "In plain words, with how sure each one is", window.WPRecord ? window.WPRecord.now(D, 4) : "")
+    + fold("city", "Your city", "Warmer or cooler, and will it rain", window.WPCity ? window.WPCity.card(D) : "")
+    + fold("mood", "Market fear", "The VIX and what usually follows", '<div data-mood hidden></div>')
+    + fold("movers", "Movers and sleepers", "Most likely to move, most likely to stay put", window.WPThree ? window.WPThree.movers(D) : "")
+    + watchlist(F)
+    + fold("world", "World events and coming up", "Chances of real events, and what is due when", (window.WPEvents ? window.WPEvents.teaser(D) : "") + (window.WPCalendar ? window.WPCalendar.teaser(D) : "") + (window.WPSpikes ? window.WPSpikes.teaser(D) : ""))
+    + fold("alerts", "Surest rises", `${F.alerts.length} calls at 75% or more`, alerts(F))
+    + fold("brief", "The brief", "This week in a few lines", brief(F))
+    + fold("series", "One series, every time frame", "Pick any series: a day to ten years, and its history", frames(F) + history(F))
+    + fold("trust", "Who to trust", "Every forecaster, closest first", trust(F));
   const link = () => `#today/${state.id}${state.frame !== "all" ? ":" + state.frame : ""}`;
 
   function render(host, data, arg) {
@@ -361,6 +380,7 @@
       const [id, frame] = decodeURIComponent(arg).split(":");
       if (F.items.some((x) => x.id === id)) state.id = id;
       if (frame && F.frames.some(([k]) => k === frame)) state.frame = frame;
+      openFold("series");
     }
     if (!state.id || !F.items.some((x) => x.id === state.id)) state.id = F.items.some((x) => x.id === "sp500") ? "sp500" : F.items[0].id;
     host.innerHTML = page(F);
@@ -369,13 +389,20 @@
     if (window.WPCity) window.WPCity.wire(host, D);
     host.querySelectorAll(".counter b").forEach(count);
     if (arg) requestAnimationFrame(() => { const h = document.getElementById("tf-h"); if (h) h.scrollIntoView({ block: "start" }); });
+    // A section drawn while folded has no width: draw its charts when it opens, and remember the choice.
+    if (!host.dataset.folds) host.addEventListener("toggle", (e) => {
+      const f = e.target.closest && e.target.closest("details.fold"); if (!f || e.target !== f) return;
+      const saved = read(FOLDS, {}); saved[f.dataset.fold] = f.open; write(FOLDS, saved);
+      if (f.open) { drawHistory(); if (window.WPCity) window.WPCity.wire(host, D); }
+    }, { capture: true });
+    host.dataset.folds = "1";
     host.onclick = (e) => {
       const t = (sel) => e.target.closest(sel);
       const seg = t(".seg-b"), more = t(".more-b"), al = t(".alert"), jump = t("[data-jump]"), pick = t("[data-pick]");
       if (seg) { state.frame = seg.dataset.frame; repaint(host, F); }
       else if (more) { state.open[more.dataset.lane] = !state.open[more.dataset.lane]; repaint(host, F); }
-      else if (al || pick) { state.id = (al || pick).dataset[al ? "id" : "pick"]; repaint(host, F); document.getElementById("tf-h").scrollIntoView({ behavior: "smooth", block: "start" }); }
-      else if (jump) { e.preventDefault(); const lane = document.getElementById("lane-" + jump.dataset.jump); if (lane) lane.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (al || pick) { openFold("series"); state.id = (al || pick).dataset[al ? "id" : "pick"]; repaint(host, F); document.getElementById("tf-h").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (jump) { e.preventDefault(); openFold("alerts"); host.querySelector('[data-fold="alerts"]').open = true; const lane = document.getElementById("lane-" + jump.dataset.jump); if (lane) lane.scrollIntoView({ behavior: "smooth", block: "start" }); }
       else if (t("[data-tour]")) { write(TOUR, true); repaint(host, F); }
       else if (t("[data-star]")) {
         const ids = read(WATCH, []), on = ids.includes(state.id);

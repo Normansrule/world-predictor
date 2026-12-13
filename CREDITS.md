@@ -130,7 +130,15 @@ Twenty open-source repositories and the modelling theories this project draws on
   Paul Bakaus (Apache-2.0), [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT) and
   [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT). The concept, colours, type and
   how it was audited are in [docs/DESIGN.md](docs/DESIGN.md).
-- **Fonts.** Newsreader, IBM Plex Sans and IBM Plex Mono, all under the SIL Open Font Licence, served by Google Fonts.
+- **Fonts.** The app uses each device's own system font (San Francisco on Apple devices) and IBM Plex Mono for
+  terminal readouts; the landing page and README art also use Newsreader and IBM Plex Sans. All three are under
+  the SIL Open Font Licence, served by Google Fonts.
+- **Calmer design and the command bar (December 2026).** Ideas only, no code: Apple's Human Interface
+  Guidelines, read through the Apple-Hig-Designer guide (MIT) and the apple-design-skill mirror (Apache-2.0;
+  the guidelines themselves belong to Apple Inc.), for the large title, a few small cards first and the rest
+  one tap away; and [FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal) by Fincept
+  Corporation (AGPL-3.0), for the terminal-style command bar that answers a ticker code at once. No Fincept
+  code was copied, so its AGPL licence does not apply here.
 
 - **World Monitor** by koala73 (AGPL-3.0) <https://github.com/koala73/worldmonitor>, and Alek's fork
   **Terra Atlas** <https://github.com/Normansrule/worldmonitor>. World Predictor borrows their product
