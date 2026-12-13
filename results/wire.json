@@ -1,55 +1,6 @@
 {
- "fetched": "2026-12-12T12:40Z",
+ "fetched": "2026-12-13T08:05Z",
  "topics": {
-  "news_strikes": {
-   "query": "(strike OR walkout OR \"labor union\" OR \"trade union\")",
-   "articles": [
-    {
-     "title": "Trump seeks early meeting with Israel incoming prime minister Gadi Eisenkot , source",
-     "url": "https://www.ynetnews.com/article/byh9jhwx7x",
-     "domain": "ynetnews.com",
-     "country": "Israel",
-     "seen": "2026-12-09T23:45Z"
-    },
-    {
-     "title": "Winning Locations Of Last Night Lotto Draw",
-     "url": "https://www.scoop.co.nz/stories/BU2612/S00133/winning-locations-of-last-nights-lotto-draw.htm",
-     "domain": "scoop.co.nz",
-     "country": "New Zealand",
-     "seen": "2026-12-09T23:45Z"
-    },
-    {
-     "title": "Nevada Organic Phosphate Announces BTV Engagement and VRIC Attendance",
-     "url": "https://www.prnewswire.com/news-releases/nevada-organic-phosphate-announces-btv-engagement-and-vric-attendance-302962581.html",
-     "domain": "prnewswire.com",
-     "country": "United States",
-     "seen": "2026-12-09T23:45Z"
-    },
-    {
-     "title": "Lawless monster : Todd Blanche torched as Epstein revelations renew  cover - up  fears",
-     "url": "https://www.rawstory.com/epstein-files-2678676526/",
-     "domain": "rawstory.com",
-     "country": "United States",
-     "seen": "2026-12-09T23:45Z"
-    },
-    {
-     "title": "Feds challenge new Illinois law offering in - state tuition to noncitizens",
-     "url": "https://www.hometownregister.com/news/state/feds-challenge-new-illinois-law-offering-in-state-tuition-to-noncitizens/article_2fa72c13-4d9a-5116-b46b-fd306004d9c0.html",
-     "domain": "hometownregister.com",
-     "country": "",
-     "seen": "2026-12-09T23:45Z"
-    },
-    {
-     "title": "Drone kills woman in Colombia ; president says he was target",
-     "url": "https://www.inquisitr.com/de-la-espriella-drone-attack-pasto/",
-     "domain": "inquisitr.com",
-     "country": "United States",
-     "seen": "2026-12-09T23:45Z"
-    }
-   ],
-   "fetched": "2026-12-10T11:12Z",
-   "stale": true
-  },
   "news_famine": {
    "query": "(famine OR \"food crisis\" OR \"food insecurity\")",
    "articles": [
@@ -3538,10 +3489,14 @@
   }
  },
  "failed": {
-  "wiki_6g": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%226G%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&sort=DateDesc",
-  "wiki_mrna": "Refused: GDELT says: The specified phrase is too short.",
-  "wiki_vertical_farming": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%22vertical+farming%22+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=6&timespan=4d&",
-  "wiki_hydrogen": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
+  "news_crypto": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28bitcoin+OR+cryptocurrency+OR+crypto+OR+stablecoin%29+sourcelang%3Aenglish&mode=ArtList&form",
+  "news_shipping": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22container+ship%22+OR+%22shipping+rates%22+OR+%22freight+rates%22+OR+%22Red+Sea+shipping%",
+  "news_volcano": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
+  "news_migration": "skipped: the wire's time budget ran out",
+  "wiki_6g": "skipped: the wire's time budget ran out",
+  "wiki_mrna": "skipped: the wire's time budget ran out",
+  "wiki_vertical_farming": "skipped: the wire's time budget ran out",
+  "wiki_hydrogen": "skipped: the wire's time budget ran out",
   "wiki_perovskite": "skipped: the wire's time budget ran out",
   "wiki_desalination": "skipped: the wire's time budget ran out",
   "wiki_exoskeleton": "skipped: the wire's time budget ran out",
@@ -3553,6 +3508,9 @@
   "wiki_lidar": "skipped: the wire's time budget ran out",
   "wiki_starlink": "skipped: the wire's time budget ran out",
   "wiki_ebike": "skipped: the wire's time budget ran out",
+  "wiki_3d_printing": "skipped: the wire's time budget ran out",
+  "wiki_sodium_battery": "skipped: the wire's time budget ran out",
+  "wiki_data_center": "skipped: the wire's time budget ran out",
   "wiki_neuralink": "skipped: the wire's time budget ran out",
   "meta": "skipped: the wire's time budget ran out",
   "jpm": "skipped: the wire's time budget ran out",
@@ -3590,6 +3548,21 @@
   "sony": "skipped: the wire's time budget ran out",
   "ups": "skipped: the wire's time budget ran out",
   "uber": "skipped: the wire's time budget ran out",
+  "abnb": "skipped: the wire's time budget ran out",
+  "pltr": "skipped: the wire's time budget ran out",
+  "spot": "skipped: the wire's time budget ran out",
+  "toyota": "skipped: the wire's time budget ran out",
+  "sap": "skipped: the wire's time budget ran out",
+  "mrk": "skipped: the wire's time budget ran out",
+  "bac": "skipped: the wire's time budget ran out",
+  "lmt": "skipped: the wire's time budget ran out",
+  "arm": "skipped: the wire's time budget ran out",
+  "mu": "skipped: the wire's time budget ran out",
+  "amat": "skipped: the wire's time budget ran out",
+  "servicenow": "skipped: the wire's time budget ran out",
+  "rtx": "skipped: the wire's time budget ran out",
+  "unp": "skipped: the wire's time budget ran out",
+  "hsbc": "skipped: the wire's time budget ran out",
   "ko": "skipped: the wire's time budget ran out",
   "hsi": "skipped: the wire's time budget ran out",
   "brk": "skipped: the wire's time budget ran out",
@@ -3615,6 +3588,9 @@
   "usdtry": "skipped: the wire's time budget ran out",
   "usdsgd": "skipped: the wire's time budget ran out",
   "usdsek": "skipped: the wire's time budget ran out",
+  "usdpln": "skipped: the wire's time budget ran out",
+  "usdcny": "skipped: the wire's time budget ran out",
+  "usdnok": "skipped: the wire's time budget ran out",
   "platinum": "skipped: the wire's time budget ran out",
   "soybeans": "skipped: the wire's time budget ran out",
   "cocoa": "skipped: the wire's time budget ran out",
@@ -3628,6 +3604,9 @@
   "oats": "skipped: the wire's time budget ran out",
   "rice": "skipped: the wire's time budget ran out",
   "heating_oil": "skipped: the wire's time budget ran out",
+  "aluminum": "skipped: the wire's time budget ran out",
+  "lean_hogs": "skipped: the wire's time budget ran out",
+  "gasoline": "skipped: the wire's time budget ran out",
   "xrp": "skipped: the wire's time budget ran out",
   "solana": "skipped: the wire's time budget ran out",
   "news_election": "skipped: the wire's time budget ran out",
@@ -3707,7 +3686,6 @@
   "news_outbreak": "skipped: the wire's time budget ran out",
   "news_famine": "skipped: the wire's time budget ran out",
   "news_tourism": "skipped: the wire's time budget ran out",
-  "politics_border": "skipped: the wire's time budget ran out",
-  "news_strikes": "skipped: the wire's time budget ran out"
+  "politics_border": "skipped: the wire's time budget ran out"
  }
 }
