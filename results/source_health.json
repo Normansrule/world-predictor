@@ -52,14 +52,15 @@
   "2026-12-11T12:11:54Z",
   "2026-12-12T12:24:01Z",
   "2026-12-13T07:14:36Z",
-  "2026-12-15T00:24:34Z"
+  "2026-12-15T00:24:34Z",
+  "2026-12-15T16:36:15Z"
  ],
  "series": {
   "aapl": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -67,7 +68,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -75,7 +76,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -83,7 +84,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -91,7 +92,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -99,7 +100,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -107,7 +108,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -115,7 +116,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -123,7 +124,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -131,7 +132,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -139,7 +140,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -147,7 +148,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -155,7 +156,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -163,7 +164,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -171,7 +172,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -179,7 +180,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -187,7 +188,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -195,7 +196,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -203,7 +204,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -211,7 +212,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -219,7 +220,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -227,7 +228,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -235,7 +236,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -243,7 +244,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -251,7 +252,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -259,7 +260,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -267,7 +268,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -275,7 +276,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -283,7 +284,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -291,7 +292,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -299,7 +300,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -307,7 +308,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -315,7 +316,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -323,7 +324,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -331,7 +332,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -339,7 +340,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -347,7 +348,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -355,7 +356,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -363,7 +364,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -371,7 +372,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -379,7 +380,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -387,7 +388,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -395,7 +396,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -403,7 +404,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -411,7 +412,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -419,7 +420,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -427,7 +428,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -435,7 +436,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -443,7 +444,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -451,7 +452,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -459,7 +460,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -467,7 +468,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -475,7 +476,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -483,7 +484,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -491,7 +492,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -499,7 +500,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -507,7 +508,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -515,7 +516,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -523,206 +524,206 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
   "news_ai": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 14,
-   "last_ok": "2026-12-12",
-   "ok": 7,
-   "since": "2026-12-13",
-   "streak": 2
+   "last_ok": "2026-12-15",
+   "ok": 8,
+   "since": null,
+   "streak": 0
   },
   "news_climate": {
    "cached": true,
-   "error": null,
-   "failed": 24,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 25,
    "last_ok": "2026-12-15",
    "ok": 29,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "news_composite": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
   "news_crypto": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 1,
+   "failed": 2,
    "last_ok": "2026-12-13",
    "ok": 1,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_cyber": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 15,
+   "failed": 16,
    "last_ok": "2026-12-11",
    "ok": 6,
    "since": "2026-12-12",
-   "streak": 3
+   "streak": 4
   },
   "news_drought": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 10,
-   "last_ok": "2026-12-12",
-   "ok": 5,
-   "since": "2026-12-13",
-   "streak": 2
+   "last_ok": "2026-12-15",
+   "ok": 6,
+   "since": null,
+   "streak": 0
   },
   "news_earthquake": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 12,
+   "failed": 13,
    "last_ok": "2026-12-12",
    "ok": 5,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "news_election": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 26,
+   "failed": 27,
    "last_ok": "2026-12-13",
    "ok": 27,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_energy": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 585s of back-off this run (budget 600s) (used the copy through 2026-12-06)",
+   "error": null,
    "failed": 15,
-   "last_ok": "2026-12-08",
-   "ok": 6,
-   "since": "2026-12-09",
-   "streak": 6
+   "last_ok": "2026-12-15",
+   "ok": 7,
+   "since": null,
+   "streak": 0
   },
   "news_famine": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 6,
+   "failed": 7,
    "last_ok": "2026-12-11",
    "ok": 2,
    "since": "2026-12-12",
-   "streak": 3
+   "streak": 4
   },
   "news_floods": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
+   "error": null,
    "failed": 15,
-   "last_ok": "2026-12-09",
-   "ok": 5,
-   "since": "2026-12-10",
-   "streak": 5
+   "last_ok": "2026-12-15",
+   "ok": 6,
+   "since": null,
+   "streak": 0
   },
   "news_heatwave": {
    "cached": true,
-   "error": null,
-   "failed": 11,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 12,
    "last_ok": "2026-12-15",
    "ok": 8,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "news_housing": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 14,
+   "failed": 15,
    "last_ok": "2026-12-12",
    "ok": 7,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "news_inflation": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 28,
+   "failed": 29,
    "last_ok": "2026-12-13",
    "ok": 25,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_jobs": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 12,
+   "failed": 13,
    "last_ok": "2026-12-13",
    "ok": 9,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_migration": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 1,
+   "failed": 2,
    "last_ok": "2026-12-13",
    "ok": 1,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_outbreak": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 6,
+   "failed": 7,
    "last_ok": "2026-12-13",
    "ok": 2,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_pandemic": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 30,
-   "last_ok": "2026-12-11",
-   "ok": 23,
-   "since": "2026-12-12",
-   "streak": 3
+   "last_ok": "2026-12-15",
+   "ok": 24,
+   "since": null,
+   "streak": 0
   },
   "news_protest": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 27,
+   "failed": 28,
    "last_ok": "2026-12-12",
    "ok": 26,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "news_shipping": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 1,
+   "failed": 2,
    "last_ok": "2026-12-13",
    "ok": 1,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "news_shortage": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "error": null,
    "failed": 11,
-   "last_ok": "2026-12-13",
-   "ok": 5,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 6,
+   "since": null,
+   "streak": 0
   },
   "news_space": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 11,
-   "last_ok": "2026-12-12",
-   "ok": 6,
-   "since": "2026-12-13",
-   "streak": 2
+   "last_ok": "2026-12-15",
+   "ok": 7,
+   "since": null,
+   "streak": 0
   },
   "news_strikes": {
    "cached": true,
@@ -735,45 +736,45 @@
   },
   "news_tourism": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
-   "failed": 5,
+   "error": "Busy: GDELT still busy after 585s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
+   "failed": 6,
    "last_ok": "2026-12-10",
    "ok": 2,
    "since": "2026-12-11",
-   "streak": 4
+   "streak": 5
   },
   "news_volcano": {
-   "cached": false,
-   "error": null,
-   "failed": 1,
+   "cached": true,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 2,
    "last_ok": "2026-12-15",
    "ok": 1,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "news_war": {
    "cached": true,
-   "error": null,
-   "failed": 40,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 41,
    "last_ok": "2026-12-15",
    "ok": 13,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "news_wildfire": {
    "cached": true,
-   "error": null,
-   "failed": 12,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 13,
    "last_ok": "2026-12-15",
    "ok": 9,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "nflx": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -781,7 +782,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -789,7 +790,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -797,7 +798,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -805,7 +806,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -813,7 +814,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -821,7 +822,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -829,7 +830,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -837,7 +838,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -845,7 +846,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -853,7 +854,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -861,7 +862,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -869,7 +870,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -877,7 +878,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -885,7 +886,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -893,177 +894,177 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
   "politics_border": {
    "cached": true,
-   "error": null,
-   "failed": 5,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 6,
    "last_ok": "2026-12-15",
    "ok": 3,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "politics_ceasefire": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 26,
-   "last_ok": "2026-12-11",
-   "ok": 18,
-   "since": "2026-12-12",
-   "streak": 3
+   "last_ok": "2026-12-15",
+   "ok": 19,
+   "since": null,
+   "streak": 0
   },
   "politics_composite": {
    "cached": false,
    "error": null,
    "failed": 1,
    "last_ok": "2026-12-15",
-   "ok": 43,
+   "ok": 44,
    "since": null,
    "streak": 0
   },
   "politics_corruption": {
    "cached": true,
-   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28corruption+OR+bribery%29&mode=timelinevol&format=json&STARTDATETIME=20261022000000&ENDDATETIME=20261215000842&TIMELINESMOOTH=0 (used the copy through 2026-12-06)",
+   "error": null,
    "failed": 16,
-   "last_ok": "2026-12-06",
-   "ok": 3,
-   "since": "2026-12-08",
-   "streak": 7
+   "last_ok": "2026-12-15",
+   "ok": 4,
+   "since": null,
+   "streak": 0
   },
   "politics_coup": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 25,
-   "last_ok": "2026-12-11",
-   "ok": 19,
-   "since": "2026-12-12",
-   "streak": 3
+   "last_ok": "2026-12-15",
+   "ok": 20,
+   "since": null,
+   "streak": 0
   },
   "politics_debt": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 12,
+   "failed": 13,
    "last_ok": "2026-12-12",
    "ok": 5,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "politics_hostage": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+   "error": null,
    "failed": 10,
-   "last_ok": "2026-12-12",
-   "ok": 5,
-   "since": "2026-12-13",
-   "streak": 2
+   "last_ok": "2026-12-15",
+   "ok": 6,
+   "since": null,
+   "streak": 0
   },
   "politics_immigration": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
-   "failed": 16,
+   "failed": 17,
    "last_ok": "2026-12-10",
    "ok": 5,
    "since": "2026-12-11",
-   "streak": 4
+   "streak": 5
   },
   "politics_impeachment": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 29,
+   "failed": 30,
    "last_ok": "2026-12-12",
    "ok": 15,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "politics_nato": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-   "failed": 15,
+   "failed": 16,
    "last_ok": "2026-12-13",
    "ok": 6,
    "since": "2026-12-15",
-   "streak": 1
+   "streak": 2
   },
   "politics_nuclear": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 14,
+   "failed": 15,
    "last_ok": "2026-12-12",
    "ok": 3,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "politics_referendum": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
-   "failed": 32,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28referendum+OR+referendums%29&mode=timelinevol&format=json&STARTDATETIME=20261025000000&ENDDATETIME=20261215162108&TIMELINESMOOTH=0 (used the copy through 2026-12-09)",
+   "failed": 33,
    "last_ok": "2026-12-09",
    "ok": 12,
    "since": "2026-12-10",
-   "streak": 5
+   "streak": 6
   },
   "politics_resign": {
    "cached": true,
-   "error": "Busy: GDELT still busy after 570s of back-off this run (budget 600s) (used the copy through 2026-12-06)",
-   "failed": 13,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28resignation+OR+resigns+OR+%22cabinet+reshuffle%22%29&mode=timelinevol&format=json&STARTDATETIME=20261022000000&ENDDATETIME=20261215161441&TIMELINESMOOTH=0 (used the copy through 2026-12-06)",
+   "failed": 14,
    "last_ok": "2026-12-06",
    "ok": 3,
    "since": "2026-12-08",
-   "streak": 7
+   "streak": 8
   },
   "politics_sanctions": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 28,
+   "failed": 29,
    "last_ok": "2026-12-11",
    "ok": 16,
    "since": "2026-12-12",
-   "streak": 3
+   "streak": 4
   },
   "politics_strikes": {
    "cached": true,
-   "error": null,
-   "failed": 15,
-   "last_ok": "2026-12-15",
-   "ok": 5,
-   "since": null,
-   "streak": 0
-  },
-  "politics_summits": {
-   "cached": true,
-   "error": null,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
    "failed": 16,
    "last_ok": "2026-12-15",
    "ok": 5,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
+  },
+  "politics_summits": {
+   "cached": true,
+   "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+   "failed": 17,
+   "last_ok": "2026-12-15",
+   "ok": 5,
+   "since": "2026-12-15",
+   "streak": 1
   },
   "politics_tariffs": {
    "cached": true,
    "error": null,
    "failed": 26,
    "last_ok": "2026-12-15",
-   "ok": 18,
+   "ok": 19,
    "since": null,
    "streak": 0
   },
   "politics_un": {
    "cached": true,
    "error": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-   "failed": 15,
+   "failed": 16,
    "last_ok": "2026-12-12",
    "ok": 6,
    "since": "2026-12-13",
-   "streak": 2
+   "streak": 3
   },
   "qcom": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1071,7 +1072,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1079,7 +1080,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -1088,25 +1089,25 @@
    "error": null,
    "failed": 6,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
   "rain_dubai": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
+   "error": null,
    "failed": 2,
-   "last_ok": "2026-12-13",
-   "ok": 13,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 14,
+   "since": null,
+   "streak": 0
   },
   "rain_lagos": {
    "cached": true,
    "error": null,
    "failed": 6,
    "last_ok": "2026-12-15",
-   "ok": 13,
+   "ok": 14,
    "since": null,
    "streak": 0
   },
@@ -1115,24 +1116,24 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 26,
+   "ok": 27,
    "since": null,
    "streak": 0
   },
   "rain_los_angeles": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
+   "error": null,
    "failed": 8,
-   "last_ok": "2026-12-13",
-   "ok": 20,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 21,
+   "since": null,
+   "streak": 0
   },
   "rain_madrid": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1141,7 +1142,7 @@
    "error": null,
    "failed": 4,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -1150,7 +1151,7 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1159,7 +1160,7 @@
    "error": null,
    "failed": 4,
    "last_ok": "2026-12-15",
-   "ok": 24,
+   "ok": 25,
    "since": null,
    "streak": 0
   },
@@ -1168,7 +1169,7 @@
    "error": null,
    "failed": 5,
    "last_ok": "2026-12-15",
-   "ok": 23,
+   "ok": 24,
    "since": null,
    "streak": 0
   },
@@ -1177,7 +1178,7 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1186,43 +1187,43 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
   "rain_seoul": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
+   "error": null,
    "failed": 2,
-   "last_ok": "2026-12-13",
-   "ok": 14,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 15,
+   "since": null,
+   "streak": 0
   },
   "rain_singapore": {
    "cached": true,
    "error": null,
    "failed": 4,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
   "rain_sydney": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
+   "error": null,
    "failed": 7,
-   "last_ok": "2026-12-13",
-   "ok": 21,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 22,
+   "since": null,
+   "streak": 0
   },
   "rain_tokyo": {
    "cached": true,
    "error": null,
    "failed": 3,
    "last_ok": "2026-12-15",
-   "ok": 25,
+   "ok": 26,
    "since": null,
    "streak": 0
   },
@@ -1231,7 +1232,7 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -1239,7 +1240,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1247,7 +1248,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1255,7 +1256,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1263,7 +1264,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1271,7 +1272,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1279,7 +1280,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1287,7 +1288,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1295,7 +1296,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1303,7 +1304,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1311,7 +1312,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1319,7 +1320,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1327,7 +1328,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1335,7 +1336,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1343,7 +1344,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1351,7 +1352,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1359,7 +1360,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 48,
+   "ok": 49,
    "since": null,
    "streak": 0
   },
@@ -1367,7 +1368,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1375,7 +1376,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1383,7 +1384,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1391,7 +1392,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1399,7 +1400,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -1407,7 +1408,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1415,7 +1416,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1423,7 +1424,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 48,
+   "ok": 49,
    "since": null,
    "streak": 0
   },
@@ -1431,7 +1432,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -1439,7 +1440,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -1447,7 +1448,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -1455,7 +1456,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1463,7 +1464,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1471,7 +1472,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1479,7 +1480,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -1487,7 +1488,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -1495,7 +1496,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1503,7 +1504,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1511,7 +1512,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1519,7 +1520,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1527,7 +1528,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1535,7 +1536,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1543,7 +1544,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1551,7 +1552,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 48,
+   "ok": 49,
    "since": null,
    "streak": 0
   },
@@ -1559,7 +1560,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1567,24 +1568,24 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
   "weather_berlin": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
+   "error": null,
    "failed": 6,
-   "last_ok": "2026-12-13",
-   "ok": 11,
-   "since": "2026-12-15",
-   "streak": 1
+   "last_ok": "2026-12-15",
+   "ok": 12,
+   "since": null,
+   "streak": 0
   },
   "weather_buenos_aires": {
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1592,7 +1593,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1601,7 +1602,7 @@
    "error": null,
    "failed": 3,
    "last_ok": "2026-12-15",
-   "ok": 18,
+   "ok": 19,
    "since": null,
    "streak": 0
   },
@@ -1610,7 +1611,7 @@
    "error": null,
    "failed": 3,
    "last_ok": "2026-12-15",
-   "ok": 12,
+   "ok": 13,
    "since": null,
    "streak": 0
   },
@@ -1618,24 +1619,25 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
   "weather_jakarta": {
-   "error": null,
-   "failed": 0,
+   "cached": true,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=-6.21&longitude=106.85&start_date=2015-01-01&end_date=2026-12-14&daily=temperature_2m_max&timezone=UTC (used the copy through 2026-12-13)",
+   "failed": 1,
    "last_ok": "2026-12-15",
    "ok": 2,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "weather_lagos": {
    "cached": true,
    "error": null,
    "failed": 5,
    "last_ok": "2026-12-15",
-   "ok": 14,
+   "ok": 15,
    "since": null,
    "streak": 0
   },
@@ -1644,7 +1646,7 @@
    "error": null,
    "failed": 1,
    "last_ok": "2026-12-15",
-   "ok": 43,
+   "ok": 44,
    "since": null,
    "streak": 0
   },
@@ -1652,7 +1654,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1660,7 +1662,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1669,7 +1671,7 @@
    "error": null,
    "failed": 6,
    "last_ok": "2026-12-15",
-   "ok": 14,
+   "ok": 15,
    "since": null,
    "streak": 0
   },
@@ -1678,24 +1680,25 @@
    "error": null,
    "failed": 2,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
   "weather_nairobi": {
-   "error": null,
-   "failed": 0,
+   "cached": true,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=-1.29&longitude=36.82&start_date=2015-01-01&end_date=2026-12-14&daily=temperature_2m_max&timezone=UTC (used the copy through 2026-12-13)",
+   "failed": 1,
    "last_ok": "2026-12-15",
    "ok": 7,
-   "since": null,
-   "streak": 0
+   "since": "2026-12-15",
+   "streak": 1
   },
   "weather_new_delhi": {
    "cached": true,
    "error": null,
    "failed": 1,
    "last_ok": "2026-12-15",
-   "ok": 43,
+   "ok": 44,
    "since": null,
    "streak": 0
   },
@@ -1704,7 +1707,7 @@
    "error": null,
    "failed": 1,
    "last_ok": "2026-12-15",
-   "ok": 27,
+   "ok": 28,
    "since": null,
    "streak": 0
   },
@@ -1713,7 +1716,7 @@
    "error": null,
    "failed": 3,
    "last_ok": "2026-12-15",
-   "ok": 18,
+   "ok": 19,
    "since": null,
    "streak": 0
   },
@@ -1722,25 +1725,25 @@
    "error": null,
    "failed": 3,
    "last_ok": "2026-12-15",
-   "ok": 18,
+   "ok": 19,
    "since": null,
    "streak": 0
   },
   "weather_seoul": {
    "cached": true,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-11)",
+   "error": null,
    "failed": 5,
-   "last_ok": "2026-12-12",
-   "ok": 11,
-   "since": "2026-12-13",
-   "streak": 2
+   "last_ok": "2026-12-15",
+   "ok": 12,
+   "since": null,
+   "streak": 0
   },
   "weather_singapore": {
    "cached": true,
    "error": null,
    "failed": 5,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -1749,7 +1752,7 @@
    "error": null,
    "failed": 1,
    "last_ok": "2026-12-15",
-   "ok": 43,
+   "ok": 44,
    "since": null,
    "streak": 0
   },
@@ -1757,7 +1760,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1766,7 +1769,7 @@
    "error": null,
    "failed": 4,
    "last_ok": "2026-12-15",
-   "ok": 13,
+   "ok": 14,
    "since": null,
    "streak": 0
   },
@@ -1774,7 +1777,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1782,7 +1785,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1790,7 +1793,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1798,7 +1801,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1806,7 +1809,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1814,7 +1817,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1822,7 +1825,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1830,7 +1833,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -1838,7 +1841,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1846,7 +1849,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 19,
+   "ok": 20,
    "since": null,
    "streak": 0
   },
@@ -1854,7 +1857,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1862,7 +1865,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1870,7 +1873,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -1878,7 +1881,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -1886,7 +1889,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1894,7 +1897,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -1902,7 +1905,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -1910,7 +1913,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1918,7 +1921,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -1926,7 +1929,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1934,7 +1937,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -1942,7 +1945,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1950,7 +1953,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -1958,7 +1961,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1966,7 +1969,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -1974,7 +1977,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 8,
+   "ok": 9,
    "since": null,
    "streak": 0
   },
@@ -1982,7 +1985,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -1990,7 +1993,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 16,
+   "ok": 17,
    "since": null,
    "streak": 0
   },
@@ -1998,7 +2001,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -2006,7 +2009,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -2014,7 +2017,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -2022,7 +2025,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -2030,7 +2033,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -2038,7 +2041,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -2046,7 +2049,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 28,
+   "ok": 29,
    "since": null,
    "streak": 0
   },
@@ -2054,7 +2057,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 2,
+   "ok": 3,
    "since": null,
    "streak": 0
   },
@@ -2062,7 +2065,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -2070,7 +2073,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 20,
+   "ok": 21,
    "since": null,
    "streak": 0
   },
@@ -2078,7 +2081,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 7,
+   "ok": 8,
    "since": null,
    "streak": 0
   },
@@ -2086,7 +2089,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 44,
+   "ok": 45,
    "since": null,
    "streak": 0
   },
@@ -2094,7 +2097,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 15,
+   "ok": 16,
    "since": null,
    "streak": 0
   },
@@ -2102,7 +2105,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 17,
+   "ok": 18,
    "since": null,
    "streak": 0
   },
@@ -2110,7 +2113,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -2118,7 +2121,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   },
@@ -2126,7 +2129,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 53,
+   "ok": 54,
    "since": null,
    "streak": 0
   },
@@ -2134,7 +2137,7 @@
    "error": null,
    "failed": 0,
    "last_ok": "2026-12-15",
-   "ok": 21,
+   "ok": 22,
    "since": null,
    "streak": 0
   }

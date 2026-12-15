@@ -1,5 +1,5 @@
 {
- "run_id": "49423826482",
+ "run_id": "49585325827",
  "recorded": "Rebuilt on 2026-10-19 from this run's outputs: the run predates run_status.json. Reasons come from reading the run log on 2026-10-18; both were fixed in commit 633e744 and the next weekly run retries every series.",
  "stages": {
   "predict": {
@@ -445,7 +445,7 @@
    "skipped": {}
   },
   "fetch": {
-   "at": "2026-12-15T00:24:34Z",
+   "at": "2026-12-15T16:36:15Z",
    "ok": [
     "aapl",
     "abnb",
@@ -700,45 +700,38 @@
    ],
    "skipped": {},
    "stale": {
-    "news_ai": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+    "news_climate": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_crypto": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_cyber": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "news_drought": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "news_earthquake": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "news_election": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-    "news_energy": "Busy: GDELT still busy after 585s of back-off this run (budget 600s) (used the copy through 2026-12-06)",
     "news_famine": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "news_floods": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
+    "news_heatwave": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_housing": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "news_inflation": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_jobs": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_migration": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "news_outbreak": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-    "news_pandemic": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "news_protest": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "news_shipping": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-    "news_shortage": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
-    "news_space": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "news_tourism": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
-    "politics_ceasefire": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "politics_corruption": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28corruption+OR+bribery%29&mode=timelinevol&format=json&STARTDATETIME=20261022000000&ENDDATETIME=20261215000842&TIMELINESMOOTH=0 (used the copy through 2026-12-06)",
-    "politics_coup": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+    "news_tourism": "Busy: GDELT still busy after 585s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
+    "news_volcano": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+    "news_war": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+    "news_wildfire": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+    "politics_border": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "politics_debt": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "politics_hostage": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "politics_immigration": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
     "politics_impeachment": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
     "politics_nato": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "politics_nuclear": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "politics_referendum": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-09)",
-    "politics_resign": "Busy: GDELT still busy after 570s of back-off this run (budget 600s) (used the copy through 2026-12-06)",
+    "politics_referendum": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28referendum+OR+referendums%29&mode=timelinevol&format=json&STARTDATETIME=20261025000000&ENDDATETIME=20261215162108&TIMELINESMOOTH=0 (used the copy through 2026-12-09)",
+    "politics_resign": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28resignation+OR+resigns+OR+%22cabinet+reshuffle%22%29&mode=timelinevol&format=json&STARTDATETIME=20261022000000&ENDDATETIME=20261215161441&TIMELINESMOOTH=0 (used the copy through 2026-12-06)",
     "politics_sanctions": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
+    "politics_strikes": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
+    "politics_summits": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-13)",
     "politics_un": "Busy: GDELT still busy after 600s of back-off this run (budget 600s) (used the copy through 2026-12-10)",
-    "rain_dubai": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
-    "rain_los_angeles": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
-    "rain_seoul": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
-    "rain_sydney": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
-    "weather_berlin": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-12)",
-    "weather_seoul": "ReadTimeout: HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=60.0) (used the copy through 2026-12-11)"
+    "weather_jakarta": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=-6.21&longitude=106.85&start_date=2015-01-01&end_date=2026-12-14&daily=temperature_2m_max&timezone=UTC (used the copy through 2026-12-13)",
+    "weather_nairobi": "HTTPError: 429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=-1.29&longitude=36.82&start_date=2015-01-01&end_date=2026-12-14&daily=temperature_2m_max&timezone=UTC (used the copy through 2026-12-13)"
    }
   }
  }

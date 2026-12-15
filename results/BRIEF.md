@@ -1,18 +1,18 @@
 # The brief
 
-## Came due, 2026-12-08 to 2026-12-14
+## Came due, 2026-12-09 to 2026-12-15
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 6478 | 233 | 75% | 68% | +11.8% |
-| Radiant | 6478 | 233 | 75% | 67% | +7.7% |
-| Chronos-Bolt | 6478 | 233 | 75% | 67% | +13.9% |
-| Seldon | 6478 | 233 | 74% | 64% | +1.4% |
-| Seldon laws | 6478 | 233 | 72% | 54% | +2.1% |
-| AutoETS | 6478 | 233 | 83% | 55% | +0.0% |
-| Ensemble | 6478 | 233 | 82% | 64% | +7.7% |
+| TimesFM | 6922 | 235 | 74% | 68% | +11.4% |
+| Radiant | 6922 | 235 | 74% | 66% | +6.1% |
+| Chronos-Bolt | 6922 | 235 | 74% | 65% | +12.3% |
+| Seldon | 6922 | 235 | 73% | 63% | +1.2% |
+| Seldon laws | 6922 | 235 | 72% | 54% | +2.1% |
+| AutoETS | 6922 | 235 | 82% | 55% | +0.0% |
+| Ensemble | 6922 | 235 | 81% | 63% | +6.8% |
 
-**Radiant's closest calls:** Wikipedia views: Self-driving car (said +34.2%, was +34.2% by 2026-12-08); Wikipedia views: Fusion power (said +0.2%, was +0.2% by 2026-12-12); Daily high temperature in Buenos Aires (deg C, Open-Meteo) (said -8.1%, was -8.1% by 2026-12-13); Wikipedia views: Gene therapy (said +93.4%, was +93.3% by 2026-12-09); Share of world news about wildfires and droughts (GDELT) (said -0.9%, was -0.9% by 2026-12-09).
+**Radiant's closest calls:** Wikipedia views: Fusion power (said +0.2%, was +0.2% by 2026-12-12); Daily high temperature in Buenos Aires (deg C, Open-Meteo) (said -8.1%, was -8.1% by 2026-12-13); US dollar in Indian rupees (said -0.1%, was -0.1% by 2026-12-15); McDonald's Corporation (said +0.2%, was +0.2% by 2026-12-15); Wikipedia views: Gene therapy (said +93.4%, was +93.3% by 2026-12-09).
 
 **Biggest surprises:** Share of world news coverage mentioning G7 or G20 summits (range -130.7% to +594.5%, was +25112.3%, 33.8 range widths outside); Wikipedia views: small modular reactors (range -18.1% to +14.3%, was +396.9%, 11.8 range widths outside); Share of world news about cyberattacks and ransomware (GDELT) (range -51.6% to +85.3%, was +672.3%, 4.3 range widths outside); Daily rain in Berlin (mm, Open-Meteo) (range -442.3% to +2131.2%, was +11700.0%, 3.7 range widths outside); Share of world news about wildfires and droughts (GDELT) (range -26.8% to +16.7%, was +173.2%, 3.6 range widths outside).
 
@@ -33,8 +33,8 @@ Chance of ending above today's level on the farthest date both batches cover. 3 
 
 ## Streaks (TimesFM, next-step calls, one per sealed batch)
 
-**Right 3+ in a row:** Wikipedia views: Humanoid robot (11 straight, 19 of 23 overall); Share of world news coverage mentioning climate change (11 straight, 13 of 17 overall); Wikipedia views: small modular reactors (9 straight, 9 of 9 overall); Share of world news coverage mentioning sanctions (9 straight, 11 of 13 overall); Wheat futures (Chicago, front month) (8 straight, 8 of 8 overall).
+**Right 3+ in a row:** Wikipedia views: Humanoid robot (12 straight, 20 of 24 overall); Share of world news coverage mentioning climate change (11 straight, 13 of 17 overall); Wikipedia views: small modular reactors (10 straight, 10 of 10 overall); Share of world news coverage mentioning sanctions (9 straight, 11 of 13 overall); Copper futures (9 straight, 13 of 24 overall).
 
-**Wrong 3+ in a row:** Walmart Inc. (8 straight, 0 of 8 overall); British pound in US dollars (4 straight, 2 of 8 overall); Daily rain in Berlin (mm, Open-Meteo) (4 straight, 0 of 4 overall); US 10-year Treasury yield (%) (3 straight, 8 of 17 overall); Mastercard Incorporated (3 straight, 0 of 3 overall).
+**Wrong 3+ in a row:** Walmart Inc. (9 straight, 0 of 9 overall); British pound in US dollars (5 straight, 2 of 9 overall); Live cattle futures (Chicago, front month) (5 straight, 1 of 6 overall); Mastercard Incorporated (4 straight, 0 of 4 overall); Oat futures (Chicago, front month) (4 straight, 0 of 4 overall).
 
 A streak of a few calls is weak evidence on its own; the Monitor's tests say whether a record is more than luck.
