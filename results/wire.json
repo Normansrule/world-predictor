@@ -1,6 +1,102 @@
 {
- "fetched": "2026-12-13T08:05Z",
+ "fetched": "2026-12-15T01:03Z",
  "topics": {
+  "news_crypto": {
+   "query": "(bitcoin OR cryptocurrency OR crypto OR stablecoin)",
+   "articles": [
+    {
+     "title": "VIRGINIA STATE POLICE RECEIVING REPORTS OF SPAM CALLS SPOOFING DEPARTMENT MAIN NUMBER",
+     "url": "https://realradio804.com/virginia-state-police-receiving-reports-of-spam-calls-spoofing-departments-main-number/",
+     "domain": "realradio804.com",
+     "country": "United States",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Cybersecurity Stocks on Track for a Record Year on AI Hacking Fears",
+     "url": "https://www.businessinsider.com/cybersecurity-stocks-record-gains-ai-hacks-encryption-crwd-panw-2026-12",
+     "domain": "businessinsider.com",
+     "country": "United States",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Cyber attacks : Which companies have hackers recently targeted ?",
+     "url": "https://www.halesowennews.co.uk/news/national/26817287.cyber-attacks-companies-hackers-recently-targeted/",
+     "domain": "halesowennews.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Obey me , give 10 % of your income : Bhopal teen forms ISIS - inspired group , crowns himself  Ameer  to plan attacks and recruit members ; ATS uncovers Signal link with Pakistani handler",
+     "url": "https://timesofindia.indiatimes.com/city/bhopal/obey-me-give-10-of-your-income-bhopal-teen-forms-isis-inspired-group-crowns-himself-ameer-to-plan-attacks-and-recruit-members-ats-uncovers-signal-link-with-pakistani-handler/articleshow/136735627.cms",
+     "domain": "timesofindia.indiatimes.com",
+     "country": "India",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "France Forces Spending Budget Past the Left",
+     "url": "https://www.riotimesonline.com/france-state-budget-spending-49-3-left-motions-fail/",
+     "domain": "riotimesonline.com",
+     "country": "Brazil",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Rooms for $400 - $900 at Trump luxury resort ? That what some world leaders are getting at the G20 | Politics",
+     "url": "https://www.kten.com/news/politics/rooms-for-400--900-at-trump-s-luxury-resort-that-s-what-some-world/article_576164bb-5307-5ad3-bf70-b9548359b25b.html",
+     "domain": "kten.com",
+     "country": "United States",
+     "seen": "2026-12-14T17:45Z"
+    }
+   ],
+   "fetched": "2026-12-15T00:55Z"
+  },
+  "news_migration": {
+   "query": "(refugees OR \"asylum seekers\" OR \"migrant boat\" OR displaced)",
+   "articles": [
+    {
+     "title": "Ministers STILL ducking legitimate questions around migrant camps - what are they hiding ?",
+     "url": "https://www.aol.co.uk/articles/ministers-still-ducking-legitimate-questions-170100000.html",
+     "domain": "aol.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Pune Shatters Temperature Records : Likely to Stay Warmer Than Normal",
+     "url": "https://www.skymetweather.com/content/weather-news-and-analysis/pune-shatters-temperature-records-likely-to-stay-warmer-than-normal",
+     "domain": "skymetweather.com",
+     "country": "India",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Five killed in cattle raid in Duk County",
+     "url": "https://www.radiotamazuj.org/en/news/article/five-killed-in-cattle-raid-in-duk-county",
+     "domain": "radiotamazuj.org",
+     "country": "South Sudan",
+     "seen": "2026-12-14T17:45Z"
+    },
+    {
+     "title": "Serbian rescuers find more bodies after explosives factory blast",
+     "url": "https://www.herefordtimes.com/news/national/26813867.serbian-rescuers-find-bodies-explosives-factory-blast/",
+     "domain": "herefordtimes.com",
+     "country": "United Kingdom",
+     "seen": "2026-12-13T16:45Z"
+    },
+    {
+     "title": "Serbia increases security at military facilities after deadly blasts",
+     "url": "https://www.heraldseries.co.uk/news/national/26814279.serbia-increases-security-military-facilities-deadly-blasts/",
+     "domain": "heraldseries.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-12-13T16:45Z"
+    },
+    {
+     "title": "Serbia increases security at military facilities after deadly blasts",
+     "url": "https://www.swindonadvertiser.co.uk/news/national/26814279.serbia-increases-security-military-facilities-deadly-blasts/",
+     "domain": "swindonadvertiser.co.uk",
+     "country": "United Kingdom",
+     "seen": "2026-12-13T16:45Z"
+    }
+   ],
+   "fetched": "2026-12-15T01:02Z"
+  },
   "news_famine": {
    "query": "(famine OR \"food crisis\" OR \"food insecurity\")",
    "articles": [
@@ -3489,11 +3585,8 @@
   }
  },
  "failed": {
-  "news_crypto": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28bitcoin+OR+cryptocurrency+OR+crypto+OR+stablecoin%29+sourcelang%3Aenglish&mode=ArtList&form",
-  "news_shipping": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22container+ship%22+OR+%22shipping+rates%22+OR+%22freight+rates%22+OR+%22Red+Sea+shipping%",
-  "news_volcano": "Busy: GDELT still busy after 555s of back-off this run (budget 600s)",
-  "news_migration": "skipped: the wire's time budget ran out",
-  "wiki_6g": "skipped: the wire's time budget ran out",
+  "news_volcano": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28volcano+OR+%22volcanic+eruption%22+OR+eruption%29+sourcelang%3Aenglish&mode=ArtList&format=",
+  "wiki_6g": "Refused: GDELT says: The specified phrase is too short.",
   "wiki_mrna": "skipped: the wire's time budget ran out",
   "wiki_vertical_farming": "skipped: the wire's time budget ran out",
   "wiki_hydrogen": "skipped: the wire's time budget ran out",
