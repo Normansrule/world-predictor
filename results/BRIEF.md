@@ -1,20 +1,20 @@
 # The brief
 
-## Came due, 2026-12-11 to 2026-12-17
+## Came due, 2026-12-12 to 2026-12-18
 
 | Model | Forecasts | Series | Inside 80% range | Right direction | Skill vs no change |
 |---|---:|---:|---:|---:|---:|
-| TimesFM | 6197 | 230 | 71% | 68% | +9.7% |
-| Radiant | 6197 | 230 | 71% | 65% | +5.5% |
-| Chronos-Bolt | 6197 | 230 | 70% | 61% | +10.3% |
-| Seldon | 6197 | 230 | 70% | 61% | +1.5% |
-| Seldon laws | 6197 | 230 | 69% | 51% | +1.9% |
-| AutoETS | 6197 | 230 | 79% | 54% | +0.0% |
-| Ensemble | 6197 | 230 | 78% | 60% | +5.5% |
+| TimesFM | 6329 | 236 | 71% | 69% | +9.7% |
+| Radiant | 6329 | 236 | 71% | 67% | +5.9% |
+| Chronos-Bolt | 6329 | 236 | 71% | 63% | +11.5% |
+| Seldon | 6329 | 236 | 70% | 62% | +1.8% |
+| Seldon laws | 6329 | 236 | 69% | 54% | +2.9% |
+| AutoETS | 6329 | 236 | 80% | 55% | +0.0% |
+| Ensemble | 6329 | 236 | 79% | 62% | +7.3% |
 
-**Radiant's closest calls:** Wikipedia views: Fusion power (said +0.2%, was +0.2% by 2026-12-12); Silver (USD/oz) (said -0.3%, was -0.3% by 2026-12-16); Wikipedia views: small modular reactors (said +68.1%, was +68.1% by 2026-12-15); Share of world news about famine and food crises (GDELT) (said -28.4%, was -28.4% by 2026-12-12); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -6.5%, was -6.5% by 2026-12-12).
+**Radiant's closest calls:** Wikipedia views: Fusion power (said +0.2%, was +0.2% by 2026-12-12); Silver (USD/oz) (said +0.0%, was +0.0% by 2026-12-15); Wikipedia views: small modular reactors (said +68.1%, was +68.1% by 2026-12-15); Share of world news about famine and food crises (GDELT) (said -28.4%, was -28.4% by 2026-12-12); Daily high temperature in New Delhi (deg C, Open-Meteo) (said -6.5%, was -6.5% by 2026-12-12).
 
-**Biggest surprises:** Share of world news coverage mentioning G7 or G20 summits (range -130.7% to +594.5%, was +25112.3%, 33.8 range widths outside); Wikipedia views: small modular reactors (range -18.1% to +14.3%, was +396.9%, 11.8 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -100.3% to -91.5%, was -57.0%, 3.9 range widths outside); Share of world news about wildfires and droughts (GDELT) (range -26.8% to +16.7%, was +173.2%, 3.6 range widths outside); Share of world news about cyberattacks and ransomware (GDELT) (range -62.9% to +65.6%, was +511.3%, 3.5 range widths outside).
+**Biggest surprises:** Share of world news coverage mentioning G7 or G20 summits (range -130.7% to +594.5%, was +25112.3%, 33.8 range widths outside); Daily rain in Seoul (mm, Open-Meteo) (range -100.3% to -91.5%, was -57.0%, 3.9 range widths outside); Share of world news about wildfires and droughts (GDELT) (range -26.8% to +16.7%, was +173.2%, 3.6 range widths outside); Share of world news about disease outbreaks (GDELT) (range -12.5% to +163.7%, was +782.6%, 3.5 range widths outside); Share of world news about cyberattacks and ransomware (GDELT) (range -62.9% to +65.6%, was +511.3%, 3.5 range widths outside).
 
 ## Radiant changed its mind, 2026-12-13 to 2026-12-15
 
